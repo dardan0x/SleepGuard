@@ -13,11 +13,14 @@ public enum RouterDestination: Hashable, Sendable {
 /// are `RootPresentation`s, presented by the app root.
 public enum SheetDestination: Identifiable, Hashable, Sendable {
   case profileEditor
+  case snoringPatterns
 
   public var id: String {
     switch self {
     case .profileEditor:
       "profileEditor"
+    case .snoringPatterns:
+      "snoringPatterns"
     }
   }
 }

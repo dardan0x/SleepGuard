@@ -106,14 +106,13 @@ struct SleepGuardApp: App {
     .modelContainer(sharedModelContainer)
   }
 
-  /// Launch housekeeping, in order: storage limits (fewer nights to re-score),
-  /// then re-scoring nights cached by an older formula or config in batches
-  /// that yield the main actor (a long history must not stall the first
-  /// frames; screens update as batches land), then the widget snapshot from
-  /// the fresh scores.
+  /// Launch housekeeping, in order: re-scoring nights cached by an older
+  /// formula or config in batches that yield the main actor (a long history
+  /// must not stall the first frames; screens update as batches land), the
+  /// widget snapshot from the fresh scores, then measuring clips left over
+  /// from earlier (can be long) before the storage limits delete any.
   private func runLaunchMaintenance() async {
     let container = sharedModelContainer
-    await StorageLimitEnforcer.shared.enforceLimits(modelContext: container.mainContext)
     do {
       let refreshed = try await NightRecord.refreshStaleSummaries(
         in: container.mainContext, config: appConfig.sleepScoreConfig)
@@ -124,6 +123,8 @@ struct SleepGuardApp: App {
       Log.app.error("Stale score refresh failed: \(String(describing: error), privacy: .public)")
     }
     WidgetSnapshotWriter.update(modelContext: container.mainContext)
+    await SnoreMeasurer.shared.measureNewClips(in: container.mainContext)
+    await StorageLimitEnforcer.shared.enforceLimits(modelContext: container.mainContext)
   }
 
   /// Opens the App Store listing for updates. Replace the ID once the app ships.

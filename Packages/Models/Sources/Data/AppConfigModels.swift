@@ -19,9 +19,11 @@ public enum FeatureFlag: String, CaseIterable, Sendable {
   case enhancedSleepTracking
   case sleepTalkingDetection
   case notifications
+  case snoringPatterns
 
   /// Baked-in default applied when neither a remote value nor a debug override exists.
-  public var defaultValue: Bool { true }
+  /// Snoring Patterns stays off until its wording is reviewed (ADR 0012).
+  public var defaultValue: Bool { self != .snoringPatterns }
 }
 
 /// The app's top-level tabs. Raw values are the identifiers used inside the

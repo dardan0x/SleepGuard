@@ -23,6 +23,7 @@ struct SessionCommitterTests {
   private let checkpoint = FakeSessionCheckpointStore()
   private let enforcer = FakeStorageLimitEnforcer()
   private let healthKit = FakeHealthKitSync(isAuthorized: true)
+  private let measurer = FakeSnoreMeasurer()
 
   init() throws {
     store = try TestStore()
@@ -35,7 +36,8 @@ struct SessionCommitterTests {
       pendingSessionStore: pending,
       checkpointStore: checkpoint,
       storageLimitEnforcer: enforcer,
-      healthKitSync: healthKit)
+      healthKitSync: healthKit,
+      snoreMeasurer: measurer)
   }
 
   /// A finished, not-yet-inserted night as `SessionRecordingController` hands
@@ -94,5 +96,17 @@ struct SessionCommitterTests {
 
     #expect(enforcer.enforceCount == 1)
     #expect(healthKit.syncedSessionIDs == (syncToHealthKit ? [session.id] : []))
+  }
+
+  /// The limits delete clips, so the night's are measured first.
+  @Test func clipsAreMeasuredBeforeTheLimits() async throws {
+    var enforcedBeforeMeasuring: Int?
+    measurer.onMeasure = { [enforcer] in enforcedBeforeMeasuring = enforcer.enforceCount }
+
+    try await (makeCommitter().commit(finishedNight(endReason: .stopped), in: store.context)).value
+
+    #expect(enforcedBeforeMeasuring == 0)
+    #expect(measurer.measureCount == 1)
+    #expect(enforcer.enforceCount == 1)
   }
 }

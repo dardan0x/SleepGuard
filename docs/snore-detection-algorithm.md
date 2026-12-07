@@ -227,19 +227,15 @@ SleepGuard uses **epoch time**, not net snore time.
 
 **Melody gaps and the epoch model:** When snoring resumes quickly after a melody gap, the gap is treated as a normal breathing pause within the epoch — the event span covers it. Only gaps where snoring did **not** resume within the breathing delay are excluded from the event span.
 
-### 4.2 Why Epochs Are Clinically Correct
+### 4.2 Why We Report Epochs
 
-Normal breathing pauses between snores are **2–8 seconds**. The airway is still partially compromised during these pauses — the person has not resumed normal breathing. Counting only the bursts (net time) underreports snoring by 20–40% and makes the metric less useful for clinical comparison.
+Snores come with breaths, so a run of snoring has short quiet stretches in it. Counting only the detected bursts would cut those out and make the total depend on how the classifier splits the run. The epoch is the simpler, steadier number: from the first detected snore to the last.
 
-**Validated competitor apps use the same definition:**
+Another app's validation study defines it the same way:
 
 > *"The snoring epoch is composed of several snoring signals interrupted by pauses (<10 s). Therefore, the duration of snoring was represented by the sum of total snoring epochs."* — SnoreClock validation study (Chiang et al., 2021)
 
-The 10-second threshold is not arbitrary:
-- Pauses **< 10 s** = normal breathing between snores → same epoch
-- Pauses **≥ 10 s** = potential apnea/hypopnea event → separate epoch or flagged separately
-
-This matches clinical polygraphy standards.
+**The 10 seconds are a debounce, not a clinical threshold.** They decide when one snoring event ends and the next begins. A longer pause means only that no snoring was detected: the person may be breathing quietly, have turned over, or be too quiet for the microphone. An apnea is defined by measured airflow, which the app doesn't have. See [ADR 0012](adr/0012-snoring-patterns-boundary.md).
 
 ---
 
@@ -651,8 +647,10 @@ Session 69 intentionally does **not** trim the trailing 10-second silence from a
 
 The `SessionRawLogWriter` records every classification decision at 20 Hz. This means:
 - Thresholds can be changed retroactively
-- New features (e.g., snore index, apnea detection) can be computed from old sessions
-- Ground-truthing against competitor apps or clinical devices is possible
+- New descriptive metrics can be tried on old logs
+- Detection can be compared with other recordings of the same night
+
+The log is written only with the Debug-only raw recording setting on, so nights recorded in production have none. It holds levels and classifier output, not breathing, so apnea can't be computed from it (ADR 0012).
 
 ---
 
@@ -693,7 +691,7 @@ The breathing delay must be:
 
 1. **Should speech events get per-event audio clips?** Currently metadata-only.
 2. **Should the 10-second debounce be user-configurable?** Some users may want stricter splitting (3 s) or looser merging (15 s).
-3. **Should we detect apnea explicitly?** The 10-second gap is already the clinical boundary. We could flag epochs where the inter-burst gap approaches 10 s.
+3. ~~**Should we detect apnea explicitly?**~~ No (F28, [ADR 0012](adr/0012-snoring-patterns-boundary.md)). The 10-second gap is a debounce, and a gap between bursts isn't a breathing pause.
 4. **Should `beginBackgroundTask` wrap compression tasks?** If the app goes to background mid-compression, the task may be killed.
 5. **Net vs. epoch reporting:** Should the user be able to toggle between "total snoring time" (epoch) and "continuous snoring time" (net)?
 6. **Should `postMelodyBreathingDelay` be user-configurable?** Currently hard-coded at 3 s.
@@ -704,7 +702,7 @@ The breathing delay must be:
 
 | Term | Definition |
 |------|-----------|
-| **Burst** | A continuous segment of snoring within an event. Separated from other bursts by brief silence (< 10 s). |
+| **Burst** | A run of samples the classifier counted as snoring, within an event. Not a single snore: the classifier answers every 1.5 s about a 3 s window, so one burst can hold many snores. |
 | **Debounce gap** | The 10-second silence threshold required to close a snore event. |
 | **dBFS** | Decibels relative to digital full scale. Not calibrated to dB-SPL. |
 | **Epoch** | A snoring episode from first snore to last snore, including natural breathing pauses < 10 s. |
