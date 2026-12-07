@@ -2,7 +2,7 @@
 
 > Auto-updated by the AI after every task. This is the local source of truth.
 
-Last updated: 2026-11-25
+Last updated: 2026-12-07
 
 ---
 
@@ -39,19 +39,19 @@ Last updated: 2026-11-25
 | Backlog | 0 |
 | Blocked | 0 |
 | — | — |
-| Features (V5) | 6 |
+| Features (V5) | 7 |
 | Done | 5 |
-| In Progress | 1 |
+| In Progress | 2 |
 | Backlog | 0 |
 | Blocked | 0 |
 | — | — |
-| Total Tasks | 175 |
-| Tasks Done | 158 |
+| Total Tasks | 184 |
+| Tasks Done | 159 |
 | Tasks In Progress | 0 |
 | Tasks Blocked | 0 |
-| Tasks Backlog | 17 |
+| Tasks Backlog | 25 |
 | — | — |
-| **Progress** | **90%** |
+| **Progress** | **86%** |
 
 ## Features
 
@@ -83,6 +83,7 @@ Last updated: 2026-11-25
 | F25 | Shared Screen Content | P2 | Done | 7/7 | ██████████ 100% | [tracker](trackers/f25-shared-screen-content.md) |
 | F26 | Shared Settings Content | P2 | Done | 6/6 | ██████████ 100% | [tracker](trackers/f26-shared-settings-content.md) |
 | F27 | Architecture Interrogation Fixes | P0/P1 | Done (device night pending) | 31/31 | ██████████ 100% | [tracker](trackers/f27-architecture-interrogation-fixes.md) |
+| F28 | Snoring Patterns | P1 | In Progress | 1/9 | █░░░░░░░░░ 11% | [tracker](trackers/f28-snoring-patterns.md) |
 
 ## Activity Log
 
@@ -90,6 +91,7 @@ _Most recent first. The AI appends here after every task._
 
 | Date | Task | Action | Notes |
 |------|------|--------|-------|
+| 2026-12-07 | F28-T1 | Completed | ADR 0012: Snoring Patterns describes sounds, no apnea assessment; the detection doc no longer calls the 10 s debounce a clinical boundary |
 | 2026-11-28 | F27-T31 | Completed | Features as one package with a target per feature (ADR 0011); check-imports guards feature-to-feature edges |
 | 2026-11-27 | F27-T30 | Completed | The workspace builds the pinned release; SleepGuardShared under Package Dependencies; shared CI writes its own override workspace |
 | 2026-11-27 | F27-T29 | Completed | Local packages as a Packages folder in the project; only SleepGuardShared and Firebase under Package Dependencies; duplicate links cleaned |
@@ -372,6 +374,7 @@ _Most recent first. The AI appends here after every task._
 
 | Task | Feature | Started | Assignee |
 |------|---------|---------|----------|
+| F28-T2 | F28 | 2026-12-07 | AI: snore segmenter, in SleepGuardShared |
 | F27 | F27 | — | User: merge the branch; real night on a device (decimator, interruptions, thermal) |
 | F23-T6 | F23 | — | Waiting for labelled real nights (user). Then merge F22 + F23 into `main`. User: real night on device (F22-T10), then merge F22 (and F23 on top) into `main` |
 
