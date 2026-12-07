@@ -46,12 +46,12 @@ Last updated: 2026-12-07
 | Blocked | 0 |
 | — | — |
 | Total Tasks | 184 |
-| Tasks Done | 164 |
-| Tasks In Progress | 1 |
+| Tasks Done | 165 |
+| Tasks In Progress | 0 |
 | Tasks Blocked | 0 |
-| Tasks Backlog | 20 |
+| Tasks Backlog | 19 |
 | — | — |
-| **Progress** | **89%** |
+| **Progress** | **90%** |
 
 ## Features
 
@@ -83,7 +83,7 @@ Last updated: 2026-12-07
 | F25 | Shared Screen Content | P2 | Done | 7/7 | ██████████ 100% | [tracker](trackers/f25-shared-screen-content.md) |
 | F26 | Shared Settings Content | P2 | Done | 6/6 | ██████████ 100% | [tracker](trackers/f26-shared-settings-content.md) |
 | F27 | Architecture Interrogation Fixes | P0/P1 | Done (device night pending) | 31/31 | ██████████ 100% | [tracker](trackers/f27-architecture-interrogation-fixes.md) |
-| F28 | Snoring Patterns | P1 | In Progress | 6/9 | ███████░░░ 67% | [tracker](trackers/f28-snoring-patterns.md) |
+| F28 | Snoring Patterns | P1 | In Progress | 7/9 | ████████░░ 78% | [tracker](trackers/f28-snoring-patterns.md) |
 
 ## Activity Log
 
@@ -91,6 +91,7 @@ _Most recent first. The AI appends here after every task._
 
 | Date | Task | Action | Notes |
 |------|------|--------|-------|
+| 2026-12-07 | F28-T7 | Completed | Shared: Snoring Patterns strings, card, sheet and Settings switch |
 | 2026-12-07 | F28-T6 | Completed | Snoring Patterns designed in the `.pen`: dashboard card, intro, too few nights, report |
 | 2026-12-07 | F28-T5 | Completed | Shared: the report engine; rhythm off until its accuracy is checked |
 | 2026-12-07 | F28-T4 | Completed | Shared: measurements on the event record, opt-in preference; a 0.37.0 store still opens |
@@ -379,7 +380,7 @@ _Most recent first. The AI appends here after every task._
 
 | Task | Feature | Started | Assignee |
 |------|---------|---------|----------|
-| F28-T7 | F28 | 2026-12-07 | AI: strings, card and sheet content, in SleepGuardShared |
+| F28-T8 | F28 | — | User: tag the shared feature branch 0.38.0 |
 | F27 | F27 | — | User: merge the branch; real night on a device (decimator, interruptions, thermal) |
 | F23-T6 | F23 | — | Waiting for labelled real nights (user). Then merge F22 + F23 into `main`. User: real night on device (F22-T10), then merge F22 (and F23 on top) into `main` |
 
