@@ -28,7 +28,7 @@ An opt-in report over several nights: how often and how much snoring was detecte
 | F28-T4 | Stored measurements, opt-in preference | Model | Done | T3 | Shared | 2026-12-07 | 2026-12-07 |
 | F28-T5 | Report engine | Logic | Done | T4 | Shared | 2026-12-07 | 2026-12-07 |
 | F28-T6 | `.pen` design | Design | Done | T5 | SleepGuard | 2026-12-07 | 2026-12-07 |
-| F28-T7 | Strings, card and sheet content | UI | Backlog | T6, design review | Shared | — | — |
+| F28-T7 | Strings, card and sheet content | UI | Done | T6, design review | Shared | 2026-12-07 | 2026-12-07 |
 | F28-T8 | Adopt the shared release, measuring service, flag | Service | Backlog | T7, release tag | SleepGuard | — | — |
 | F28-T9 | Screen, navigation, Settings row, feature doc | UI | Backlog | T8 | SleepGuard | — | — |
 
@@ -49,3 +49,5 @@ An opt-in report over several nights: how often and how much snoring was detecte
 - F28-T6: Pen upgraded the `.pen` format from 2.11 to 2.22 on save. The existing 1,178 nodes are all there; only icon and stroke fields were renamed.
 - F28-T6: the design adds a bar per night, which the plan didn't have. The report value needs each night's share for it (T7).
 - F28-T6 review (owner, 2026-12-07): layout approved. Background colours come from the theme in code, not the `.pen` file, which is outdated. In SleepGuardUIKitWay only the SleepGuard brand gets the feature.
+- F28-T7: the report lists each usable night's share for the bar per night. With no snoring detected there is no chart, and the headline adds that the phone only didn't pick any up.
+- F28-T7: a test in the shared repo rejects words such as "apnea", "risk" and "normal" in the feature's strings.
