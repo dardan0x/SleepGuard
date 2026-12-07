@@ -27,15 +27,14 @@ An opt-in report over several nights: how often and how much snoring was detecte
 | F28-T3 | Clip reader and accuracy check | Audio | Done | T2 | Shared | 2026-12-07 | 2026-12-07 |
 | F28-T4 | Stored measurements, opt-in preference | Model | Done | T3 | Shared | 2026-12-07 | 2026-12-07 |
 | F28-T5 | Report engine | Logic | Done | T4 | Shared | 2026-12-07 | 2026-12-07 |
-| F28-T6 | `.pen` design | Design | In Review | T5 | SleepGuard | 2026-12-07 | — |
+| F28-T6 | `.pen` design | Design | Done | T5 | SleepGuard | 2026-12-07 | 2026-12-07 |
 | F28-T7 | Strings, card and sheet content | UI | Backlog | T6, design review | Shared | — | — |
 | F28-T8 | Adopt the shared release, measuring service, flag | Service | Backlog | T7, release tag | SleepGuard | — | — |
 | F28-T9 | Screen, navigation, Settings row, feature doc | UI | Backlog | T8 | SleepGuard | — | — |
 
 ## Waiting on the owner
 
-- **T3:** recorded clips, with consent, to label. Without them the rhythm finding stays off.
-- **After T6:** design review.
+- Recorded clips, with consent, to label (none available as of 2026-12-07). Until then the rhythm finding stays off.
 - **After T7:** a tag on the shared feature branch (next: 0.38.0).
 - **Before release:** a legal review of the wording; first-run time, battery and an interrupter night on a phone.
 
@@ -49,3 +48,4 @@ An opt-in report over several nights: how often and how much snoring was detecte
 - F28-T5: snoring's share is of the time recorded, with every pause left out. The score counts melody pauses where snoring resumed, so the two numbers can differ.
 - F28-T6: Pen upgraded the `.pen` format from 2.11 to 2.22 on save. The existing 1,178 nodes are all there; only icon and stroke fields were renamed.
 - F28-T6: the design adds a bar per night, which the plan didn't have. The report value needs each night's share for it (T7).
+- F28-T6 review (owner, 2026-12-07): layout approved. Background colours come from the theme in code, not the `.pen` file, which is outdated. In SleepGuardUIKitWay only the SleepGuard brand gets the feature.
