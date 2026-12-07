@@ -43,7 +43,7 @@ title: Snoring Patterns — from research to both screens
 ### Build Status
 - Shared tests pass (305 on macOS, 82 on the simulator). Two simulator runs didn't exit; a repeat did. Cause unknown.
 - Against the unreleased shared code: SleepGuard builds, and the in-app tests of all four SleepGuardUIKitWay brands pass. 
-- On 0.38.0: every package's tests pass and the app builds and runs (checked on a simulator, not a phone).
+- On 0.38.1: every package's tests pass and the app builds and runs (checked on a simulator, not a phone).
 
 ### Suggested Branch
 `feature/f28/t9-screen`
@@ -55,7 +55,8 @@ title: Snoring Patterns — from research to both screens
 - See Completed.
 
 ### Next Session
-- The same feature in SleepGuardUIKitWay (F15), then shared 0.38.1 with the chart fix.
+- The owner merges the feature branches: SleepGuardShared first, then the apps.
+- Phone checks and the wording review.
 
 ### Open Questions
 - Labelled recordings for the accuracy check (the same kind F23-T6 waits for).
