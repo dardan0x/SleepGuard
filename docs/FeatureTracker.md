@@ -2,7 +2,7 @@
 
 > Auto-updated by the AI after every task. This is the local source of truth.
 
-Last updated: 2026-12-07
+Last updated: 2026-12-08
 
 ---
 
@@ -84,6 +84,7 @@ Last updated: 2026-12-07
 | F26 | Shared Settings Content | P2 | Done | 6/6 | ██████████ 100% | [tracker](trackers/f26-shared-settings-content.md) |
 | F27 | Architecture Interrogation Fixes | P0/P1 | Done (device night pending) | 31/31 | ██████████ 100% | [tracker](trackers/f27-architecture-interrogation-fixes.md) |
 | F28 | Snoring Patterns | P1 | Done | 9/9 | ██████████ 100% | [tracker](trackers/f28-snoring-patterns.md) |
+| F29 | Sleep Apnea Signs | P1 | In Progress | 1/8 | █░░░░░░░░░ 13% | [tracker](trackers/f29-apnea-signs.md) |
 
 ## Activity Log
 
@@ -91,6 +92,7 @@ _Most recent first. The AI appends here after every task._
 
 | Date | Task | Action | Notes |
 |------|------|--------|-------|
+| 2026-12-08 | F29-T1 | Completed | ADR 0013: apnea signs are listed, never scored; Debug builds only; tested on sleep-lab nights before any screen |
 | 2026-12-07 | F28-T9 | Completed | Snoring Patterns card, sheet and Settings switch, behind a remote flag that is off |
 | 2026-12-07 | F28-T8 | Completed | Shared 0.38.0; `SnoreMeasurer`; storage limits skip while a night records |
 | 2026-12-07 | F28-T7 | Completed | Shared: Snoring Patterns strings, card, sheet and Settings switch |
@@ -382,7 +384,8 @@ _Most recent first. The AI appends here after every task._
 
 | Task | Feature | Started | Assignee |
 |------|---------|---------|----------|
-| F28 | F28 | 2026-12-07 | User: merge the feature branches (SleepGuardShared first), phone checks, wording review |
+| F29-T2 | F29 | 2026-12-08 | Claude |
+| F28 | F28 | 2026-12-07 | User: phone checks, wording review |
 | F27 | F27 | — | User: merge the branch; real night on a device (decimator, interruptions, thermal) |
 | F23-T6 | F23 | — | Waiting for labelled real nights (user). Then merge F22 + F23 into `main`. User: real night on device (F22-T10), then merge F22 (and F23 on top) into `main` |
 
