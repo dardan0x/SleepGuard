@@ -1,0 +1,59 @@
+# ADR 0013: Sleep apnea signs are listed, never scored, and stay in Debug builds
+
+- **Status:** Accepted
+- **Date:** 2026-12-08
+- **Task:** F29-T1
+
+## Context
+
+The owner wants a switch that makes a night check for possible signs of sleep apnea as well as snoring, combining what a session has with Apple Watch data. [ADR 0012](0012-snoring-patterns-boundary.md) keeps Snoring Patterns away from that question, and that doesn't change: this is a separate feature with its own rules.
+
+Three facts shape it:
+
+- **Phone sound can carry the signal.** Products that listen all night report finding about 9 in 10 people with moderate or severe apnea ([Snorefox M](https://pmc.ncbi.nlm.nih.gov/articles/PMC13703860)). They have trained models tested against sleep studies. We have neither.
+- **We keep the wrong audio.** Clips surround snoring. The quiet of a pause and the breath that ends it are mostly not recorded.
+- **The claim is regulated.** The FDA has a Class II type for software that assesses the risk of sleep apnea (21 CFR 868.2378), and the EU counts prediction of disease as a medical purpose. A disclaimer doesn't change that. This is our reading, not legal advice.
+
+## Decision
+
+**Listen live and keep only the result.** While the check is on, a pause finder follows the level of breathing sounds during the night. The night keeps when breathing could be heard and when it paused (`NightBreathing`). No extra audio is stored, and there is no new file to clean up, recover or delete.
+
+**List signs; never score them.**
+
+| Source | Role |
+|---|---|
+| Pauses in breathing sound that repeat over several nights | Sign |
+| Gasps as breathing returns | Supports the pause sign |
+| Apple Watch Breathing Disturbances, by Apple's published rule, or Apple's notification | Sign, labelled as Apple's |
+| Watch sleep stages | Leave out time awake |
+| Snoring | Context. Never a sign alone |
+
+- **Never shown:** a percentage, a risk level, AHI, "normal", or good/bad colours.
+- **"No signs found" always adds that it can't rule out sleep apnea.** The symptoms that need a doctor are shown whatever the result.
+- **Silence alone is never a pause.** Breathing must be heard before it and return after it. A pause never spans a microphone break (melody, call).
+- **Missing data is not a result.** Health doesn't say whether reading was refused, so no data reads as "no data found".
+- **One place.** Nothing reaches the Sleep Score, night detail, briefing or notifications.
+
+**Debug builds only.** The feature isn't compiled into a Release build's screens, so a remote flag can't publish it. Releasing it is a separate decision of the owner, after regulatory advice.
+
+**Proof before screens.** The finder is tested on sleep-lab nights with expert-marked events (F29-T3) before any UI is built. The bar, set before looking at results: on patients not used for tuning, at least 70% of found pauses overlap a marked event, and pauses per hour rise with the real severity (rank correlation of at least 0.6). If it misses, the pause sign stays off.
+
+## Consequences
+
+**Better:**
+- Each sign can be traced to its numbers and its source.
+- The result travels with the night: saved, recovered after a crash, deleted.
+- Snoring detection doesn't change.
+
+**Limits, honestly:**
+- An improved finder can't be run again on old nights. The report covers 30 days, so it catches up within a month.
+- Shallow breathing (hypopnea) is mostly missed, quiet breathers may not be heard, and a partner can hide or cause a pause.
+- The sleep-lab data has almost no healthy sleepers, so it can't measure false alarms. It also uses a lab microphone above the bed, not a phone on a nightstand.
+- The thresholds are engineering choices, not clinical ones.
+
+## Alternatives
+
+- **A probability:** it would need people who also took a sleep test. Without them the number would be invented.
+- **Keep a level track or the full audio:** lets old nights be analysed again, but adds a file type with storage, crash and deletion rules in both apps.
+- **Use only Apple Watch data:** the validated part, but only for people with a recent Watch. It works without the pause sign, so it remains the fallback if the test fails.
+- **A symptom questionnaire score:** the established one (STOP-Bang) needs permission, and our own would be unproven.
