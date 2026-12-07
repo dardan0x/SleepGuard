@@ -44,6 +44,9 @@ public struct StatisticsDashboardView: View {
           },
           onViewLastSevenNights: {
             routerPath.navigate(to: .last7Nights)
+          },
+          onViewSnoringPatterns: {
+            routerPath.presentedSheet = .snoringPatterns
           })
       }
     }

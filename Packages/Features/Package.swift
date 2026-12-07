@@ -154,6 +154,7 @@ let package = Package(
         .product(name: "Models", package: "Models"),
         .product(name: "SleepCore", package: "SleepGuardShared"),
         .product(name: "Routing", package: "Routing"),
+        .product(name: "Services", package: "Services"),
         .product(name: "DesignSystem", package: "DesignSystem"),
         .product(name: "FactoryKit", package: "Factory"),
         .product(name: "SleepStore", package: "SleepGuardShared"),

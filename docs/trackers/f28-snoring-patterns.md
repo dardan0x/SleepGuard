@@ -29,13 +29,13 @@ An opt-in report over several nights: how often and how much snoring was detecte
 | F28-T5 | Report engine | Logic | Done | T4 | Shared | 2026-12-07 | 2026-12-07 |
 | F28-T6 | `.pen` design | Design | Done | T5 | SleepGuard | 2026-12-07 | 2026-12-07 |
 | F28-T7 | Strings, card and sheet content | UI | Done | T6, design review | Shared | 2026-12-07 | 2026-12-07 |
-| F28-T8 | Adopt the shared release, measuring service, flag | Service | Backlog | T7, release tag | SleepGuard | — | — |
-| F28-T9 | Screen, navigation, Settings row, feature doc | UI | Backlog | T8 | SleepGuard | — | — |
+| F28-T8 | Adopt the shared release, measuring service, flag | Service | Done | T7, release tag | SleepGuard | 2026-12-07 | 2026-12-07 |
+| F28-T9 | Screen, navigation, Settings row, feature doc | UI | Done | T8 | SleepGuard | 2026-12-07 | 2026-12-07 |
 
 ## Waiting on the owner
 
 - Recorded clips, with consent, to label (none available as of 2026-12-07). Until then the rhythm finding stays off.
-- **After T7:** a tag on the shared feature branch (next: 0.38.0).
+- A tag on the shared feature branch for the chart fix (0.38.1), once SleepGuardUIKitWay is connected.
 - **Before release:** a legal review of the wording; first-run time, battery and an interrupter night on a phone.
 
 ## Notes
@@ -51,3 +51,6 @@ An opt-in report over several nights: how often and how much snoring was detecte
 - F28-T6 review (owner, 2026-12-07): layout approved. Background colours come from the theme in code, not the `.pen` file, which is outdated. In SleepGuardUIKitWay only the SleepGuard brand gets the feature.
 - F28-T7: the report lists each usable night's share for the bar per night. With no snoring detected there is no chart, and the headline adds that the phone only didn't pick any up.
 - F28-T7: a test in the shared repo rejects words such as "apnea", "risk" and "normal" in the feature's strings.
+- F28-T8: the storage limits could delete the clip being recorded if they ran during a night (nothing names it yet). They now skip while recording.
+- F28-T9: checked on a simulator: flag off and on, intro, on, report, off, too few nights, the Settings switch after a relaunch, and a 0.37.0 store opening. Not checked on a phone.
+- F28-T9: bars were scaled to the highest night, so nights of 1% and 4% looked very different next to "Similar from night to night". Fixed in the shared repo, unreleased.

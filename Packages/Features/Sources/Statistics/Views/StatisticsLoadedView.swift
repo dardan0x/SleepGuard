@@ -7,8 +7,8 @@ import SleepGuardDesignKit
 import SwiftUI
 
 /// The dashboard: SleepGuard's title and calendar button, the shared content
-/// (`StatisticsDashboardContent`, ADR 0006) with the night's sleep stages in
-/// its slot, and Start Recording.
+/// (`StatisticsDashboardContent`, ADR 0006) with the night's sleep stages and
+/// the Snoring Patterns card in its slot, and Start Recording.
 @MainActor
 struct StatisticsLoadedView: View {
   let state: DashboardState
@@ -18,6 +18,7 @@ struct StatisticsLoadedView: View {
   let onViewTrends: () -> Void
   let onViewCalendar: () -> Void
   let onViewLastSevenNights: () -> Void
+  let onViewSnoringPatterns: () -> Void
 
   var body: some View {
     VStack(spacing: 0) {
@@ -33,6 +34,9 @@ struct StatisticsLoadedView: View {
           compact: DeviceSize.isCompactHeight, onShowTrends: onViewTrends, onShowLastSevenNights: onViewLastSevenNights)
         {
           SleepStagesSection(session: state.session, scoreConfig: appConfig.sleepScoreConfig)
+          if appConfig.isEnabled(.snoringPatterns) {
+            SnoringPatternsCard(onOpen: onViewSnoringPatterns)
+          }
         }
       }
 
