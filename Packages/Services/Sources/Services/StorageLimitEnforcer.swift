@@ -1,3 +1,4 @@
+import AudioEngine
 import Config
 import FactoryKit
 import Foundation
@@ -47,10 +48,13 @@ public final class StorageLimitEnforcer: Sendable, StorageLimitEnforcing {
   public init() {}
 
   /// Runs both size-based and day-based cleanup according to user preferences.
-  /// Returns a report describing what was removed.
+  /// Returns a report describing what was removed. Does nothing while a night
+  /// records: nothing names the clip being written, so it would be deleted as
+  /// a leftover. The limits run again when that night is saved.
   @MainActor
   @discardableResult
   public func enforceLimits(modelContext: ModelContext) async -> CleanupReport {
+    guard !Container.shared.audioRecorder().isRecording else { return CleanupReport() }
     // Resolved here, not stored: this type is `Sendable` and can't hold the
     // main-actor preferences store. Tests use the explicit-limits overload.
     let prefs = Container.shared.userPreferences()

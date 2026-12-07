@@ -1,5 +1,5 @@
 {
-  "originHash" : "1b7b82385dae526752e30be1bf47b79282b2ab23321753efd8c6aa1d35639b5b",
+  "originHash" : "0d23e4202f61c3d9d7790b3fdf3611a166dd4bb5d8044e255d407764549afccb",
   "pins" : [
     {
       "identity" : "abseil-cpp-binary",
@@ -132,8 +132,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/dardan0x/SleepGuardShared.git",
       "state" : {
-        "revision" : "fe8dcfb3ad268be655a4d54c66d3ad1150d8cc57",
-        "version" : "0.37.0"
+        "revision" : "c72d00a45dc5197647f26885bbeff0ae6e68b221",
+        "version" : "0.38.0"
       }
     }
   ],

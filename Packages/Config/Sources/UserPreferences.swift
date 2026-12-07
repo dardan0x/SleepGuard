@@ -326,6 +326,19 @@ public final class UserPreferences: UserPreferencesStoring {
     }
   }
 
+  /// The person turned on the Snoring Patterns report. Off by default.
+  public var snoringPatternsEnabled: Bool {
+    get {
+      access(keyPath: \.snoringPatternsEnabled)
+      return settings.snoringPatternsEnabled
+    }
+    set {
+      withMutation(keyPath: \.snoringPatternsEnabled) {
+        settings.snoringPatternsEnabled = newValue
+      }
+    }
+  }
+
   // MARK: - Notifications soft-ask
 
   /// Number of app launches, used to gate the notification soft-ask.

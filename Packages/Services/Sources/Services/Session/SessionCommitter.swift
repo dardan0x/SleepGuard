@@ -17,6 +17,7 @@ public final class SessionCommitter: SessionCommitting {
   private let checkpointStore: any SessionCheckpointStoring
   private let storageLimitEnforcer: any StorageLimitEnforcing
   private let healthKitSync: any HealthKitSyncing
+  private let snoreMeasurer: any SnoreMeasuring
 
   public init(
     preferences: any UserPreferencesStoring = Container.shared.userPreferences(),
@@ -24,7 +25,8 @@ public final class SessionCommitter: SessionCommitting {
     pendingSessionStore: any PendingSessionStoring = Container.shared.pendingSessionStore(),
     checkpointStore: any SessionCheckpointStoring = Container.shared.sessionCheckpointStore(),
     storageLimitEnforcer: any StorageLimitEnforcing = Container.shared.storageLimitEnforcer(),
-    healthKitSync: any HealthKitSyncing = Container.shared.healthKitSync())
+    healthKitSync: any HealthKitSyncing = Container.shared.healthKitSync(),
+    snoreMeasurer: any SnoreMeasuring = Container.shared.snoreMeasurer())
   {
     self.preferences = preferences
     self.appConfig = appConfig
@@ -32,6 +34,7 @@ public final class SessionCommitter: SessionCommitting {
     self.checkpointStore = checkpointStore
     self.storageLimitEnforcer = storageLimitEnforcer
     self.healthKitSync = healthKitSync
+    self.snoreMeasurer = snoreMeasurer
   }
 
   @discardableResult
@@ -55,11 +58,13 @@ public final class SessionCommitter: SessionCommitting {
 
     let syncToHealthKit = preferences.syncToHealthKit
     return Task {
-      _ = await storageLimitEnforcer.enforceLimits(modelContext: context)
       if syncToHealthKit {
         healthKitSync.checkAuthorizationStatus()
         await healthKitSync.sync(session: session)
       }
+      // Measured before the limits delete clips.
+      await snoreMeasurer.measureNewClips(in: context)
+      _ = await storageLimitEnforcer.enforceLimits(modelContext: context)
     }
   }
 }

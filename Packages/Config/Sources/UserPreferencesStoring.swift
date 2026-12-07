@@ -29,6 +29,7 @@ public protocol UserPreferencesStoring: AnyObject, Observable {
   var hasCompletedProfile: Bool { get set }
   var profilePromptDismissCount: Int { get set }
   var briefingEnabled: Bool { get set }
+  var snoringPatternsEnabled: Bool { get set }
   var appOpenCount: Int { get set }
   var notificationSoftAskDismissed: Bool { get set }
 }

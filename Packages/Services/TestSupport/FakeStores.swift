@@ -91,6 +91,23 @@ public final class FakeStorageLimitEnforcer: StorageLimitEnforcing {
   #endif
 }
 
+/// Measures nothing. Counts calls; `onMeasure` runs during each measuring.
+@MainActor
+public final class FakeSnoreMeasurer: SnoreMeasuring {
+  public private(set) var measureCount = 0
+  public private(set) var removeCount = 0
+  public var onMeasure: () -> Void = {}
+
+  public init() {}
+
+  public func measureNewClips(in _: ModelContext) async {
+    measureCount += 1
+    onMeasure()
+  }
+
+  public func removeMeasurements(in _: ModelContext) { removeCount += 1 }
+}
+
 /// Collects raw-log samples in memory.
 public actor FakeSessionRawLogWriter: SessionRawLogWriting {
   public private(set) var metadata: RawLogMetadata?
