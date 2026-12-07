@@ -1,6 +1,9 @@
+import FactoryKit
+import FactoryTesting
 import Foundation
 import Models
 import ModelsTestSupport
+import ServicesTestSupport
 import SleepCore
 import SleepStore
 import SwiftData
@@ -50,6 +53,21 @@ final class StorageLimitEnforcerTests {
     event.clipFileName = try audioFile(bytes: eventBytes)
     let session = try store.insert(.fixture(start: start), events: [event])
     return (session, event)
+  }
+
+  // MARK: - While recording
+
+  /// Nothing names the clip being written yet.
+  @Test(.container) func nothingIsDeletedWhileANightRecords() async throws {
+    let recorder = FakeAudioRecorder()
+    recorder.isRecording = true
+    Container.shared.audioRecorder.register { recorder }
+    let clip = try audioFile()
+
+    let report = await enforcer.enforceLimits(modelContext: store.context)
+
+    #expect(report.filesRemoved == 0)
+    #expect(exists(clip))
   }
 
   // MARK: - Day limit
