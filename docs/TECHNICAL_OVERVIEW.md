@@ -2,7 +2,7 @@
 
 A single reference for how SleepGuard is built and why: the architecture, every package, how the app uses the shared core (SleepGuardShared), the snore-detection and sleep-score algorithms, the concurrency model, dependency injection, testing and CI, and how the project is developed with AI coding agents.
 
-Checked against the code on 2026-11-26 (SleepGuardShared 0.37.0), after F27 (the principal review's fixes and the uniform-apps releases, [ADR 0010](adr/0010-uniform-apps.md)).
+Checked against the code on 2026-11-26 (SleepGuardShared 0.37.0; F28 added on 2026-12-07), after F27 (the principal review's fixes and the uniform-apps releases, [ADR 0010](adr/0010-uniform-apps.md)).
 
 ## Contents
 
@@ -35,7 +35,7 @@ Checked against the code on 2026-11-26 (SleepGuardShared 0.37.0), after F27 (the
 | **Persistence** | SwiftData, local only, opened through a `VersionedSchema` migration plan |
 | **Audio / ML** | AVAudioEngine, Apple **SoundAnalysis** (built-in classifier, ~300 sound classes), Accelerate/vDSP FFT |
 | **Health** | HealthKit: reads Watch sleep stages, writes sleep sessions |
-| **Shared core** | [SleepGuardShared](https://github.com/dardan0x/SleepGuardShared) 0.37.0 (exact pin): domain rules (`SleepCore`), the nights database (`SleepStore`), audio (`SleepAudioKit`), files, settings, HealthKit, logging, notifications, strings, melodies, design kit, screen content |
+| **Shared core** | [SleepGuardShared](https://github.com/dardan0x/SleepGuardShared) 0.38.0 (exact pin): domain rules (`SleepCore`), the nights database (`SleepStore`), audio (`SleepAudioKit`), files, settings, HealthKit, logging, notifications, strings, melodies, design kit, screen content |
 | **Dependency injection** | [Factory](https://github.com/hmlongco/Factory) 3.5 (`FactoryKit`), protocol-typed |
 | **Remote** | Firebase Remote Config (feature flags, tabs), Crashlytics, Analytics, Messaging. **Only the app target** links Firebase |
 | **Privacy** | No accounts and no servers for user data. Audio never leaves the phone. Privacy manifests for the app and the widget |
@@ -125,7 +125,7 @@ public enum RouterDestination: Hashable, Sendable {
   case last7Nights
   case calendar
 }
-// Sheets: SheetDestination.sessionSummary, .profileEditor
+// Sheets: SheetDestination.profileEditor, .snoringPatterns
 ```
 
 Only the **app target** imports every feature, and it maps each route to a screen:
@@ -239,7 +239,7 @@ The seven feature rows (Onboarding to Learn) are targets of one `Packages/Featur
 
 | Dependency | Used by | Why |
 |---|---|---|
-| `dardan0x/SleepGuardShared` 0.37.0 (exact) | Every package except Platform and Routing | The shared core ([§2.5](#25-the-shared-core-sleepguardshared)); this project's own |
+| `dardan0x/SleepGuardShared` 0.38.0 (exact) | Every package except Platform and Routing | The shared core ([§2.5](#25-the-shared-core-sleepguardshared)); this project's own |
 | `hmlongco/Factory` 3.5.2 (`FactoryKit`) | Services, DesignSystem, every feature | Compile-time-safe DI container, `@Injected` |
 | `firebase/firebase-ios-sdk` 12.14 (Remote Config, Crashlytics, Analytics, Messaging) | App target only | Feature flags, crash reports, push. Kept out of the packages on purpose |
 | Apple frameworks | — | SwiftUI, SwiftData, Swift Charts, AVFoundation, SoundAnalysis, Accelerate, HealthKit, WidgetKit, UserNotifications, os |
@@ -277,6 +277,8 @@ Stop ─► finish detection (flush the stream) ─► stop audio ─► await c
 App launch ─► refresh stale summaries ─► widget snapshot JSON (App Group) ─► WidgetCenter reload
 App to background ─► widget snapshot JSON ─► WidgetCenter reload
 ```
+
+**Snoring Patterns** ([F28](features/f28-snoring-patterns.md), remote flag, off by default) is an opt-in report on the last 30 days, made by SleepCore's `SnoringPatterns` when its sheet opens. `SnoreMeasurer` measures clips after a save and at launch, before the storage limits, but only once the shared rhythm finding is on.
 
 **Saving has one owner.** `SessionCommitter` (Services) is the only code that saves a finished night; both the summary sheet and the low-battery auto-save call it. Before it existed, the two paths were copies, and the low-battery copy skipped the cleanup, so a saved night's clips could be deleted at the next launch.
 

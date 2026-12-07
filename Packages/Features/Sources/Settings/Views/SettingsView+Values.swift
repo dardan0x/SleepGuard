@@ -28,7 +28,8 @@ extension SettingsView {
     return SettingsRecording(
       sensitivity: binding(\.detectionSensitivity),
       sleepTalking: appConfig.isEnabled(.sleepTalkingDetection) ? binding(\.detectSleepTalking) : nil,
-      preserveRawAudio: preserveRawAudio)
+      preserveRawAudio: preserveRawAudio,
+      snoringPatterns: appConfig.isEnabled(.snoringPatterns) ? snoringPatternsBinding : nil)
   }
 
   var profile: SettingsProfile {
@@ -82,6 +83,20 @@ extension SettingsView {
   private func binding<Value>(_ keyPath: ReferenceWritableKeyPath<any UserPreferencesStoring, Value>) -> Binding<Value> {
     let preferences = userPreferences
     return Binding(get: { preferences[keyPath: keyPath] }, set: { preferences[keyPath: keyPath] = $0 })
+  }
+
+  /// Turning on measures the recent clips; turning off forgets them.
+  private var snoringPatternsBinding: Binding<Bool> {
+    Binding(
+      get: { userPreferences.snoringPatternsEnabled },
+      set: { isOn in
+        userPreferences.snoringPatternsEnabled = isOn
+        if isOn {
+          Task { await snoreMeasurer.measureNewClips(in: modelContext) }
+        } else {
+          snoreMeasurer.removeMeasurements(in: modelContext)
+        }
+      })
   }
 
   /// Turning on asks HealthKit; the switch stays on only if access is granted.

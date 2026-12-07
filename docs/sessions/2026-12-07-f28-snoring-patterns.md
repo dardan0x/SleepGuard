@@ -2,7 +2,7 @@
 date: 2026-12-07
 feature: F28
 branch: feature/f28-snoring-patterns
-title: Snoring Patterns — research, shared engine, design and shared screens
+title: Snoring Patterns — from research to both screens
 ---
 
 ### Completed
@@ -13,6 +13,8 @@ title: Snoring Patterns — research, shared engine, design and shared screens
 - F28-T5 (shared): `SnoringPatterns` makes the report.
 - F28-T6: the design, reviewed. Background colours come from the theme in code, not the `.pen` file.
 - F28-T7 (shared): strings, card, sheet content and the Settings switch.
+- F28-T8: shared 0.38.0, `SnoreMeasurer`, the flag and the switch.
+- F28-T9: the sheet, the dashboard card and the Settings switch.
 
 ### Technical Details
 - Levels: 80 Hz–1 kHz energy every 0.05 s. Noise floor: the 10th percentile of the whole clip. A snore lasts 0.3–4 s.
@@ -29,6 +31,9 @@ title: Snoring Patterns — research, shared engine, design and shared screens
 | Shared `SleepAudioKit/Analysis/ClipSnores.swift` | new | Clip reader |
 | Shared `SleepGuardContentKit/Patterns`, `SnoringPatternsContentGallery.swift` | new | Card and sheet |
 | Shared `SleepGuardContentKit/Settings`, `SleepStrings` | edited | Optional switch, strings |
+| `Packages/Services` (`SnoreMeasurer`, `SessionCommitter`, `StorageLimitEnforcer`) | new, edited | Measuring; no cleanup while recording |
+| `Packages/Features`, `Packages/Routing`, `SleepGuard/Tabs` | edited, new | Sheet, card, switch |
+| `Packages/Models`, `Packages/Config` | edited | Flag, preference |
 | Shared `SleepStore`, `SleepSettings`, `SleepCore/Settings` | edited, new | Measurements, preference |
 
 ### Architecture Decisions
@@ -37,19 +42,20 @@ title: Snoring Patterns — research, shared engine, design and shared screens
 
 ### Build Status
 - Shared tests pass (305 on macOS, 82 on the simulator). Two simulator runs didn't exit; a repeat did. Cause unknown.
-- Against the unreleased shared code: SleepGuard builds, and the in-app tests of all four SleepGuardUIKitWay brands pass. No app code has changed yet.
+- Against the unreleased shared code: SleepGuard builds, and the in-app tests of all four SleepGuardUIKitWay brands pass. 
+- On 0.38.0: every package's tests pass and the app builds and runs (checked on a simulator, not a phone).
 
 ### Suggested Branch
-`feature/f28/t7-content` (shared)
+`feature/f28/t9-screen`
 
 ### Suggested Commit
-`F28-T7 — Snoring Patterns card and sheet`
+`F28-T9 — Snoring Patterns screen`
 
 ### Changes done
 - See Completed.
 
 ### Next Session
-- The owner tags the shared feature branch 0.38.0; then F28-T8 adopts it.
+- The same feature in SleepGuardUIKitWay (F15), then shared 0.38.1 with the chart fix.
 
 ### Open Questions
 - Labelled recordings for the accuracy check (the same kind F23-T6 waits for).

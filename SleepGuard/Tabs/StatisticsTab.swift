@@ -51,6 +51,8 @@ struct StatisticsTab: View {
             routerPath.presentedSheet = nil
           })
           .withEnvironments()
+      case .snoringPatterns:
+        SnoringPatternsView()
       }
     }
     .onAppear {

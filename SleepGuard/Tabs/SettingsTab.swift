@@ -4,6 +4,7 @@ import os
 import Personalization
 import Routing
 import Settings
+import Statistics
 import SwiftData
 import SwiftUI
 
@@ -36,6 +37,8 @@ struct SettingsTab: View {
             routerPath.presentedSheet = nil
           })
           .withEnvironments()
+      case .snoringPatterns:
+        SnoringPatternsView()
       }
     }
     .onChange(of: tabCoordinator.resetSignal) { _, signal in
