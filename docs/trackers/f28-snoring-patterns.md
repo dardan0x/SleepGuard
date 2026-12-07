@@ -23,11 +23,11 @@ An opt-in report over several nights: how often and how much snoring was detecte
 | ID | Task | Type | Status | Depends On | Repo | Started | Completed |
 |----|------|------|--------|------------|------|---------|-----------|
 | F28-T1 | Boundary ADR, tracker, detection doc corrections | Docs | Done | — | SleepGuard | 2026-12-07 | 2026-12-07 |
-| F28-T2 | Snore segmenter and test generator | Logic | Backlog | T1 | Shared | — | — |
-| F28-T3 | Clip reader and accuracy check | Audio | Backlog | T2 | Shared | — | — |
-| F28-T4 | Stored measurements, opt-in preference | Model | Backlog | T3 | Shared | — | — |
-| F28-T5 | Report engine | Logic | Backlog | T4 | Shared | — | — |
-| F28-T6 | `.pen` design | Design | Backlog | T5 | SleepGuard | — | — |
+| F28-T2 | Snore segmenter and test generator | Logic | Done | T1 | Shared | 2026-12-07 | 2026-12-07 |
+| F28-T3 | Clip reader and accuracy check | Audio | Done | T2 | Shared | 2026-12-07 | 2026-12-07 |
+| F28-T4 | Stored measurements, opt-in preference | Model | Done | T3 | Shared | 2026-12-07 | 2026-12-07 |
+| F28-T5 | Report engine | Logic | Done | T4 | Shared | 2026-12-07 | 2026-12-07 |
+| F28-T6 | `.pen` design | Design | In Review | T5 | SleepGuard | 2026-12-07 | — |
 | F28-T7 | Strings, card and sheet content | UI | Backlog | T6, design review | Shared | — | — |
 | F28-T8 | Adopt the shared release, measuring service, flag | Service | Backlog | T7, release tag | SleepGuard | — | — |
 | F28-T9 | Screen, navigation, Settings row, feature doc | UI | Backlog | T8 | SleepGuard | — | — |
@@ -42,3 +42,10 @@ An opt-in report over several nights: how often and how much snoring was detecte
 ## Notes
 
 - F28-T1: §4.2 and §16.3 of `docs/snore-detection-algorithm.md` called the 10 s event gap a clinical apnea boundary. It is a debounce. Corrected, with what a burst really is. The doc's older type names (`SnoreDetector`, `FFTAnalyzer`, …) are also out of date and were left.
+- F28-T2: a snore starts at half the clip's contrast over the noise floor, and at least 6 dB. A fixed 6 dB merged neighbouring snores in the recorded levels (182 s of runs over 4 s in `sparse-snores`, against 34 s).
+- F28-T3: `sh scripts/check-snore-accuracy.sh <folder>` (shared repo) scores the segmenter against labelled clips. Not run on real clips yet, so **how well it finds real snoring is unknown**.
+- F28-T4: a store written by 0.37.0 opens with the two new properties (a test on macOS; check it on a simulator in T8).
+- F28-T5: `SnoringPatterns.includesRhythm` is `false` until that check passes. Rhythm is the only finding that needs clips measured, so while it is off the apps measure nothing.
+- F28-T5: snoring's share is of the time recorded, with every pause left out. The score counts melody pauses where snoring resumed, so the two numbers can differ.
+- F28-T6: Pen upgraded the `.pen` format from 2.11 to 2.22 on save. The existing 1,178 nodes are all there; only icon and stroke fields were renamed.
+- F28-T6: the design adds a bar per night, which the plan didn't have. The report value needs each night's share for it (T7).

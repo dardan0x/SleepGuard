@@ -1,5 +1,5 @@
 {
-  "version": "2.11",
+  "version": "2.22",
   "children": [
     {
       "type": "frame",
@@ -648,12 +648,12 @@
                               "alignItems": "center",
                               "children": [
                                 {
-                                  "type": "icon_font",
+                                  "type": "icon",
                                   "id": "swI7a",
                                   "width": 24,
                                   "height": 24,
-                                  "iconFontName": "mic",
-                                  "iconFontFamily": "lucide",
+                                  "icon": "mic",
+                                  "library": "lucide",
                                   "fill": "#748FFC"
                                 }
                               ]
@@ -712,12 +712,12 @@
                               "alignItems": "center",
                               "children": [
                                 {
-                                  "type": "icon_font",
+                                  "type": "icon",
                                   "id": "fCJVt",
                                   "width": 24,
                                   "height": 24,
-                                  "iconFontName": "chart-no-axes-column-increasing",
-                                  "iconFontFamily": "lucide",
+                                  "icon": "chart-no-axes-column-increasing",
+                                  "library": "lucide",
                                   "fill": "#30D158"
                                 }
                               ]
@@ -954,14 +954,14 @@
                               "height": 200
                             },
                             {
-                              "type": "icon_font",
+                              "type": "icon",
                               "id": "Yz88Z",
                               "x": 95,
                               "y": 70,
                               "width": 140,
                               "height": 140,
-                              "iconFontName": "shield-check",
-                              "iconFontFamily": "lucide",
+                              "icon": "shield-check",
+                              "library": "lucide",
                               "fill": "#2ECC70"
                             }
                           ]
@@ -1004,11 +1004,9 @@
                               "id": "sKVdB",
                               "name": "badge3",
                               "cornerRadius": 24,
-                              "stroke": {
-                                "align": "inside",
-                                "thickness": 1,
-                                "fill": "#2ECC70"
-                              },
+                              "stroke": "#2ECC70",
+                              "strokeWidth": 1,
+                              "strokeAlignment": "inner",
                               "gap": 6,
                               "padding": [
                                 10,
@@ -1017,12 +1015,12 @@
                               "alignItems": "center",
                               "children": [
                                 {
-                                  "type": "icon_font",
+                                  "type": "icon",
                                   "id": "agiuJ",
                                   "width": 14,
                                   "height": 14,
-                                  "iconFontName": "shield",
-                                  "iconFontFamily": "lucide",
+                                  "icon": "shield",
+                                  "library": "lucide",
                                   "fill": "#2ECC70"
                                 },
                                 {
@@ -1212,11 +1210,8 @@
                               "fill": "#00000000",
                               "width": 160,
                               "height": 160,
-                              "stroke": {
-                                "align": "center",
-                                "thickness": 1,
-                                "fill": "#5C7CFA44"
-                              }
+                              "stroke": "#5C7CFA44",
+                              "strokeWidth": 1
                             },
                             {
                               "type": "ellipse",
@@ -1226,11 +1221,8 @@
                               "fill": "#1A1F3A",
                               "width": 120,
                               "height": 120,
-                              "stroke": {
-                                "align": "center",
-                                "thickness": 1,
-                                "fill": "#5C7CFA66"
-                              }
+                              "stroke": "#5C7CFA66",
+                              "strokeWidth": 1
                             },
                             {
                               "type": "frame",
@@ -1246,12 +1238,12 @@
                               "alignItems": "center",
                               "children": [
                                 {
-                                  "type": "icon_font",
+                                  "type": "icon",
                                   "id": "S0uax0",
                                   "width": 35,
                                   "height": 35,
-                                  "iconFontName": "mic",
-                                  "iconFontFamily": "lucide",
+                                  "icon": "mic",
+                                  "library": "lucide",
                                   "fill": "$accent"
                                 }
                               ]
@@ -1573,14 +1565,14 @@
                               "fontWeight": "normal"
                             },
                             {
-                              "type": "icon_font",
+                              "type": "icon",
                               "id": "fYs6c",
                               "x": 218,
                               "y": 20,
                               "width": 32,
                               "height": 32,
-                              "iconFontName": "moon",
-                              "iconFontFamily": "lucide",
+                              "icon": "moon",
+                              "library": "lucide",
                               "fill": "#FFFFFF"
                             }
                           ]
@@ -1868,13 +1860,13 @@
                           "alignItems": "center",
                           "children": [
                             {
-                              "type": "icon_font",
+                              "type": "icon",
                               "id": "n3kMD",
                               "name": "s1calIcon",
                               "width": 14,
                               "height": 14,
-                              "iconFontName": "calendar",
-                              "iconFontFamily": "lucide",
+                              "icon": "calendar",
+                              "library": "lucide",
                               "fill": "#FFFFFF"
                             },
                             {
@@ -1909,13 +1901,13 @@
                       "alignItems": "center",
                       "children": [
                         {
-                          "type": "icon_font",
+                          "type": "icon",
                           "id": "np11r",
                           "name": "s1moon",
                           "width": 72,
                           "height": 72,
-                          "iconFontName": "moon",
-                          "iconFontFamily": "lucide",
+                          "icon": "moon",
+                          "library": "lucide",
                           "fill": "$accent"
                         },
                         {
@@ -2011,13 +2003,13 @@
                           "alignItems": "center",
                           "children": [
                             {
-                              "type": "icon_font",
+                              "type": "icon",
                               "id": "T8VNI",
                               "name": "s2calIcon",
                               "width": 14,
                               "height": 14,
-                              "iconFontName": "calendar",
-                              "iconFontFamily": "lucide",
+                              "icon": "calendar",
+                              "library": "lucide",
                               "fill": "#FFFFFF"
                             },
                             {
@@ -2353,11 +2345,7 @@
                                   "fill": "#3A3A3C",
                                   "width": 140,
                                   "height": 140,
-                                  "stroke": {
-                                    "align": "center",
-                                    "thickness": 0,
-                                    "fill": "#00000000"
-                                  }
+                                  "stroke": "#00000000"
                                 },
                                 {
                                   "type": "ellipse",
@@ -2422,11 +2410,7 @@
                                   },
                                   "width": 140,
                                   "height": 140,
-                                  "stroke": {
-                                    "align": "center",
-                                    "thickness": 0,
-                                    "fill": "#00000000"
-                                  }
+                                  "stroke": "#00000000"
                                 },
                                 {
                                   "type": "text",
@@ -2514,13 +2498,13 @@
                                   "alignItems": "center",
                                   "children": [
                                     {
-                                      "type": "icon_font",
+                                      "type": "icon",
                                       "id": "kb4ym",
                                       "name": "s2c1icon",
                                       "width": 12,
                                       "height": 12,
-                                      "iconFontName": "timer",
-                                      "iconFontFamily": "lucide",
+                                      "icon": "timer",
+                                      "library": "lucide",
                                       "fill": "$accent"
                                     },
                                     {
@@ -2586,13 +2570,13 @@
                                   "alignItems": "center",
                                   "children": [
                                     {
-                                      "type": "icon_font",
+                                      "type": "icon",
                                       "id": "u51e4j",
                                       "name": "s2c2icon",
                                       "width": 12,
                                       "height": 12,
-                                      "iconFontName": "percent",
-                                      "iconFontFamily": "lucide",
+                                      "icon": "percent",
+                                      "library": "lucide",
                                       "fill": "$snore-light"
                                     },
                                     {
@@ -2667,13 +2651,13 @@
                                   "alignItems": "center",
                                   "children": [
                                     {
-                                      "type": "icon_font",
+                                      "type": "icon",
                                       "id": "gL302",
                                       "name": "s2c3icon",
                                       "width": 12,
                                       "height": 12,
-                                      "iconFontName": "volume-2",
-                                      "iconFontFamily": "lucide",
+                                      "icon": "volume-2",
+                                      "library": "lucide",
                                       "fill": "$snore-loud"
                                     },
                                     {
@@ -2739,13 +2723,13 @@
                                   "alignItems": "center",
                                   "children": [
                                     {
-                                      "type": "icon_font",
+                                      "type": "icon",
                                       "id": "SFSbN",
                                       "name": "s2c4icon",
                                       "width": 12,
                                       "height": 12,
-                                      "iconFontName": "zap",
-                                      "iconFontFamily": "lucide",
+                                      "icon": "zap",
+                                      "library": "lucide",
                                       "fill": "$score-amber"
                                     },
                                     {
@@ -3065,12 +3049,12 @@
                               "alignItems": "center",
                               "children": [
                                 {
-                                  "type": "icon_font",
+                                  "type": "icon",
                                   "id": "mjtL5",
                                   "width": 16,
                                   "height": 16,
-                                  "iconFontName": "chevron-left",
-                                  "iconFontFamily": "lucide",
+                                  "icon": "chevron-left",
+                                  "library": "lucide",
                                   "fill": "$accent"
                                 },
                                 {
@@ -3094,12 +3078,12 @@
                               "fontWeight": "600"
                             },
                             {
-                              "type": "icon_font",
+                              "type": "icon",
                               "id": "ZEUxG",
                               "width": 20,
                               "height": 20,
-                              "iconFontName": "share",
-                              "iconFontFamily": "lucide",
+                              "icon": "share",
+                              "library": "lucide",
                               "fill": "$accent"
                             }
                           ]
@@ -3178,12 +3162,12 @@
                                           "alignItems": "center",
                                           "children": [
                                             {
-                                              "type": "icon_font",
+                                              "type": "icon",
                                               "id": "IAfWb",
                                               "width": 12,
                                               "height": 12,
-                                              "iconFontName": "trending-up",
-                                              "iconFontFamily": "lucide",
+                                              "icon": "trending-up",
+                                              "library": "lucide",
                                               "fill": "$score-green"
                                             },
                                             {
@@ -3526,12 +3510,12 @@
                                       "alignItems": "center",
                                       "children": [
                                         {
-                                          "type": "icon_font",
+                                          "type": "icon",
                                           "id": "BN5cR",
                                           "width": 12,
                                           "height": 12,
-                                          "iconFontName": "percent",
-                                          "iconFontFamily": "lucide",
+                                          "icon": "percent",
+                                          "library": "lucide",
                                           "fill": "$snore-light"
                                         },
                                         {
@@ -3576,12 +3560,12 @@
                                       "alignItems": "center",
                                       "children": [
                                         {
-                                          "type": "icon_font",
+                                          "type": "icon",
                                           "id": "jVnbO",
                                           "width": 12,
                                           "height": 12,
-                                          "iconFontName": "zap",
-                                          "iconFontFamily": "lucide",
+                                          "icon": "zap",
+                                          "library": "lucide",
                                           "fill": "$score-amber"
                                         },
                                         {
@@ -3635,12 +3619,12 @@
                                       "alignItems": "center",
                                       "children": [
                                         {
-                                          "type": "icon_font",
+                                          "type": "icon",
                                           "id": "L70MuM",
                                           "width": 12,
                                           "height": 12,
-                                          "iconFontName": "leaf",
-                                          "iconFontFamily": "lucide",
+                                          "icon": "leaf",
+                                          "library": "lucide",
                                           "fill": "$score-green"
                                         },
                                         {
@@ -3685,12 +3669,12 @@
                                       "alignItems": "center",
                                       "children": [
                                         {
-                                          "type": "icon_font",
+                                          "type": "icon",
                                           "id": "WDmsR",
                                           "width": 12,
                                           "height": 12,
-                                          "iconFontName": "flame",
-                                          "iconFontFamily": "lucide",
+                                          "icon": "flame",
+                                          "library": "lucide",
                                           "fill": "$score-red"
                                         },
                                         {
@@ -3746,11 +3730,9 @@
                                   "width": 44,
                                   "height": 44,
                                   "cornerRadius": 22,
-                                  "stroke": {
-                                    "align": "inside",
-                                    "thickness": 3,
-                                    "fill": "$score-amber"
-                                  },
+                                  "stroke": "$score-amber",
+                                  "strokeWidth": 3,
+                                  "strokeAlignment": "inner",
                                   "layout": "vertical",
                                   "justifyContent": "center",
                                   "alignItems": "center",
@@ -3823,12 +3805,12 @@
                                   ]
                                 },
                                 {
-                                  "type": "icon_font",
+                                  "type": "icon",
                                   "id": "p3FFU0",
                                   "width": 16,
                                   "height": 16,
-                                  "iconFontName": "chevron-right",
-                                  "iconFontFamily": "lucide",
+                                  "icon": "chevron-right",
+                                  "library": "lucide",
                                   "fill": "$text-tertiary"
                                 }
                               ]
@@ -3851,11 +3833,9 @@
                                   "width": 44,
                                   "height": 44,
                                   "cornerRadius": 22,
-                                  "stroke": {
-                                    "align": "inside",
-                                    "thickness": 3,
-                                    "fill": "$score-green"
-                                  },
+                                  "stroke": "$score-green",
+                                  "strokeWidth": 3,
+                                  "strokeAlignment": "inner",
                                   "layout": "vertical",
                                   "justifyContent": "center",
                                   "alignItems": "center",
@@ -3928,12 +3908,12 @@
                                   ]
                                 },
                                 {
-                                  "type": "icon_font",
+                                  "type": "icon",
                                   "id": "uqlvH",
                                   "width": 16,
                                   "height": 16,
-                                  "iconFontName": "chevron-right",
-                                  "iconFontFamily": "lucide",
+                                  "icon": "chevron-right",
+                                  "library": "lucide",
                                   "fill": "$text-tertiary"
                                 }
                               ]
@@ -4032,23 +4012,23 @@
                               "alignItems": "center",
                               "children": [
                                 {
-                                  "type": "icon_font",
+                                  "type": "icon",
                                   "id": "c6DxUV",
                                   "name": "s3arrowL",
                                   "width": 20,
                                   "height": 20,
-                                  "iconFontName": "chevron-left",
-                                  "iconFontFamily": "lucide",
+                                  "icon": "chevron-left",
+                                  "library": "lucide",
                                   "fill": "$text-secondary"
                                 },
                                 {
-                                  "type": "icon_font",
+                                  "type": "icon",
                                   "id": "fjW4w",
                                   "name": "s3arrowR",
                                   "width": 20,
                                   "height": 20,
-                                  "iconFontName": "chevron-right",
-                                  "iconFontFamily": "lucide",
+                                  "icon": "chevron-right",
+                                  "library": "lucide",
                                   "fill": "$text-secondary"
                                 }
                               ]
@@ -4812,13 +4792,13 @@
                                   "alignItems": "center",
                                   "children": [
                                     {
-                                      "type": "icon_font",
+                                      "type": "icon",
                                       "id": "PqQn9",
                                       "name": "s3c1icon",
                                       "width": 12,
                                       "height": 12,
-                                      "iconFontName": "moon",
-                                      "iconFontFamily": "lucide",
+                                      "icon": "moon",
+                                      "library": "lucide",
                                       "fill": "$accent"
                                     },
                                     {
@@ -4866,13 +4846,13 @@
                                   "alignItems": "center",
                                   "children": [
                                     {
-                                      "type": "icon_font",
+                                      "type": "icon",
                                       "id": "G7NB5",
                                       "name": "s3c2icon",
                                       "width": 12,
                                       "height": 12,
-                                      "iconFontName": "target",
-                                      "iconFontFamily": "lucide",
+                                      "icon": "target",
+                                      "library": "lucide",
                                       "fill": "$score-green"
                                     },
                                     {
@@ -4923,13 +4903,13 @@
                                   "alignItems": "center",
                                   "children": [
                                     {
-                                      "type": "icon_font",
+                                      "type": "icon",
                                       "id": "sIku0",
                                       "name": "s3c3icon",
                                       "width": 12,
                                       "height": 12,
-                                      "iconFontName": "zap",
-                                      "iconFontFamily": "lucide",
+                                      "icon": "zap",
+                                      "library": "lucide",
                                       "fill": "$snore-loud"
                                     },
                                     {
@@ -5005,11 +4985,7 @@
                                   "fill": "#3A3A3C",
                                   "width": 44,
                                   "height": 44,
-                                  "stroke": {
-                                    "align": "center",
-                                    "thickness": 0,
-                                    "fill": "#00000000"
-                                  }
+                                  "stroke": "#00000000"
                                 },
                                 {
                                   "type": "text",
@@ -5137,13 +5113,13 @@
                               ]
                             },
                             {
-                              "type": "icon_font",
+                              "type": "icon",
                               "id": "g8Mb4V",
                               "name": "s3selChev",
                               "width": 16,
                               "height": 16,
-                              "iconFontName": "chevron-right",
-                              "iconFontFamily": "lucide",
+                              "icon": "chevron-right",
+                              "library": "lucide",
                               "fill": "$text-tertiary"
                             }
                           ]
@@ -5728,13 +5704,13 @@
                                   "alignItems": "center",
                                   "children": [
                                     {
-                                      "type": "icon_font",
+                                      "type": "icon",
                                       "id": "mK8KZ",
                                       "name": "s4sc1icon",
                                       "width": 12,
                                       "height": 12,
-                                      "iconFontName": "target",
-                                      "iconFontFamily": "lucide",
+                                      "icon": "target",
+                                      "library": "lucide",
                                       "fill": "$accent"
                                     },
                                     {
@@ -5781,13 +5757,13 @@
                                   "alignItems": "center",
                                   "children": [
                                     {
-                                      "type": "icon_font",
+                                      "type": "icon",
                                       "id": "dyn3v",
                                       "name": "s4sc2icon",
                                       "width": 12,
                                       "height": 12,
-                                      "iconFontName": "star",
-                                      "iconFontFamily": "lucide",
+                                      "icon": "star",
+                                      "library": "lucide",
                                       "fill": "$score-green"
                                     },
                                     {
@@ -5843,13 +5819,13 @@
                                   "alignItems": "center",
                                   "children": [
                                     {
-                                      "type": "icon_font",
+                                      "type": "icon",
                                       "id": "o0LZZ",
                                       "name": "s4sc3icon",
                                       "width": 12,
                                       "height": 12,
-                                      "iconFontName": "zap",
-                                      "iconFontFamily": "lucide",
+                                      "icon": "zap",
+                                      "library": "lucide",
                                       "fill": "$snore-loud"
                                     },
                                     {
@@ -5896,13 +5872,13 @@
                                   "alignItems": "center",
                                   "children": [
                                     {
-                                      "type": "icon_font",
+                                      "type": "icon",
                                       "id": "tPK2I",
                                       "name": "s4sc4icon",
                                       "width": 12,
                                       "height": 12,
-                                      "iconFontName": "hash",
-                                      "iconFontFamily": "lucide",
+                                      "icon": "hash",
+                                      "library": "lucide",
                                       "fill": "$text-tertiary"
                                     },
                                     {
@@ -5939,6 +5915,2318 @@
                       "type": "ref",
                       "ref": "RuFV5",
                       "name": "s4tab"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "nZW6d",
+          "name": "Snoring Patterns",
+          "width": "fill_container",
+          "fill": "#13131C",
+          "cornerRadius": 20,
+          "layout": "vertical",
+          "gap": 20,
+          "padding": 32,
+          "children": [
+            {
+              "type": "frame",
+              "id": "bXGYQ",
+              "name": "Section Header",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 8,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "KfMyH",
+                  "name": "Number",
+                  "fill": "#38BDF8",
+                  "content": "02B  SNORING PATTERNS",
+                  "fontFamily": "Inter",
+                  "fontSize": 11,
+                  "fontWeight": "600",
+                  "letterSpacing": 2
+                },
+                {
+                  "type": "text",
+                  "id": "AEn0d",
+                  "name": "Title",
+                  "fill": "#FFFFFF",
+                  "content": "Snoring Patterns",
+                  "fontFamily": "Inter",
+                  "fontSize": 24,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "B3ANRC",
+                  "name": "Description",
+                  "fill": "#606075",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "An opt-in report over several nights. It describes recorded sounds: no score, no risk level, no red or green.",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Inter",
+                  "fontSize": 14,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "ZvXSe",
+                  "name": "Purpose",
+                  "fill": "#0C2A3F",
+                  "cornerRadius": 100,
+                  "padding": [
+                    5,
+                    12
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "z5kbl",
+                      "name": "Purpose Text",
+                      "fill": "#BAE6FD",
+                      "content": "Purpose: What recent nights have in common",
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "D1raH",
+              "name": "Divider",
+              "fill": "#1E1E2A",
+              "width": "fill_container",
+              "height": 1
+            },
+            {
+              "type": "frame",
+              "id": "U76Xn",
+              "name": "Screens",
+              "gap": 16,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "tJffK",
+                  "name": "Snoring Patterns - Dashboard Card",
+                  "clip": true,
+                  "width": 393,
+                  "fill": "$bg-secondary",
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "id": "Y3fZ9h",
+                      "type": "ref",
+                      "ref": "pRwug",
+                      "name": "s2bar"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "zcmTW",
+                      "name": "s2header",
+                      "width": "fill_container",
+                      "padding": [
+                        8,
+                        20,
+                        0,
+                        20
+                      ],
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "JLEeJ",
+                          "name": "s2title",
+                          "fill": "$text-primary",
+                          "content": "Statistics",
+                          "fontFamily": "Inter",
+                          "fontSize": 34,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "evZ7D",
+                          "name": "s2calBtn",
+                          "fill": "$accent",
+                          "cornerRadius": 16,
+                          "gap": 4,
+                          "padding": [
+                            6,
+                            12
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "R74tpz",
+                              "name": "s2calIcon",
+                              "width": 14,
+                              "height": 14,
+                              "icon": "calendar",
+                              "library": "lucide",
+                              "fill": "#FFFFFF"
+                            },
+                            {
+                              "type": "text",
+                              "id": "W5Q54",
+                              "name": "s2calTxt",
+                              "fill": "#FFFFFF",
+                              "content": "Calendar",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "M9wXd7",
+                      "name": "s2body",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 10,
+                      "padding": [
+                        8,
+                        20,
+                        10,
+                        20
+                      ],
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "mJCMU",
+                          "name": "s2weekHeader",
+                          "width": "fill_container",
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "e4Iul2",
+                              "name": "s2weekLabel",
+                              "fill": "$text-tertiary",
+                              "content": "THIS WEEK",
+                              "fontFamily": "Inter",
+                              "fontSize": 11,
+                              "fontWeight": "600",
+                              "letterSpacing": 1
+                            },
+                            {
+                              "type": "text",
+                              "id": "RCD4A",
+                              "name": "s2viewMonth",
+                              "fill": "$accent",
+                              "content": "View month >",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "UjqNz",
+                          "name": "s2weekRow",
+                          "width": "fill_container",
+                          "justifyContent": "space_between",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "kUIod",
+                              "name": "d1",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 4,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "C5jINu",
+                                  "name": "d1day",
+                                  "fill": "$text-tertiary",
+                                  "content": "TUE",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 10,
+                                  "fontWeight": "500",
+                                  "letterSpacing": 0.5
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "bjZJO",
+                                  "name": "d1num",
+                                  "fill": "$text-secondary",
+                                  "content": "28",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 18,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "WpXKV",
+                              "name": "d2",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 4,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "b09tY",
+                                  "name": "d2day",
+                                  "fill": "$text-tertiary",
+                                  "content": "WED",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 10,
+                                  "fontWeight": "500",
+                                  "letterSpacing": 0.5
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "rJTdY",
+                                  "name": "d2num",
+                                  "fill": "$text-secondary",
+                                  "content": "29",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 18,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "PEke2",
+                              "name": "d3",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 4,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "TWfZH",
+                                  "name": "d3day",
+                                  "fill": "$text-tertiary",
+                                  "content": "THU",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 10,
+                                  "fontWeight": "500",
+                                  "letterSpacing": 0.5
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "PT0ZF",
+                                  "name": "d3num",
+                                  "fill": "$text-secondary",
+                                  "content": "30",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 18,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "LequA",
+                              "name": "d4",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 4,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "GqZr2",
+                                  "name": "d4day",
+                                  "fill": "$text-tertiary",
+                                  "content": "FRI",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 10,
+                                  "fontWeight": "500",
+                                  "letterSpacing": 0.5
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "Vry13",
+                                  "name": "d4num",
+                                  "fill": "$text-secondary",
+                                  "content": "1",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 18,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "Lmh5M",
+                              "name": "d5",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 4,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "A3ZbLH",
+                                  "name": "d5day",
+                                  "fill": "$text-tertiary",
+                                  "content": "SAT",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 10,
+                                  "fontWeight": "500",
+                                  "letterSpacing": 0.5
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "IInaw",
+                                  "name": "d5num",
+                                  "fill": "$text-secondary",
+                                  "content": "2",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 18,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "a2ume",
+                              "name": "d6",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 4,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "aetUi",
+                                  "name": "d6day",
+                                  "fill": "$text-tertiary",
+                                  "content": "SUN",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 10,
+                                  "fontWeight": "500",
+                                  "letterSpacing": 0.5
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "F0RQaE",
+                                  "name": "d6num",
+                                  "fill": "$text-secondary",
+                                  "content": "3",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 18,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "D3VL3z",
+                              "name": "d7",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 4,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "x5CY56",
+                                  "name": "d7day",
+                                  "fill": "#FFFFFF",
+                                  "content": "MON",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 10,
+                                  "fontWeight": "500",
+                                  "letterSpacing": 0.5
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "FiuIX",
+                                  "name": "d7circle",
+                                  "width": 32,
+                                  "height": 32,
+                                  "fill": "$accent",
+                                  "cornerRadius": 16,
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "r6KvM",
+                                      "name": "d7num",
+                                      "fill": "#FFFFFF",
+                                      "content": "4",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 18,
+                                      "fontWeight": "600"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "vbX45",
+                          "name": "s2gaugeWrap",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "kDChE",
+                              "name": "s2gaugeBig",
+                              "width": 150,
+                              "height": 150,
+                              "layout": "none",
+                              "children": [
+                                {
+                                  "type": "ellipse",
+                                  "id": "qyV2s",
+                                  "x": 5,
+                                  "y": 5,
+                                  "name": "s2ringBg",
+                                  "innerRadius": 0.82,
+                                  "fill": "#3A3A3C",
+                                  "width": 140,
+                                  "height": 140,
+                                  "stroke": "#00000000"
+                                },
+                                {
+                                  "type": "ellipse",
+                                  "id": "kmmDS",
+                                  "x": 5.5,
+                                  "y": 5,
+                                  "name": "s2ringFill",
+                                  "innerRadius": 0.82,
+                                  "startAngle": 135,
+                                  "sweepAngle": -259,
+                                  "fill": {
+                                    "type": "gradient",
+                                    "gradientType": "angular",
+                                    "enabled": true,
+                                    "rotation": 0,
+                                    "size": {
+                                      "width": 1,
+                                      "height": 1
+                                    },
+                                    "colors": [
+                                      {
+                                        "color": "#30D158",
+                                        "position": 0
+                                      },
+                                      {
+                                        "color": "#30D158",
+                                        "position": 0.13
+                                      },
+                                      {
+                                        "color": "#FF3B30",
+                                        "position": 0.25
+                                      },
+                                      {
+                                        "color": "#FF3B30",
+                                        "position": 0.375
+                                      },
+                                      {
+                                        "color": "#FF6723",
+                                        "position": 0.47
+                                      },
+                                      {
+                                        "color": "#FF9F0A",
+                                        "position": 0.56
+                                      },
+                                      {
+                                        "color": "#FFD60A",
+                                        "position": 0.65
+                                      },
+                                      {
+                                        "color": "#7DD860",
+                                        "position": 0.72
+                                      },
+                                      {
+                                        "color": "#30D158",
+                                        "position": 0.75
+                                      },
+                                      {
+                                        "color": "#30D158",
+                                        "position": 1
+                                      }
+                                    ]
+                                  },
+                                  "width": 140,
+                                  "height": 140,
+                                  "stroke": "#00000000"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "Z4yyNR",
+                                  "x": 50.5,
+                                  "y": 40,
+                                  "name": "s2scoreNum",
+                                  "fill": "$score-green",
+                                  "content": "72",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 40,
+                                  "fontWeight": "800"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "Cd0F4",
+                                  "x": 33,
+                                  "y": 88,
+                                  "name": "s2scoreLabel",
+                                  "fill": "$text-tertiary",
+                                  "content": "SLEEP SCORE",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 10,
+                                  "fontWeight": "600",
+                                  "letterSpacing": 1
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "U5oDP",
+                              "name": "s2lastNight",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "NIkQf",
+                                  "name": "s2lnLabel",
+                                  "fill": "$text-tertiary",
+                                  "content": "LAST NIGHT",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 11,
+                                  "fontWeight": "600",
+                                  "letterSpacing": 1
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "s2UhLb",
+                                  "name": "s2lnDate",
+                                  "fill": "$text-secondary",
+                                  "content": "May 4 · 11:42 PM – 7:05 AM",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "K8fS3",
+                          "name": "s2row1",
+                          "width": "fill_container",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "Xacej",
+                              "name": "s2c1",
+                              "width": "fill_container",
+                              "fill": "$bg-card",
+                              "cornerRadius": 12,
+                              "layout": "vertical",
+                              "gap": 2,
+                              "padding": 12,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "eU2xV",
+                                  "name": "s2c1head",
+                                  "gap": 4,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "PJOxC",
+                                      "name": "s2c1icon",
+                                      "width": 12,
+                                      "height": 12,
+                                      "icon": "timer",
+                                      "library": "lucide",
+                                      "fill": "$accent"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "dGKN6",
+                                      "name": "s2c1label",
+                                      "fill": "$text-tertiary",
+                                      "content": "DURATION",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 10,
+                                      "fontWeight": "600",
+                                      "letterSpacing": 0.5
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "pyHbZ",
+                                  "name": "s2c1valRow",
+                                  "gap": 3,
+                                  "alignItems": "end",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "ypp3Q",
+                                      "name": "s2c1val",
+                                      "fill": "$text-primary",
+                                      "content": "7:23",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 28,
+                                      "fontWeight": "700"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "s0hnFF",
+                                      "name": "s2c1unit",
+                                      "fill": "$text-tertiary",
+                                      "content": "hrs",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 14,
+                                      "fontWeight": "normal"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "O0UGhZ",
+                              "name": "s2c2",
+                              "width": "fill_container",
+                              "fill": "$bg-card",
+                              "cornerRadius": 12,
+                              "layout": "vertical",
+                              "gap": 2,
+                              "padding": 12,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "f5AeL",
+                                  "name": "s2c2head",
+                                  "gap": 4,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "MNRe5",
+                                      "name": "s2c2icon",
+                                      "width": 12,
+                                      "height": 12,
+                                      "icon": "percent",
+                                      "library": "lucide",
+                                      "fill": "$snore-light"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "qaPQV",
+                                      "name": "s2c2label",
+                                      "fill": "$text-tertiary",
+                                      "content": "SNORING",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 10,
+                                      "fontWeight": "600",
+                                      "letterSpacing": 0.5
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "oCOZn",
+                                  "name": "s2c2valRow",
+                                  "gap": 3,
+                                  "alignItems": "end",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "nO99e",
+                                      "name": "s2c2val",
+                                      "fill": "$text-primary",
+                                      "content": "18",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 28,
+                                      "fontWeight": "700"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "ueFI5",
+                                      "name": "s2c2unit",
+                                      "fill": "$text-tertiary",
+                                      "content": "%",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 14,
+                                      "fontWeight": "normal"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "JYcJy",
+                          "name": "s2row2",
+                          "width": "fill_container",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "B0uGaD",
+                              "name": "s2c3",
+                              "width": "fill_container",
+                              "fill": "$bg-card",
+                              "cornerRadius": 12,
+                              "layout": "vertical",
+                              "gap": 2,
+                              "padding": 12,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "OmELG",
+                                  "name": "s2c3head",
+                                  "gap": 4,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "W8oht",
+                                      "name": "s2c3icon",
+                                      "width": 12,
+                                      "height": 12,
+                                      "icon": "volume-2",
+                                      "library": "lucide",
+                                      "fill": "$snore-loud"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "d6k0tF",
+                                      "name": "s2c3label",
+                                      "fill": "$text-tertiary",
+                                      "content": "AVG DB",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 10,
+                                      "fontWeight": "600",
+                                      "letterSpacing": 0.5
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "bmICg",
+                                  "name": "s2c3valRow",
+                                  "gap": 3,
+                                  "alignItems": "end",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "SSIQ1",
+                                      "name": "s2c3val",
+                                      "fill": "$text-primary",
+                                      "content": "42",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 28,
+                                      "fontWeight": "700"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "tVaSv",
+                                      "name": "s2c3unit",
+                                      "fill": "$text-tertiary",
+                                      "content": "dB",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 14,
+                                      "fontWeight": "normal"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "GxCeH",
+                              "name": "s2c4",
+                              "width": "fill_container",
+                              "fill": "$bg-card",
+                              "cornerRadius": 12,
+                              "layout": "vertical",
+                              "gap": 2,
+                              "padding": 12,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "f5nKRk",
+                                  "name": "s2c4head",
+                                  "gap": 4,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "L0RMH",
+                                      "name": "s2c4icon",
+                                      "width": 12,
+                                      "height": 12,
+                                      "icon": "zap",
+                                      "library": "lucide",
+                                      "fill": "$score-amber"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "IONru",
+                                      "name": "s2c4label",
+                                      "fill": "$text-tertiary",
+                                      "content": "EVENTS",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 10,
+                                      "fontWeight": "600",
+                                      "letterSpacing": 0.5
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "A6q753",
+                                  "name": "s2c4val",
+                                  "fill": "$text-primary",
+                                  "content": "12",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 28,
+                                  "fontWeight": "700"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "X7bxy",
+                          "name": "Snoring Patterns Card",
+                          "width": "fill_container",
+                          "fill": "$bg-card",
+                          "cornerRadius": "$radius-card",
+                          "layout": "vertical",
+                          "gap": 6,
+                          "padding": 16,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "ZVH2H",
+                              "name": "Card Title Row",
+                              "width": "fill_container",
+                              "gap": 8,
+                              "justifyContent": "space_between",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "D9A4BJ",
+                                  "name": "Card Title",
+                                  "fill": "$text-primary",
+                                  "content": "Snoring Patterns",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 16,
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "icon",
+                                  "id": "Y9zcKR",
+                                  "name": "Chevron",
+                                  "width": 16,
+                                  "height": 16,
+                                  "icon": "chevron-right",
+                                  "library": "lucide",
+                                  "fill": "$text-tertiary"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "fZI2W",
+                              "name": "Card Text",
+                              "fill": "$text-secondary",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "See what your recent nights have in common.",
+                              "lineHeight": 1.35,
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "uhUCg",
+                          "name": "s2last7",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 12,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "pQCgX",
+                              "name": "s2l7header",
+                              "width": "fill_container",
+                              "justifyContent": "space_between",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "Rq6TM",
+                                  "name": "s2l7title",
+                                  "fill": "$text-primary",
+                                  "content": "Last 7 Nights",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 17,
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "xhpZP",
+                                  "name": "s2l7see",
+                                  "fill": "$accent",
+                                  "content": "See all",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "lDWHz",
+                              "name": "s2l7chart",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 8,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "d2ag1",
+                                  "name": "s2l7bars",
+                                  "width": "fill_container",
+                                  "height": 60,
+                                  "gap": 8,
+                                  "alignItems": "end",
+                                  "children": [
+                                    {
+                                      "type": "rectangle",
+                                      "cornerRadius": 4,
+                                      "id": "xIyVj",
+                                      "name": "b1",
+                                      "fill": "$snore-light",
+                                      "width": "fill_container",
+                                      "height": 40
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "cornerRadius": 4,
+                                      "id": "JPH7C",
+                                      "name": "b2",
+                                      "fill": "$snore-light",
+                                      "width": "fill_container",
+                                      "height": 35
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "cornerRadius": 4,
+                                      "id": "jVKLA",
+                                      "name": "b3",
+                                      "fill": "$snore-loud",
+                                      "width": "fill_container",
+                                      "height": 55
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "cornerRadius": 4,
+                                      "id": "eLnZA",
+                                      "name": "b4",
+                                      "fill": "$snore-light",
+                                      "width": "fill_container",
+                                      "height": 42
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "cornerRadius": 4,
+                                      "id": "uA4mW",
+                                      "name": "b5",
+                                      "fill": "$snore-quiet",
+                                      "width": "fill_container",
+                                      "height": 18
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "cornerRadius": 4,
+                                      "id": "yFbyq",
+                                      "name": "b6",
+                                      "fill": "$snore-quiet",
+                                      "width": "fill_container",
+                                      "height": 15
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "cornerRadius": 4,
+                                      "id": "s9TAd",
+                                      "name": "b7",
+                                      "fill": "$snore-loud",
+                                      "width": "fill_container",
+                                      "height": 50
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "z1ct9l",
+                                  "name": "s2labels",
+                                  "width": "fill_container",
+                                  "justifyContent": "space_between",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "v3wr6J",
+                                      "name": "l1",
+                                      "fill": "$text-tertiary",
+                                      "textGrowth": "fixed-width",
+                                      "width": "fill_container",
+                                      "content": "M",
+                                      "textAlign": "center",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 10,
+                                      "fontWeight": "500"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "ajBvI",
+                                      "name": "l2",
+                                      "fill": "$text-tertiary",
+                                      "textGrowth": "fixed-width",
+                                      "width": "fill_container",
+                                      "content": "T",
+                                      "textAlign": "center",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 10,
+                                      "fontWeight": "500"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "bvgRo",
+                                      "name": "l3",
+                                      "fill": "$text-tertiary",
+                                      "textGrowth": "fixed-width",
+                                      "width": "fill_container",
+                                      "content": "W",
+                                      "textAlign": "center",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 10,
+                                      "fontWeight": "500"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "plpzd",
+                                      "name": "l4",
+                                      "fill": "$text-tertiary",
+                                      "textGrowth": "fixed-width",
+                                      "width": "fill_container",
+                                      "content": "T",
+                                      "textAlign": "center",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 10,
+                                      "fontWeight": "500"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "DQ6PN",
+                                      "name": "l5",
+                                      "fill": "$text-tertiary",
+                                      "textGrowth": "fixed-width",
+                                      "width": "fill_container",
+                                      "content": "F",
+                                      "textAlign": "center",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 10,
+                                      "fontWeight": "500"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "J6HPk",
+                                      "name": "l6",
+                                      "fill": "$text-tertiary",
+                                      "textGrowth": "fixed-width",
+                                      "width": "fill_container",
+                                      "content": "S",
+                                      "textAlign": "center",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 10,
+                                      "fontWeight": "500"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "uwAo3",
+                                      "name": "l7",
+                                      "fill": "$text-tertiary",
+                                      "textGrowth": "fixed-width",
+                                      "width": "fill_container",
+                                      "content": "S",
+                                      "textAlign": "center",
+                                      "fontFamily": "Inter",
+                                      "fontSize": 10,
+                                      "fontWeight": "500"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "id": "dP8ZS",
+                          "type": "ref",
+                          "ref": "zmsuN"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "Rdueo",
+                      "type": "ref",
+                      "ref": "RuFV5",
+                      "name": "s2tab"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "dzgSb",
+                  "name": "Snoring Patterns - Intro",
+                  "clip": true,
+                  "width": 393,
+                  "fill": "$bg-primary",
+                  "layout": "vertical",
+                  "gap": 24,
+                  "padding": 20,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "YAFM4",
+                      "name": "Sheet Header",
+                      "width": "fill_container",
+                      "gap": 8,
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "V4T4Hr",
+                          "name": "Sheet Title",
+                          "fill": "$text-primary",
+                          "content": "Snoring Patterns",
+                          "fontFamily": "Inter",
+                          "fontSize": 17,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "CSru4",
+                          "name": "Close",
+                          "width": 24,
+                          "height": 24,
+                          "icon": "circle-x",
+                          "library": "lucide",
+                          "fill": "$text-tertiary"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "F0xg27",
+                      "name": "Lead",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 8,
+                      "padding": [
+                        16,
+                        0,
+                        0,
+                        0
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "jdvAZ",
+                          "name": "Headline",
+                          "fill": "$text-primary",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "See what your nights have in common",
+                          "lineHeight": 1.15,
+                          "fontFamily": "Inter",
+                          "fontSize": 28,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "qpw4k",
+                          "name": "Lead Text",
+                          "fill": "$text-secondary",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "How often snoring was recorded, how much of the night it filled, and whether that is changing.",
+                          "lineHeight": 1.35,
+                          "fontFamily": "Inter",
+                          "fontSize": 15,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "XL3GY",
+                      "name": "Points",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 16,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "EVQyZ",
+                          "name": "Uses your last 30 days",
+                          "width": "fill_container",
+                          "gap": 14,
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "SO7Yz",
+                              "name": "Icon",
+                              "width": 22,
+                              "height": 22,
+                              "icon": "calendar-days",
+                              "library": "lucide",
+                              "fill": "$accent"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "KRq6I",
+                              "name": "Text",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "k8jdy3",
+                                  "name": "Point Title",
+                                  "fill": "$text-primary",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Uses your last 30 days",
+                                  "lineHeight": 1.35,
+                                  "fontFamily": "Inter",
+                                  "fontSize": 15,
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "SwxJD",
+                                  "name": "Point Detail",
+                                  "fill": "$text-secondary",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "It needs 5 nights of at least 4 hours.",
+                                  "lineHeight": 1.35,
+                                  "fontFamily": "Inter",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "zy90k",
+                          "name": "Stays on your phone",
+                          "width": "fill_container",
+                          "gap": 14,
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "WM7NA",
+                              "name": "Icon",
+                              "width": 22,
+                              "height": 22,
+                              "icon": "smartphone",
+                              "library": "lucide",
+                              "fill": "$accent"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "U9UWT",
+                              "name": "Text",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "JZNYQ",
+                                  "name": "Point Title",
+                                  "fill": "$text-primary",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Stays on your phone",
+                                  "lineHeight": 1.35,
+                                  "fontFamily": "Inter",
+                                  "fontSize": 15,
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "kQhkJ",
+                                  "name": "Point Detail",
+                                  "fill": "$text-secondary",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Nothing is uploaded.",
+                                  "lineHeight": 1.35,
+                                  "fontFamily": "Inter",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "iifMg",
+                          "name": "Describes sounds only",
+                          "width": "fill_container",
+                          "gap": 14,
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "rhNz2",
+                              "name": "Icon",
+                              "width": 22,
+                              "height": 22,
+                              "icon": "info",
+                              "library": "lucide",
+                              "fill": "$accent"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "EO7l6",
+                              "name": "Text",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "enJoR",
+                                  "name": "Point Title",
+                                  "fill": "$text-primary",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Describes sounds only",
+                                  "lineHeight": 1.35,
+                                  "fontFamily": "Inter",
+                                  "fontSize": 15,
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "gERuj",
+                                  "name": "Point Detail",
+                                  "fill": "$text-secondary",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "It isn't a medical test.",
+                                  "lineHeight": 1.35,
+                                  "fontFamily": "Inter",
+                                  "fontSize": 13,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "c2G8U",
+                      "name": "About",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 6,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "tv9qc",
+                          "name": "About Title",
+                          "fill": "$text-primary",
+                          "content": "About this report",
+                          "fontFamily": "Inter",
+                          "fontSize": 15,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "mAAy1",
+                          "name": "About Text",
+                          "fill": "$text-secondary",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "This report describes sounds recorded on your phone. It doesn't measure breathing or oxygen, and it can't tell whether you have, or don't have, a medical condition. If you're worried about your sleep, or often feel tired, talk to a doctor.",
+                          "lineHeight": 1.35,
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "l1w6t",
+                      "name": "Turn On Button",
+                      "width": "fill_container",
+                      "height": 52,
+                      "fill": "$accent",
+                      "cornerRadius": "$radius-card",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "akcvi",
+                          "name": "Button Label",
+                          "fill": "#FFFFFF",
+                          "content": "Turn On",
+                          "fontFamily": "Inter",
+                          "fontSize": 17,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "OAlnM",
+                  "name": "Snoring Patterns - Not Enough Nights",
+                  "clip": true,
+                  "width": 393,
+                  "fill": "$bg-primary",
+                  "layout": "vertical",
+                  "gap": 24,
+                  "padding": 20,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "prnlH",
+                      "name": "Sheet Header",
+                      "width": "fill_container",
+                      "gap": 8,
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "N7m7N",
+                          "name": "Sheet Title",
+                          "fill": "$text-primary",
+                          "content": "Snoring Patterns",
+                          "fontFamily": "Inter",
+                          "fontSize": 17,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "cXb0l",
+                          "name": "Close",
+                          "width": 24,
+                          "height": 24,
+                          "icon": "circle-x",
+                          "library": "lucide",
+                          "fill": "$text-tertiary"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "XhzHe",
+                      "name": "Progress",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "padding": [
+                        16,
+                        0,
+                        0,
+                        0
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "J7MVez",
+                          "name": "Headline",
+                          "fill": "$text-primary",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "3 of 5 nights recorded",
+                          "lineHeight": 1.15,
+                          "fontFamily": "Inter",
+                          "fontSize": 28,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "jClZY",
+                          "name": "Night Steps",
+                          "width": "fill_container",
+                          "gap": 6,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "rectangle",
+                              "cornerRadius": 3,
+                              "id": "u1r0NV",
+                              "name": "Night 1",
+                              "fill": "$accent",
+                              "width": "fill_container",
+                              "height": 6
+                            },
+                            {
+                              "type": "rectangle",
+                              "cornerRadius": 3,
+                              "id": "M6Td6",
+                              "name": "Night 2",
+                              "fill": "$accent",
+                              "width": "fill_container",
+                              "height": 6
+                            },
+                            {
+                              "type": "rectangle",
+                              "cornerRadius": 3,
+                              "id": "ngFux",
+                              "name": "Night 3",
+                              "fill": "$accent",
+                              "width": "fill_container",
+                              "height": 6
+                            },
+                            {
+                              "type": "rectangle",
+                              "cornerRadius": 3,
+                              "id": "oGYXd",
+                              "name": "Night 4",
+                              "fill": "$bg-elevated",
+                              "width": "fill_container",
+                              "height": 6
+                            },
+                            {
+                              "type": "rectangle",
+                              "cornerRadius": 3,
+                              "id": "egGqn",
+                              "name": "Night 5",
+                              "fill": "$bg-elevated",
+                              "width": "fill_container",
+                              "height": 6
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "oDyqm",
+                          "name": "Explanation",
+                          "fill": "$text-secondary",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Record 2 more nights of at least 4 hours to see your report. Only the last 30 days count.",
+                          "lineHeight": 1.35,
+                          "fontFamily": "Inter",
+                          "fontSize": 15,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "Vy9Wg",
+                          "name": "Short Nights",
+                          "fill": "$text-tertiary",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "1 recording was too short to count.",
+                          "lineHeight": 1.35,
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "yAqHY",
+                      "name": "About",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 6,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "OmvHf",
+                          "name": "About Title",
+                          "fill": "$text-primary",
+                          "content": "About this report",
+                          "fontFamily": "Inter",
+                          "fontSize": 15,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "r4gwOG",
+                          "name": "About Text",
+                          "fill": "$text-secondary",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "This report describes sounds recorded on your phone. It doesn't measure breathing or oxygen, and it can't tell whether you have, or don't have, a medical condition. If you're worried about your sleep, or often feel tired, talk to a doctor.",
+                          "lineHeight": 1.35,
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "pT62s",
+                  "name": "Snoring Patterns - Report",
+                  "clip": true,
+                  "width": 393,
+                  "fill": "$bg-primary",
+                  "layout": "vertical",
+                  "gap": 24,
+                  "padding": 20,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "iI08s",
+                      "name": "Sheet Header",
+                      "width": "fill_container",
+                      "gap": 8,
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "wsAtI",
+                          "name": "Sheet Title",
+                          "fill": "$text-primary",
+                          "content": "Snoring Patterns",
+                          "fontFamily": "Inter",
+                          "fontSize": 17,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "j7C56A",
+                          "name": "Close",
+                          "width": 24,
+                          "height": 24,
+                          "icon": "circle-x",
+                          "library": "lucide",
+                          "fill": "$text-tertiary"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "unYY4",
+                      "name": "Summary",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 6,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "rhHwZ",
+                          "name": "Window",
+                          "fill": "$text-tertiary",
+                          "content": "LAST 30 DAYS",
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "600",
+                          "letterSpacing": 1
+                        },
+                        {
+                          "type": "text",
+                          "id": "d2ijCl",
+                          "name": "Headline",
+                          "fill": "$text-primary",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Snoring on 9 of 12 nights",
+                          "lineHeight": 1.15,
+                          "fontFamily": "Inter",
+                          "fontSize": 28,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "M9mPlO",
+                      "name": "Nights Chart",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "oTM6f",
+                          "name": "Bars",
+                          "width": "fill_container",
+                          "height": 88,
+                          "gap": 8,
+                          "alignItems": "end",
+                          "children": [
+                            {
+                              "type": "rectangle",
+                              "cornerRadius": 3,
+                              "id": "eWIwF",
+                              "name": "Night 1",
+                              "fill": "$accent",
+                              "width": "fill_container",
+                              "height": 50
+                            },
+                            {
+                              "type": "rectangle",
+                              "cornerRadius": 3,
+                              "id": "y4b8R",
+                              "name": "Night 2",
+                              "fill": "$accent",
+                              "width": "fill_container",
+                              "height": 62
+                            },
+                            {
+                              "type": "rectangle",
+                              "cornerRadius": 3,
+                              "id": "HtEzq",
+                              "name": "Night 3",
+                              "fill": "$bg-elevated",
+                              "width": "fill_container",
+                              "height": 3
+                            },
+                            {
+                              "type": "rectangle",
+                              "cornerRadius": 3,
+                              "id": "J9peY",
+                              "name": "Night 4",
+                              "fill": "$accent",
+                              "width": "fill_container",
+                              "height": 34
+                            },
+                            {
+                              "type": "rectangle",
+                              "cornerRadius": 3,
+                              "id": "yZKn3",
+                              "name": "Night 5",
+                              "fill": "$accent",
+                              "width": "fill_container",
+                              "height": 70
+                            },
+                            {
+                              "type": "rectangle",
+                              "cornerRadius": 3,
+                              "id": "SYI49",
+                              "name": "Night 6",
+                              "fill": "$bg-elevated",
+                              "width": "fill_container",
+                              "height": 3
+                            },
+                            {
+                              "type": "rectangle",
+                              "cornerRadius": 3,
+                              "id": "fo42x",
+                              "name": "Night 7",
+                              "fill": "$accent",
+                              "width": "fill_container",
+                              "height": 11
+                            },
+                            {
+                              "type": "rectangle",
+                              "cornerRadius": 3,
+                              "id": "xC4sM",
+                              "name": "Night 8",
+                              "fill": "$accent",
+                              "width": "fill_container",
+                              "height": 87
+                            },
+                            {
+                              "type": "rectangle",
+                              "cornerRadius": 3,
+                              "id": "ysCB2",
+                              "name": "Night 9",
+                              "fill": "$accent",
+                              "width": "fill_container",
+                              "height": 45
+                            },
+                            {
+                              "type": "rectangle",
+                              "cornerRadius": 3,
+                              "id": "H5NQZP",
+                              "name": "Night 10",
+                              "fill": "$bg-elevated",
+                              "width": "fill_container",
+                              "height": 3
+                            },
+                            {
+                              "type": "rectangle",
+                              "cornerRadius": 3,
+                              "id": "oH1nm",
+                              "name": "Night 11",
+                              "fill": "$accent",
+                              "width": "fill_container",
+                              "height": 50
+                            },
+                            {
+                              "type": "rectangle",
+                              "cornerRadius": 3,
+                              "id": "dJRZJ",
+                              "name": "Night 12",
+                              "fill": "$accent",
+                              "width": "fill_container",
+                              "height": 78
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "pCLrP",
+                          "name": "Dates",
+                          "width": "fill_container",
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "A85MYY",
+                              "name": "First Date",
+                              "fill": "$text-tertiary",
+                              "content": "Nov 9",
+                              "fontFamily": "Inter",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "text",
+                              "id": "FgWAu",
+                              "name": "Last Date",
+                              "fill": "$text-tertiary",
+                              "content": "Dec 6",
+                              "fontFamily": "Inter",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "SUwtg",
+                          "name": "Caption",
+                          "fill": "$text-tertiary",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Each bar is a night: how much of it was snoring.",
+                          "lineHeight": 1.35,
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "YkegU",
+                      "name": "Findings",
+                      "width": "fill_container",
+                      "fill": "$bg-card",
+                      "cornerRadius": "$radius-card",
+                      "layout": "vertical",
+                      "padding": [
+                        0,
+                        16
+                      ],
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "aCN7Z",
+                          "name": "Usually 18% of the time recorded",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 3,
+                          "padding": [
+                            14,
+                            0
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "cQyux",
+                              "name": "Finding",
+                              "fill": "$text-primary",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Usually 18% of the time recorded",
+                              "lineHeight": 1.35,
+                              "fontFamily": "Inter",
+                              "fontSize": 15,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "exrE6",
+                              "name": "Detail",
+                              "fill": "$text-secondary",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "On nights with snoring. Lowest 4%, highest 31%.",
+                              "lineHeight": 1.35,
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "t5UHW",
+                          "name": "Line",
+                          "fill": "$border",
+                          "width": "fill_container",
+                          "height": 1
+                        },
+                        {
+                          "type": "frame",
+                          "id": "WViXU",
+                          "name": "Different from night to night",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 3,
+                          "padding": [
+                            14,
+                            0
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "osEBI",
+                              "name": "Finding",
+                              "fill": "$text-primary",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Different from night to night",
+                              "lineHeight": 1.35,
+                              "fontFamily": "Inter",
+                              "fontSize": 15,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "oYpTq",
+                              "name": "Detail",
+                              "fill": "$text-secondary",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Some nights had much more snoring than others.",
+                              "lineHeight": 1.35,
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "gtICb",
+                          "name": "Line",
+                          "fill": "$border",
+                          "width": "fill_container",
+                          "height": 1
+                        },
+                        {
+                          "type": "frame",
+                          "id": "s0Nno",
+                          "name": "More snoring than before",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 3,
+                          "padding": [
+                            14,
+                            0
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "l1hGWP",
+                              "name": "Finding",
+                              "fill": "$text-primary",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "More snoring than before",
+                              "lineHeight": 1.35,
+                              "fontFamily": "Inter",
+                              "fontSize": 15,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "gyHRs",
+                              "name": "Detail",
+                              "fill": "$text-secondary",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "The last two weeks compared with the two before.",
+                              "lineHeight": 1.35,
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "NrjxA",
+                      "name": "Data Quality",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "E5kOW8",
+                          "name": "Quality Row",
+                          "width": "fill_container",
+                          "gap": 8,
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "DWF8D",
+                              "name": "Quality Title",
+                              "fill": "$text-primary",
+                              "content": "Data quality",
+                              "fontFamily": "Inter",
+                              "fontSize": 15,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "A2jQ0r",
+                              "name": "Quality Value",
+                              "fill": "$text-primary",
+                              "content": "Fair",
+                              "fontFamily": "Inter",
+                              "fontSize": 15,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "bd4mk",
+                          "name": "Quality Detail",
+                          "fill": "$text-secondary",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "How much was recorded, not how you slept.",
+                          "lineHeight": 1.35,
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Cgdv5",
+                          "name": "Limit",
+                          "width": "fill_container",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "dL6le",
+                              "name": "Dot",
+                              "fill": "$text-tertiary",
+                              "content": "•",
+                              "lineHeight": 1.35,
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "text",
+                              "id": "HDypm",
+                              "name": "Limit Text",
+                              "fill": "$text-secondary",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "2 recordings were too short to count.",
+                              "lineHeight": 1.35,
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "zNAr5",
+                          "name": "Limit",
+                          "width": "fill_container",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "muYDC",
+                              "name": "Dot",
+                              "fill": "$text-tertiary",
+                              "content": "•",
+                              "lineHeight": 1.35,
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "text",
+                              "id": "Z67KOJ",
+                              "name": "Limit Text",
+                              "fill": "$text-secondary",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "On 3 nights, the Snore Interrupter paused recording.",
+                              "lineHeight": 1.35,
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "OoOjp",
+                          "name": "Limit",
+                          "width": "fill_container",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "fNrKR",
+                              "name": "Dot",
+                              "fill": "$text-tertiary",
+                              "content": "•",
+                              "lineHeight": 1.35,
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "text",
+                              "id": "oRshD",
+                              "name": "Limit Text",
+                              "fill": "$text-secondary",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "The phone hears everyone in the room.",
+                              "lineHeight": 1.35,
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "y2bLF",
+                      "name": "About",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 6,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Aytkv",
+                          "name": "About Title",
+                          "fill": "$text-primary",
+                          "content": "About this report",
+                          "fontFamily": "Inter",
+                          "fontSize": 15,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "q4k3D",
+                          "name": "About Text",
+                          "fill": "$text-secondary",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "This report describes sounds recorded on your phone. It doesn't measure breathing or oxygen, and it can't tell whether you have, or don't have, a medical condition. If you're worried about your sleep, or often feel tired, talk to a doctor.",
+                          "lineHeight": 1.35,
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "hpZtV",
+                      "name": "Turn Off",
+                      "width": "fill_container",
+                      "height": 44,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "UFWIT",
+                          "name": "Turn Off Label",
+                          "fill": "$accent",
+                          "content": "Turn Off Snoring Patterns",
+                          "fontFamily": "Inter",
+                          "fontSize": 15,
+                          "fontWeight": "500"
+                        }
+                      ]
                     }
                   ]
                 }
@@ -6100,13 +8388,13 @@
                       "alignItems": "center",
                       "children": [
                         {
-                          "type": "icon_font",
+                          "type": "icon",
                           "id": "VZJOM",
                           "name": "s4wave",
                           "width": 72,
                           "height": 72,
-                          "iconFontName": "audio-lines",
-                          "iconFontFamily": "lucide",
+                          "icon": "audio-lines",
+                          "library": "lucide",
                           "fill": "$text-tertiary"
                         },
                         {
@@ -6245,13 +8533,13 @@
                           "alignItems": "center",
                           "children": [
                             {
-                              "type": "icon_font",
+                              "type": "icon",
                               "id": "mzNqi",
                               "name": "s5pullIcon",
                               "width": 12,
                               "height": 12,
-                              "iconFontName": "refresh-cw",
-                              "iconFontFamily": "lucide",
+                              "icon": "refresh-cw",
+                              "library": "lucide",
                               "fill": "$text-tertiary"
                             },
                             {
@@ -6366,13 +8654,13 @@
                                   "height": 8
                                 },
                                 {
-                                  "type": "icon_font",
+                                  "type": "icon",
                                   "id": "IiSG7",
                                   "name": "s5r1chev",
                                   "width": 16,
                                   "height": 16,
-                                  "iconFontName": "chevron-right",
-                                  "iconFontFamily": "lucide",
+                                  "icon": "chevron-right",
+                                  "library": "lucide",
                                   "fill": "$text-tertiary"
                                 }
                               ]
@@ -6463,12 +8751,12 @@
                                   "height": 8
                                 },
                                 {
-                                  "type": "icon_font",
+                                  "type": "icon",
                                   "id": "hxM7o",
                                   "width": 16,
                                   "height": 16,
-                                  "iconFontName": "chevron-right",
-                                  "iconFontFamily": "lucide",
+                                  "icon": "chevron-right",
+                                  "library": "lucide",
                                   "fill": "$text-tertiary"
                                 }
                               ]
@@ -6559,12 +8847,12 @@
                                   "height": 8
                                 },
                                 {
-                                  "type": "icon_font",
+                                  "type": "icon",
                                   "id": "p1MQ9",
                                   "width": 16,
                                   "height": 16,
-                                  "iconFontName": "chevron-right",
-                                  "iconFontFamily": "lucide",
+                                  "icon": "chevron-right",
+                                  "library": "lucide",
                                   "fill": "$text-tertiary"
                                 }
                               ]
@@ -6655,12 +8943,12 @@
                                   "height": 8
                                 },
                                 {
-                                  "type": "icon_font",
+                                  "type": "icon",
                                   "id": "f9F6e",
                                   "width": 16,
                                   "height": 16,
-                                  "iconFontName": "chevron-right",
-                                  "iconFontFamily": "lucide",
+                                  "icon": "chevron-right",
+                                  "library": "lucide",
                                   "fill": "$text-tertiary"
                                 }
                               ]
@@ -6762,12 +9050,12 @@
                                   "height": 8
                                 },
                                 {
-                                  "type": "icon_font",
+                                  "type": "icon",
                                   "id": "Me5Db",
                                   "width": 16,
                                   "height": 16,
-                                  "iconFontName": "chevron-right",
-                                  "iconFontFamily": "lucide",
+                                  "icon": "chevron-right",
+                                  "library": "lucide",
                                   "fill": "$text-tertiary"
                                 }
                               ]
@@ -6858,12 +9146,12 @@
                                   "height": 8
                                 },
                                 {
-                                  "type": "icon_font",
+                                  "type": "icon",
                                   "id": "HR1FE",
                                   "width": 16,
                                   "height": 16,
-                                  "iconFontName": "chevron-right",
-                                  "iconFontFamily": "lucide",
+                                  "icon": "chevron-right",
+                                  "library": "lucide",
                                   "fill": "$text-tertiary"
                                 }
                               ]
@@ -6954,12 +9242,12 @@
                                   "height": 8
                                 },
                                 {
-                                  "type": "icon_font",
+                                  "type": "icon",
                                   "id": "ttbms",
                                   "width": 16,
                                   "height": 16,
-                                  "iconFontName": "chevron-right",
-                                  "iconFontFamily": "lucide",
+                                  "icon": "chevron-right",
+                                  "library": "lucide",
                                   "fill": "$text-tertiary"
                                 }
                               ]
@@ -7054,23 +9342,23 @@
                           "alignItems": "center",
                           "children": [
                             {
-                              "type": "icon_font",
+                              "type": "icon",
                               "id": "eRudV",
                               "name": "s6shareIcon",
                               "width": 20,
                               "height": 20,
-                              "iconFontName": "share",
-                              "iconFontFamily": "lucide",
+                              "icon": "share",
+                              "library": "lucide",
                               "fill": "$accent"
                             },
                             {
-                              "type": "icon_font",
+                              "type": "icon",
                               "id": "Gfqpy",
                               "name": "s6trashIcon",
                               "width": 20,
                               "height": 20,
-                              "iconFontName": "trash-2",
-                              "iconFontFamily": "lucide",
+                              "icon": "trash-2",
+                              "library": "lucide",
                               "fill": "$accent"
                             }
                           ]
@@ -7118,11 +9406,7 @@
                                   "fill": "#3A3A3C",
                                   "width": 80,
                                   "height": 80,
-                                  "stroke": {
-                                    "align": "center",
-                                    "thickness": 0,
-                                    "fill": "#00000000"
-                                  }
+                                  "stroke": "#00000000"
                                 },
                                 {
                                   "type": "ellipse",
@@ -7187,11 +9471,7 @@
                                   },
                                   "width": 80,
                                   "height": 80,
-                                  "stroke": {
-                                    "align": "center",
-                                    "thickness": 0,
-                                    "fill": "#00000000"
-                                  }
+                                  "stroke": "#00000000"
                                 },
                                 {
                                   "type": "text",
@@ -7253,13 +9533,13 @@
                                           "alignItems": "center",
                                           "children": [
                                             {
-                                              "type": "icon_font",
+                                              "type": "icon",
                                               "id": "rSex2",
                                               "name": "s6sd1icon",
                                               "width": 10,
                                               "height": 10,
-                                              "iconFontName": "timer",
-                                              "iconFontFamily": "lucide",
+                                              "icon": "timer",
+                                              "library": "lucide",
                                               "fill": "$accent"
                                             },
                                             {
@@ -7305,12 +9585,12 @@
                                           "alignItems": "center",
                                           "children": [
                                             {
-                                              "type": "icon_font",
+                                              "type": "icon",
                                               "id": "xXSaf",
                                               "width": 10,
                                               "height": 10,
-                                              "iconFontName": "percent",
-                                              "iconFontFamily": "lucide",
+                                              "icon": "percent",
+                                              "library": "lucide",
                                               "fill": "$snore-light"
                                             },
                                             {
@@ -7363,12 +9643,12 @@
                                           "alignItems": "center",
                                           "children": [
                                             {
-                                              "type": "icon_font",
+                                              "type": "icon",
                                               "id": "IioZk",
                                               "width": 10,
                                               "height": 10,
-                                              "iconFontName": "zap",
-                                              "iconFontFamily": "lucide",
+                                              "icon": "zap",
+                                              "library": "lucide",
                                               "fill": "$score-amber"
                                             },
                                             {
@@ -7412,12 +9692,12 @@
                                           "alignItems": "center",
                                           "children": [
                                             {
-                                              "type": "icon_font",
+                                              "type": "icon",
                                               "id": "vG9So",
                                               "width": 10,
                                               "height": 10,
-                                              "iconFontName": "volume-2",
-                                              "iconFontFamily": "lucide",
+                                              "icon": "volume-2",
+                                              "library": "lucide",
                                               "fill": "$snore-loud"
                                             },
                                             {
@@ -7616,12 +9896,12 @@
                                   "fontWeight": "normal"
                                 },
                                 {
-                                  "type": "icon_font",
+                                  "type": "icon",
                                   "id": "Bq86o",
                                   "width": 14,
                                   "height": 14,
-                                  "iconFontName": "play",
-                                  "iconFontFamily": "lucide",
+                                  "icon": "play",
+                                  "library": "lucide",
                                   "fill": "$accent"
                                 }
                               ]
@@ -7666,12 +9946,12 @@
                                   "fontWeight": "normal"
                                 },
                                 {
-                                  "type": "icon_font",
+                                  "type": "icon",
                                   "id": "HnHwv",
                                   "width": 14,
                                   "height": 14,
-                                  "iconFontName": "play",
-                                  "iconFontFamily": "lucide",
+                                  "icon": "play",
+                                  "library": "lucide",
                                   "fill": "$accent"
                                 }
                               ]
@@ -7716,12 +9996,12 @@
                                   "fontWeight": "normal"
                                 },
                                 {
-                                  "type": "icon_font",
+                                  "type": "icon",
                                   "id": "OCZbF",
                                   "width": 14,
                                   "height": 14,
-                                  "iconFontName": "play",
-                                  "iconFontFamily": "lucide",
+                                  "icon": "play",
+                                  "library": "lucide",
                                   "fill": "$accent"
                                 }
                               ]
@@ -7766,12 +10046,12 @@
                                   "fontWeight": "normal"
                                 },
                                 {
-                                  "type": "icon_font",
+                                  "type": "icon",
                                   "id": "njC2K",
                                   "width": 14,
                                   "height": 14,
-                                  "iconFontName": "play",
-                                  "iconFontFamily": "lucide",
+                                  "icon": "play",
+                                  "library": "lucide",
                                   "fill": "$accent"
                                 }
                               ]
@@ -7837,12 +10117,12 @@
                               "alignItems": "center",
                               "children": [
                                 {
-                                  "type": "icon_font",
+                                  "type": "icon",
                                   "id": "E7PP2",
                                   "width": 12,
                                   "height": 12,
-                                  "iconFontName": "play",
-                                  "iconFontFamily": "lucide",
+                                  "icon": "play",
+                                  "library": "lucide",
                                   "fill": "#FFFFFF"
                                 }
                               ]
@@ -7965,13 +10245,13 @@
                           "fontWeight": "600"
                         },
                         {
-                          "type": "icon_font",
+                          "type": "icon",
                           "id": "vIcxd",
                           "name": "s7waveIcon",
                           "width": 20,
                           "height": 20,
-                          "iconFontName": "audio-lines",
-                          "iconFontFamily": "lucide",
+                          "icon": "audio-lines",
+                          "library": "lucide",
                           "fill": "$snore-light"
                         }
                       ]
@@ -8303,13 +10583,13 @@
                           "alignItems": "center",
                           "children": [
                             {
-                              "type": "icon_font",
+                              "type": "icon",
                               "id": "X1PTX",
                               "name": "s7rew",
                               "width": 28,
                               "height": 28,
-                              "iconFontName": "rewind",
-                              "iconFontFamily": "lucide",
+                              "icon": "rewind",
+                              "library": "lucide",
                               "fill": "$text-secondary"
                             },
                             {
@@ -8324,24 +10604,24 @@
                               "alignItems": "center",
                               "children": [
                                 {
-                                  "type": "icon_font",
+                                  "type": "icon",
                                   "id": "yGdWk",
                                   "width": 28,
                                   "height": 28,
-                                  "iconFontName": "pause",
-                                  "iconFontFamily": "lucide",
+                                  "icon": "pause",
+                                  "library": "lucide",
                                   "fill": "$bg-primary"
                                 }
                               ]
                             },
                             {
-                              "type": "icon_font",
+                              "type": "icon",
                               "id": "W6UgVR",
                               "name": "s7fwd",
                               "width": 28,
                               "height": 28,
-                              "iconFontName": "fast-forward",
-                              "iconFontFamily": "lucide",
+                              "icon": "fast-forward",
+                              "library": "lucide",
                               "fill": "$text-secondary"
                             }
                           ]
@@ -8563,12 +10843,12 @@
                           "alignItems": "center",
                           "children": [
                             {
-                              "type": "icon_font",
+                              "type": "icon",
                               "id": "aZq7V",
                               "width": 56,
                               "height": 56,
-                              "iconFontName": "moon",
-                              "iconFontFamily": "lucide",
+                              "icon": "moon",
+                              "library": "lucide",
                               "fill": "$accent"
                             }
                           ]
@@ -8622,13 +10902,13 @@
                               "alignItems": "center",
                               "children": [
                                 {
-                                  "type": "icon_font",
+                                  "type": "icon",
                                   "id": "XzXx3",
                                   "name": "s9tip1icon",
                                   "width": 16,
                                   "height": 16,
-                                  "iconFontName": "smartphone",
-                                  "iconFontFamily": "lucide",
+                                  "icon": "smartphone",
+                                  "library": "lucide",
                                   "fill": "$accent"
                                 },
                                 {
@@ -8658,13 +10938,13 @@
                               "alignItems": "center",
                               "children": [
                                 {
-                                  "type": "icon_font",
+                                  "type": "icon",
                                   "id": "f3xac",
                                   "name": "s9tip2icon",
                                   "width": 16,
                                   "height": 16,
-                                  "iconFontName": "zap",
-                                  "iconFontFamily": "lucide",
+                                  "icon": "zap",
+                                  "library": "lucide",
                                   "fill": "$accent"
                                 },
                                 {
@@ -8694,12 +10974,12 @@
                               "alignItems": "center",
                               "children": [
                                 {
-                                  "type": "icon_font",
+                                  "type": "icon",
                                   "id": "V5qBMe",
                                   "width": 16,
                                   "height": 16,
-                                  "iconFontName": "bell-off",
-                                  "iconFontFamily": "lucide",
+                                  "icon": "bell-off",
+                                  "library": "lucide",
                                   "fill": "$accent"
                                 },
                                 {
@@ -8765,28 +11045,26 @@
                               "fill": "#1C1C1E",
                               "cornerRadius": 28,
                               "stroke": {
-                                "align": "inside",
-                                "thickness": 1,
-                                "fill": {
-                                  "type": "gradient",
-                                  "gradientType": "linear",
-                                  "enabled": true,
-                                  "rotation": 180,
-                                  "size": {
-                                    "height": 1
+                                "type": "gradient",
+                                "gradientType": "linear",
+                                "enabled": true,
+                                "rotation": 180,
+                                "size": {
+                                  "height": 1
+                                },
+                                "colors": [
+                                  {
+                                    "color": "#FFFFFF08",
+                                    "position": 0
                                   },
-                                  "colors": [
-                                    {
-                                      "color": "#FFFFFF08",
-                                      "position": 0
-                                    },
-                                    {
-                                      "color": "#FF3B3030",
-                                      "position": 1
-                                    }
-                                  ]
-                                }
+                                  {
+                                    "color": "#FF3B3030",
+                                    "position": 1
+                                  }
+                                ]
                               },
+                              "strokeWidth": 1,
+                              "strokeAlignment": "inner",
                               "gap": 12,
                               "padding": [
                                 20,
@@ -8899,11 +11177,9 @@
                           "name": "s10badge",
                           "fill": "#00000000",
                           "cornerRadius": 10,
-                          "stroke": {
-                            "align": "inside",
-                            "thickness": 1,
-                            "fill": "#30D158"
-                          },
+                          "stroke": "#30D158",
+                          "strokeWidth": 1,
+                          "strokeAlignment": "inner",
                           "gap": 4,
                           "padding": [
                             4,
@@ -9013,13 +11289,13 @@
                           "alignItems": "center",
                           "children": [
                             {
-                              "type": "icon_font",
+                              "type": "icon",
                               "id": "LTxzx",
                               "name": "s10snoreIcon",
                               "width": 16,
                               "height": 16,
-                              "iconFontName": "volume-2",
-                              "iconFontFamily": "lucide",
+                              "icon": "volume-2",
+                              "library": "lucide",
                               "fill": "$snore-light"
                             },
                             {
@@ -9175,7 +11451,7 @@
                                   "name": "c1",
                                   "descendants": {
                                     "UfTfN": {
-                                      "iconFontName": "percent"
+                                      "icon": "percent"
                                     },
                                     "D7Puc9": {
                                       "content": "SNORING"
@@ -9193,7 +11469,7 @@
                                   "name": "c2",
                                   "descendants": {
                                     "UfTfN": {
-                                      "iconFontName": "zap"
+                                      "icon": "zap"
                                     },
                                     "D7Puc9": {
                                       "content": "EVENTS"
@@ -9211,7 +11487,7 @@
                                   "name": "c3",
                                   "descendants": {
                                     "UfTfN": {
-                                      "iconFontName": "volume-2"
+                                      "icon": "volume-2"
                                     },
                                     "D7Puc9": {
                                       "content": "PEAK"
@@ -9364,13 +11640,13 @@
                               "alignItems": "center",
                               "children": [
                                 {
-                                  "type": "icon_font",
+                                  "type": "icon",
                                   "id": "juqIY",
                                   "name": "chevI",
                                   "width": 20,
                                   "height": 20,
-                                  "iconFontName": "chevron-left",
-                                  "iconFontFamily": "lucide",
+                                  "icon": "chevron-left",
+                                  "library": "lucide",
                                   "fill": "$accent"
                                 },
                                 {
@@ -9596,13 +11872,13 @@
                                   "alignItems": "center",
                                   "children": [
                                     {
-                                      "type": "icon_font",
+                                      "type": "icon",
                                       "id": "H3dn7",
                                       "name": "musicIcon",
                                       "width": 20,
                                       "height": 20,
-                                      "iconFontName": "music",
-                                      "iconFontFamily": "lucide",
+                                      "icon": "music",
+                                      "library": "lucide",
                                       "fill": "#FFFFFF"
                                     }
                                   ]
@@ -9638,13 +11914,13 @@
                                   ]
                                 },
                                 {
-                                  "type": "icon_font",
+                                  "type": "icon",
                                   "id": "fzZN0",
                                   "name": "songChevron",
                                   "width": 16,
                                   "height": 16,
-                                  "iconFontName": "chevron-right",
-                                  "iconFontFamily": "lucide",
+                                  "icon": "chevron-right",
+                                  "library": "lucide",
                                   "fill": "$text-tertiary"
                                 }
                               ]
@@ -9662,11 +11938,9 @@
                                   "name": "statusBadge",
                                   "fill": "$accent-dim",
                                   "cornerRadius": 100,
-                                  "stroke": {
-                                    "align": "inside",
-                                    "thickness": 1,
-                                    "fill": "$accent"
-                                  },
+                                  "stroke": "$accent",
+                                  "strokeWidth": 1,
+                                  "strokeAlignment": "inner",
                                   "gap": 4,
                                   "padding": [
                                     4,
@@ -9801,12 +12075,12 @@
                       "alignItems": "center",
                       "children": [
                         {
-                          "type": "icon_font",
+                          "type": "icon",
                           "id": "J91UT",
                           "width": 18,
                           "height": 18,
-                          "iconFontName": "chevron-left",
-                          "iconFontFamily": "lucide",
+                          "icon": "chevron-left",
+                          "library": "lucide",
                           "fill": "$accent"
                         },
                         {
@@ -9849,12 +12123,12 @@
                       "alignItems": "center",
                       "children": [
                         {
-                          "type": "icon_font",
+                          "type": "icon",
                           "id": "pfSax",
                           "width": 20,
                           "height": 20,
-                          "iconFontName": "music",
-                          "iconFontFamily": "lucide",
+                          "icon": "music",
+                          "library": "lucide",
                           "fill": "$text-tertiary"
                         },
                         {
@@ -9882,12 +12156,12 @@
                       "alignItems": "center",
                       "children": [
                         {
-                          "type": "icon_font",
+                          "type": "icon",
                           "id": "rcWAw",
                           "width": 20,
                           "height": 20,
-                          "iconFontName": "music",
-                          "iconFontFamily": "lucide",
+                          "icon": "music",
+                          "library": "lucide",
                           "fill": "$text-tertiary"
                         },
                         {
@@ -9910,11 +12184,9 @@
                       "width": "fill_container",
                       "fill": "$bg-card",
                       "cornerRadius": 12,
-                      "stroke": {
-                        "align": "inside",
-                        "thickness": 1.5,
-                        "fill": "$accent"
-                      },
+                      "stroke": "$accent",
+                      "strokeWidth": 1.5,
+                      "strokeAlignment": "inner",
                       "gap": 12,
                       "padding": 14,
                       "alignItems": "center",
@@ -9931,12 +12203,12 @@
                           "alignItems": "center",
                           "children": [
                             {
-                              "type": "icon_font",
+                              "type": "icon",
                               "id": "c2FWwh",
                               "width": 18,
                               "height": 18,
-                              "iconFontName": "music",
-                              "iconFontFamily": "lucide",
+                              "icon": "music",
+                              "library": "lucide",
                               "fill": "#FFFFFF"
                             }
                           ]
@@ -9964,12 +12236,12 @@
                           "alignItems": "center",
                           "children": [
                             {
-                              "type": "icon_font",
+                              "type": "icon",
                               "id": "ks1US",
                               "width": 14,
                               "height": 14,
-                              "iconFontName": "check",
-                              "iconFontFamily": "lucide",
+                              "icon": "check",
+                              "library": "lucide",
                               "fill": "#FFFFFF"
                             }
                           ]
@@ -9988,12 +12260,12 @@
                       "alignItems": "center",
                       "children": [
                         {
-                          "type": "icon_font",
+                          "type": "icon",
                           "id": "HkxsM",
                           "width": 20,
                           "height": 20,
-                          "iconFontName": "music",
-                          "iconFontFamily": "lucide",
+                          "icon": "music",
+                          "library": "lucide",
                           "fill": "$text-tertiary"
                         },
                         {
@@ -10021,12 +12293,12 @@
                       "alignItems": "center",
                       "children": [
                         {
-                          "type": "icon_font",
+                          "type": "icon",
                           "id": "HVaFN",
                           "width": 20,
                           "height": 20,
-                          "iconFontName": "music",
-                          "iconFontFamily": "lucide",
+                          "icon": "music",
+                          "library": "lucide",
                           "fill": "$text-tertiary"
                         },
                         {
@@ -10054,12 +12326,12 @@
                       "alignItems": "center",
                       "children": [
                         {
-                          "type": "icon_font",
+                          "type": "icon",
                           "id": "Wjh0X",
                           "width": 20,
                           "height": 20,
-                          "iconFontName": "music",
-                          "iconFontFamily": "lucide",
+                          "icon": "music",
+                          "library": "lucide",
                           "fill": "$text-tertiary"
                         },
                         {
@@ -10087,12 +12359,12 @@
                       "alignItems": "center",
                       "children": [
                         {
-                          "type": "icon_font",
+                          "type": "icon",
                           "id": "THeST",
                           "width": 20,
                           "height": 20,
-                          "iconFontName": "music",
-                          "iconFontFamily": "lucide",
+                          "icon": "music",
+                          "library": "lucide",
                           "fill": "$text-tertiary"
                         },
                         {
@@ -10120,12 +12392,12 @@
                       "alignItems": "center",
                       "children": [
                         {
-                          "type": "icon_font",
+                          "type": "icon",
                           "id": "FHHlz",
                           "width": 20,
                           "height": 20,
-                          "iconFontName": "music",
-                          "iconFontFamily": "lucide",
+                          "icon": "music",
+                          "library": "lucide",
                           "fill": "$text-tertiary"
                         },
                         {
@@ -10153,12 +12425,12 @@
                       "alignItems": "center",
                       "children": [
                         {
-                          "type": "icon_font",
+                          "type": "icon",
                           "id": "kIWEd",
                           "width": 20,
                           "height": 20,
-                          "iconFontName": "music",
-                          "iconFontFamily": "lucide",
+                          "icon": "music",
+                          "library": "lucide",
                           "fill": "$text-tertiary"
                         },
                         {
@@ -10383,12 +12655,12 @@
                               "alignItems": "center",
                               "children": [
                                 {
-                                  "type": "icon_font",
+                                  "type": "icon",
                                   "id": "fuqSB",
                                   "width": 16,
                                   "height": 16,
-                                  "iconFontName": "settings",
-                                  "iconFontFamily": "lucide",
+                                  "icon": "settings",
+                                  "library": "lucide",
                                   "fill": "#FFFFFF"
                                 }
                               ]
@@ -10542,12 +12814,12 @@
                                       "alignItems": "center",
                                       "children": [
                                         {
-                                          "type": "icon_font",
+                                          "type": "icon",
                                           "id": "kBGtY",
                                           "width": 16,
                                           "height": 16,
-                                          "iconFontName": "timer",
-                                          "iconFontFamily": "lucide",
+                                          "icon": "timer",
+                                          "library": "lucide",
                                           "fill": "#FFFFFF"
                                         }
                                       ]
@@ -10676,12 +12948,12 @@
                                       "alignItems": "center",
                                       "children": [
                                         {
-                                          "type": "icon_font",
+                                          "type": "icon",
                                           "id": "v2Hm8",
                                           "width": 16,
                                           "height": 16,
-                                          "iconFontName": "file-plus",
-                                          "iconFontFamily": "lucide",
+                                          "icon": "file-plus",
+                                          "library": "lucide",
                                           "fill": "#FFFFFF"
                                         }
                                       ]
@@ -10744,12 +13016,12 @@
                                       "alignItems": "center",
                                       "children": [
                                         {
-                                          "type": "icon_font",
+                                          "type": "icon",
                                           "id": "gY8LI",
                                           "width": 16,
                                           "height": 16,
-                                          "iconFontName": "scissors",
-                                          "iconFontFamily": "lucide",
+                                          "icon": "scissors",
+                                          "library": "lucide",
                                           "fill": "#FFFFFF"
                                         }
                                       ]
@@ -10843,12 +13115,12 @@
                                       "alignItems": "center",
                                       "children": [
                                         {
-                                          "type": "icon_font",
+                                          "type": "icon",
                                           "id": "ZREPA",
                                           "width": 16,
                                           "height": 16,
-                                          "iconFontName": "palette",
-                                          "iconFontFamily": "lucide",
+                                          "icon": "palette",
+                                          "library": "lucide",
                                           "fill": "#FFFFFF"
                                         }
                                       ]
@@ -10942,12 +13214,12 @@
                                       "alignItems": "center",
                                       "children": [
                                         {
-                                          "type": "icon_font",
+                                          "type": "icon",
                                           "id": "mXiyC",
                                           "width": 16,
                                           "height": 16,
-                                          "iconFontName": "trash-2",
-                                          "iconFontFamily": "lucide",
+                                          "icon": "trash-2",
+                                          "library": "lucide",
                                           "fill": "#FFFFFF"
                                         }
                                       ]
@@ -11017,12 +13289,12 @@
                                       "alignItems": "center",
                                       "children": [
                                         {
-                                          "type": "icon_font",
+                                          "type": "icon",
                                           "id": "m9XUSu",
                                           "width": 16,
                                           "height": 16,
-                                          "iconFontName": "info",
-                                          "iconFontFamily": "lucide",
+                                          "icon": "info",
+                                          "library": "lucide",
                                           "fill": "#FFFFFF"
                                         }
                                       ]
@@ -11073,12 +13345,12 @@
                                       "alignItems": "center",
                                       "children": [
                                         {
-                                          "type": "icon_font",
+                                          "type": "icon",
                                           "id": "K8Fk0S",
                                           "width": 16,
                                           "height": 16,
-                                          "iconFontName": "star",
-                                          "iconFontFamily": "lucide",
+                                          "icon": "star",
+                                          "library": "lucide",
                                           "fill": "#FFFFFF"
                                         }
                                       ]
@@ -11176,13 +13448,13 @@
                       "alignItems": "center",
                       "children": [
                         {
-                          "type": "icon_font",
+                          "type": "icon",
                           "id": "Xju6P",
                           "name": "s12icon",
                           "width": 72,
                           "height": 72,
-                          "iconFontName": "mic",
-                          "iconFontFamily": "lucide",
+                          "icon": "mic",
+                          "library": "lucide",
                           "fill": "$accent"
                         },
                         {
@@ -11217,11 +13489,9 @@
                           "id": "S198m",
                           "name": "badge",
                           "cornerRadius": 20,
-                          "stroke": {
-                            "align": "inside",
-                            "thickness": 1,
-                            "fill": "#30D158"
-                          },
+                          "stroke": "#30D158",
+                          "strokeWidth": 1,
+                          "strokeAlignment": "inner",
                           "gap": 6,
                           "padding": [
                             8,
@@ -11230,12 +13500,12 @@
                           "alignItems": "center",
                           "children": [
                             {
-                              "type": "icon_font",
+                              "type": "icon",
                               "id": "svrYA",
                               "width": 16,
                               "height": 16,
-                              "iconFontName": "shield-check",
-                              "iconFontFamily": "lucide",
+                              "icon": "shield-check",
+                              "library": "lucide",
                               "fill": "#30D158"
                             },
                             {
@@ -11483,13 +13753,13 @@
                           "justifyContent": "center",
                           "children": [
                             {
-                              "type": "icon_font",
+                              "type": "icon",
                               "id": "UfTfN",
                               "name": "scIcon",
                               "width": 20,
                               "height": 20,
-                              "iconFontName": "timer",
-                              "iconFontFamily": "lucide",
+                              "icon": "timer",
+                              "library": "lucide",
                               "fill": "$accent"
                             },
                             {
@@ -11533,11 +13803,7 @@
                               "fill": "#3A3A3C",
                               "width": 150,
                               "height": 150,
-                              "stroke": {
-                                "align": "center",
-                                "thickness": 0,
-                                "fill": "#00000000"
-                              }
+                              "stroke": "#00000000"
                             },
                             {
                               "type": "ellipse",
@@ -11602,11 +13868,7 @@
                               },
                               "width": 150,
                               "height": 150,
-                              "stroke": {
-                                "align": "center",
-                                "thickness": 0,
-                                "fill": "#00000000"
-                              }
+                              "stroke": "#00000000"
                             },
                             {
                               "type": "text",
@@ -12242,13 +14504,13 @@
                                   "height": 8
                                 },
                                 {
-                                  "type": "icon_font",
+                                  "type": "icon",
                                   "id": "sej5d",
                                   "name": "srChev",
                                   "width": 16,
                                   "height": 16,
-                                  "iconFontName": "chevron-right",
-                                  "iconFontFamily": "lucide",
+                                  "icon": "chevron-right",
+                                  "library": "lucide",
                                   "fill": "$text-tertiary"
                                 }
                               ]
@@ -12332,11 +14594,9 @@
                               "height": 62,
                               "fill": "$bg-card",
                               "cornerRadius": 36,
-                              "stroke": {
-                                "align": "inside",
-                                "thickness": 1,
-                                "fill": "$border"
-                              },
+                              "stroke": "$border",
+                              "strokeWidth": 1,
+                              "strokeAlignment": "inner",
                               "padding": 4,
                               "alignItems": "center",
                               "children": [
@@ -12354,13 +14614,13 @@
                                   "alignItems": "center",
                                   "children": [
                                     {
-                                      "type": "icon_font",
+                                      "type": "icon",
                                       "id": "Z9ITa4",
                                       "name": "tbStatIcon",
                                       "width": 18,
                                       "height": 18,
-                                      "iconFontName": "bar-chart",
-                                      "iconFontFamily": "lucide",
+                                      "icon": "bar-chart",
+                                      "library": "lucide",
                                       "fill": "$text-primary"
                                     },
                                     {
@@ -12389,13 +14649,13 @@
                                   "alignItems": "center",
                                   "children": [
                                     {
-                                      "type": "icon_font",
+                                      "type": "icon",
                                       "id": "GkgqX",
                                       "name": "tbSessionsIcon",
                                       "width": 18,
                                       "height": 18,
-                                      "iconFontName": "activity",
-                                      "iconFontFamily": "lucide",
+                                      "icon": "activity",
+                                      "library": "lucide",
                                       "fill": "$tab-inactive"
                                     },
                                     {
@@ -12424,13 +14684,13 @@
                                   "alignItems": "center",
                                   "children": [
                                     {
-                                      "type": "icon_font",
+                                      "type": "icon",
                                       "id": "gCwwh",
                                       "name": "tbSettIcon",
                                       "width": 18,
                                       "height": 18,
-                                      "iconFontName": "settings",
-                                      "iconFontFamily": "lucide",
+                                      "icon": "settings",
+                                      "library": "lucide",
                                       "fill": "$tab-inactive"
                                     },
                                     {
@@ -12485,13 +14745,13 @@
                                   "alignItems": "center",
                                   "children": [
                                     {
-                                      "type": "icon_font",
+                                      "type": "icon",
                                       "id": "P13UM",
                                       "name": "ftStatIcon",
                                       "width": 22,
                                       "height": 22,
-                                      "iconFontName": "chart-no-axes-column-increasing",
-                                      "iconFontFamily": "lucide",
+                                      "icon": "chart-no-axes-column-increasing",
+                                      "library": "lucide",
                                       "fill": "$accent"
                                     },
                                     {
@@ -12518,13 +14778,13 @@
                                   "alignItems": "center",
                                   "children": [
                                     {
-                                      "type": "icon_font",
+                                      "type": "icon",
                                       "id": "LA0gU",
                                       "name": "ftSessionsIcon",
                                       "width": 22,
                                       "height": 22,
-                                      "iconFontName": "audio-lines",
-                                      "iconFontFamily": "lucide",
+                                      "icon": "audio-lines",
+                                      "library": "lucide",
                                       "fill": "$tab-inactive"
                                     },
                                     {
@@ -12551,13 +14811,13 @@
                                   "alignItems": "center",
                                   "children": [
                                     {
-                                      "type": "icon_font",
+                                      "type": "icon",
                                       "id": "btBma",
                                       "name": "ftSettIcon",
                                       "width": 22,
                                       "height": 22,
-                                      "iconFontName": "settings",
-                                      "iconFontFamily": "lucide",
+                                      "icon": "settings",
+                                      "library": "lucide",
                                       "fill": "$tab-inactive"
                                     },
                                     {
@@ -12636,33 +14896,33 @@
                               "alignItems": "center",
                               "children": [
                                 {
-                                  "type": "icon_font",
+                                  "type": "icon",
                                   "id": "Zv5Cp",
                                   "name": "iosSig",
                                   "width": 16,
                                   "height": 16,
-                                  "iconFontName": "signal",
-                                  "iconFontFamily": "lucide",
+                                  "icon": "signal",
+                                  "library": "lucide",
                                   "fill": "$text-primary"
                                 },
                                 {
-                                  "type": "icon_font",
+                                  "type": "icon",
                                   "id": "HPSMD",
                                   "name": "iosWifi",
                                   "width": 16,
                                   "height": 16,
-                                  "iconFontName": "wifi",
-                                  "iconFontFamily": "lucide",
+                                  "icon": "wifi",
+                                  "library": "lucide",
                                   "fill": "$text-primary"
                                 },
                                 {
-                                  "type": "icon_font",
+                                  "type": "icon",
                                   "id": "ZN6M9",
                                   "name": "iosBatt",
                                   "width": 22,
                                   "height": 16,
-                                  "iconFontName": "battery-full",
-                                  "iconFontFamily": "lucide",
+                                  "icon": "battery-full",
+                                  "library": "lucide",
                                   "fill": "$text-primary"
                                 }
                               ]
@@ -12830,5 +15090,6 @@
       "type": "color",
       "value": "#8E8E93"
     }
-  }
+  },
+  "fileToken": "ba2d56ee-f09b-4174-9a94-4b3fb8e4e679"
 }
