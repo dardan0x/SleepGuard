@@ -35,7 +35,7 @@ Checked against the code on 2026-11-26 (SleepGuardShared 0.37.0; F28 added on 20
 | **Persistence** | SwiftData, local only, opened through a `VersionedSchema` migration plan |
 | **Audio / ML** | AVAudioEngine, Apple **SoundAnalysis** (built-in classifier, ~300 sound classes), Accelerate/vDSP FFT |
 | **Health** | HealthKit: reads Watch sleep stages, writes sleep sessions |
-| **Shared core** | [SleepGuardShared](https://github.com/dardan0x/SleepGuardShared) 0.38.0 (exact pin): domain rules (`SleepCore`), the nights database (`SleepStore`), audio (`SleepAudioKit`), files, settings, HealthKit, logging, notifications, strings, melodies, design kit, screen content |
+| **Shared core** | [SleepGuardShared](https://github.com/dardan0x/SleepGuardShared) 0.38.1 (exact pin): domain rules (`SleepCore`), the nights database (`SleepStore`), audio (`SleepAudioKit`), files, settings, HealthKit, logging, notifications, strings, melodies, design kit, screen content |
 | **Dependency injection** | [Factory](https://github.com/hmlongco/Factory) 3.5 (`FactoryKit`), protocol-typed |
 | **Remote** | Firebase Remote Config (feature flags, tabs), Crashlytics, Analytics, Messaging. **Only the app target** links Firebase |
 | **Privacy** | No accounts and no servers for user data. Audio never leaves the phone. Privacy manifests for the app and the widget |
@@ -239,7 +239,7 @@ The seven feature rows (Onboarding to Learn) are targets of one `Packages/Featur
 
 | Dependency | Used by | Why |
 |---|---|---|
-| `dardan0x/SleepGuardShared` 0.38.0 (exact) | Every package except Platform and Routing | The shared core ([§2.5](#25-the-shared-core-sleepguardshared)); this project's own |
+| `dardan0x/SleepGuardShared` 0.38.1 (exact) | Every package except Platform and Routing | The shared core ([§2.5](#25-the-shared-core-sleepguardshared)); this project's own |
 | `hmlongco/Factory` 3.5.2 (`FactoryKit`) | Services, DesignSystem, every feature | Compile-time-safe DI container, `@Injected` |
 | `firebase/firebase-ios-sdk` 12.14 (Remote Config, Crashlytics, Analytics, Messaging) | App target only | Feature flags, crash reports, push. Kept out of the packages on purpose |
 | Apple frameworks | — | SwiftUI, SwiftData, Swift Charts, AVFoundation, SoundAnalysis, Accelerate, HealthKit, WidgetKit, UserNotifications, os |

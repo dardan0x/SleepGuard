@@ -35,7 +35,7 @@ An opt-in report over several nights: how often and how much snoring was detecte
 ## Waiting on the owner
 
 - Recorded clips, with consent, to label (none available as of 2026-12-07). Until then the rhythm finding stays off.
-- A tag on the shared feature branch for the chart fix (0.38.1), once SleepGuardUIKitWay is connected.
+- Merge the feature branches: SleepGuardShared first, with a merge commit, then the apps.
 - **Before release:** a legal review of the wording; first-run time, battery and an interrupter night on a phone.
 
 ## Notes
@@ -53,4 +53,4 @@ An opt-in report over several nights: how often and how much snoring was detecte
 - F28-T7: a test in the shared repo rejects words such as "apnea", "risk" and "normal" in the feature's strings.
 - F28-T8: the storage limits could delete the clip being recorded if they ran during a night (nothing names it yet). They now skip while recording.
 - F28-T9: checked on a simulator: flag off and on, intro, on, report, off, too few nights, the Settings switch after a relaunch, and a 0.37.0 store opening. Not checked on a phone.
-- F28-T9: bars were scaled to the highest night, so nights of 1% and 4% looked very different next to "Similar from night to night". Fixed in the shared repo, unreleased.
+- F28-T9: bars were scaled to the highest night, so nights of 1% and 4% looked very different next to "Similar from night to night". Fixed in shared 0.38.1.

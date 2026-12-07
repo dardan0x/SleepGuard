@@ -382,7 +382,7 @@ _Most recent first. The AI appends here after every task._
 
 | Task | Feature | Started | Assignee |
 |------|---------|---------|----------|
-| F28 | F28 | 2026-12-07 | AI: the same feature in SleepGuardUIKitWay (its F15), then shared 0.38.1 |
+| F28 | F28 | 2026-12-07 | User: merge the feature branches (SleepGuardShared first), phone checks, wording review |
 | F27 | F27 | — | User: merge the branch; real night on a device (decimator, interruptions, thermal) |
 | F23-T6 | F23 | — | Waiting for labelled real nights (user). Then merge F22 + F23 into `main`. User: real night on device (F22-T10), then merge F22 (and F23 on top) into `main` |
 
