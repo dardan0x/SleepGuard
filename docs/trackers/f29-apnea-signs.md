@@ -59,10 +59,11 @@ Check patients by marked events per hour of sleep, in the same 40 minutes (worke
 
 - **The decision after T3:** continue with the pause sign, or with Apple Watch data only.
 
-- **For T3:** one night from an iPhone with the Debug raw recording on (5 GB or more free).
+- **For T3:** one night from an iPhone with the Debug raw recording on (about 5.5 GB for 8 hours), shared from the night's detail screen. Share it before turning the setting off: the storage limits apply again then.
 
 ## Notes
 
+- F29-T3: the first phone night was lost: the default 500 MB limit most likely deleted the raw recording when the night was saved. Debug builds now skip the storage limits while raw recording is on, and show the share button on nights with clips. Xcode's tools can't read the app group folder.
 - F29-T3: gasps dropped as a supporting sign. Apple's classifier rarely hears them (ADR 0013).
 - F29-T2: `BreathingPauseFinder`, `BreathingLevelMeter`, `NightBreathing` in SleepCore; `CaptureEngine.start(measuresBreathing:)`. Nothing in the apps uses it yet, and detection output is unchanged.
 - F29-T1: approval covers T1–T3. The rest starts after the owner has seen T3's results.
