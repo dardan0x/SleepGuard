@@ -2,7 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-12-08
-- **Task:** F29-T1
+- **Task:** F29-T1; results and the gasp change added in F29-T3
 
 ## Context
 
@@ -23,10 +23,11 @@ Three facts shape it:
 | Source | Role |
 |---|---|
 | Pauses in breathing sound that repeat over several nights | Sign |
-| Gasps as breathing returns | Supports the pause sign |
 | Apple Watch Breathing Disturbances, by Apple's published rule, or Apple's notification | Sign, labelled as Apple's |
 | Watch sleep stages | Leave out time awake |
 | Snoring | Context. Never a sign alone |
+
+**Gasps were dropped in F29-T3.** On the tuning patients, Apple's sound classifier gave a gasp a confidence of 0.3 or more after only 9% of marked apneas (2% elsewhere).
 
 - **Never shown:** a percentage, a risk level, AHI, "normal", or good/bad colours.
 - **"No signs found" always adds that it can't rule out sleep apnea.** The symptoms that need a doctor are shown whatever the result.
@@ -38,6 +39,16 @@ Three facts shape it:
 
 **Proof before screens.** The finder is tested on sleep-lab nights with expert-marked events (F29-T3) before any UI is built. The bar, set before looking at results: on patients not used for tuning, at least 70% of found pauses overlap a marked event, and pauses per hour rise with the real severity (rank correlation of at least 0.6). If it misses, the pause sign stays off.
 
+**Result: the bar is met, mostly on severe apnea.** 48 patients not used for tuning, 40 minutes each, evaluated once with the settings committed beforehand:
+
+| | Result | Bar |
+|---|---|---|
+| Pauses at least half inside marked events | 90% of 387 (the same pauses moved to other times: 48%) | 70% |
+| Rank correlation of pauses per hour heard with marked events per hour of sleep in the same 40 minutes | 0.75 | 0.6 |
+| Marked events caught | 27% | none set |
+
+Patients with 60 or more marked events an hour gave 311 of the 387 pauses. In the 14 patients under 15 an hour, all 8 pauses found were wrong. So single pauses mean nothing; only many of them, in a night that was heard well enough, can be a sign. The limits for that aren't set yet. The [tracker](../trackers/f29-apnea-signs.md) has the breakdown.
+
 ## Consequences
 
 **Better:**
@@ -48,6 +59,7 @@ Three facts shape it:
 **Limits, honestly:**
 - An improved finder can't be run again on old nights. The report covers 30 days, so it catches up within a month.
 - Shallow breathing (hypopnea) is mostly missed, quiet breathers may not be heard, and a partner can hide or cause a pause.
+- Finding nothing says little: 15 of the 48 patients were heard less than a quarter of the time, and 10 of those had 15 or more marked events an hour.
 - The sleep-lab data has almost no healthy sleepers, so it can't measure false alarms. It also uses a lab microphone above the bed, not a phone on a nightstand.
 - The thresholds are engineering choices, not clinical ones.
 
