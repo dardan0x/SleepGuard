@@ -9,6 +9,7 @@ title: Sleep apnea signs - pause finder and sleep-lab test
 - F29-T1: ADR 0013 and the tracker.
 - F29-T2 (SleepGuardShared): finds pauses in breathing sound, live, from one level per sample.
 - F29-T3 (SleepGuardShared), first half: the finder tested on sleep-lab recordings. It meets the bar. The phone night is still to do.
+- F29-T3: Debug builds keep raw recordings past the storage limits and share them on nights with clips. The first phone night was lost without this.
 
 ### Technical Details
 - The level is the 1-4 kHz band. Breathing counts as heard while regular breaths stand out from the room's recent noise.
@@ -21,6 +22,9 @@ title: Sleep apnea signs - pause finder and sleep-lab test
 | `docs/adr/0013-apnea-signs.md` | new | What the feature may claim; T3 result; gasps dropped |
 | `docs/trackers/f29-apnea-signs.md` | new | Tasks, sleep-lab result, what waits on the owner |
 | `docs/FeatureTracker.md` | edited | F29 row, activity log, currently active |
+| `Packages/Services/Sources/Services/StorageLimitEnforcer.swift` | +7 | Debug: no limits while raw recording is on |
+| `Packages/Services/Tests/StorageLimitEnforcerTests.swift` | +22 | The limits with raw recording on and off |
+| `Packages/Features/Sources/Recordings/Views/SessionDetailLoadedView.swift` | +11/-1 | Debug: share button whenever a raw recording exists |
 | Shared `Sources/SleepCore/Breathing/` | new | `NightBreathing`, `BreathingPauseFinder`, `BreathingLevelMeter` |
 | Shared `Sources/SleepCore/Audio/Biquad.swift` | moved | Out of `SnoreLevelMeter.swift` |
 | Shared `Sources/SleepAudioKit/Capture/` | edited | `CaptureSample.breathingDB`, measured only with `measuresBreathing` |
@@ -35,13 +39,14 @@ title: Sleep apnea signs - pause finder and sleep-lab test
 - **Gasps dropped**: Apple's classifier rarely hears them.
 
 ### Build Status
-- Shared tests passed in F29-T2, with detection fixtures unchanged. T3 adds only scripts and docs. No app code changed, so the apps weren't rebuilt.
+- Shared tests passed in F29-T2, with detection fixtures unchanged. T3 adds only scripts and docs there.
+- SleepGuard: **BUILD SUCCEEDED**, 72 Services tests passed. The share button hasn't been tried on a phone yet.
 
 ### Suggested Branch
-`feature/f29/t3-pause-check` (merged into `feature/f29-apnea-signs`)
+`feature/f29/t3-pause-check` and `feature/f29/t3-raw-recording` (merged into `feature/f29-apnea-signs`)
 
 ### Suggested Commit
-`F29-T3 — Sleep-lab result of the pause finder`
+`F29-T3 — Sleep-lab result of the pause finder`, `F29-T3 — Debug: keep and share raw recordings`
 
 ### Changes done
 - ADR 0013 and the trackers carry the result and its limits.

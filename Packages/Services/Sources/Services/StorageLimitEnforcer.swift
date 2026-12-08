@@ -58,6 +58,13 @@ public final class StorageLimitEnforcer: Sendable, StorageLimitEnforcing {
     // Resolved here, not stored: this type is `Sendable` and can't hold the
     // main-actor preferences store. Tests use the explicit-limits overload.
     let prefs = Container.shared.userPreferences()
+    #if DEBUG
+    // One raw recording is bigger than the largest limit, so it would be
+    // deleted as soon as its night is saved. Leftovers still go.
+    if prefs.preserveRawAudio {
+      return await enforceLimits(modelContext: modelContext, maxDays: nil, maxMB: nil)
+    }
+    #endif
     return await enforceLimits(
       modelContext: modelContext,
       maxDays: prefs.limitDaysEnabled ? prefs.maxDays : nil,
