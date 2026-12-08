@@ -84,7 +84,7 @@ Last updated: 2026-12-08
 | F26 | Shared Settings Content | P2 | Done | 6/6 | ██████████ 100% | [tracker](trackers/f26-shared-settings-content.md) |
 | F27 | Architecture Interrogation Fixes | P0/P1 | Done (device night pending) | 31/31 | ██████████ 100% | [tracker](trackers/f27-architecture-interrogation-fixes.md) |
 | F28 | Snoring Patterns | P1 | Done | 9/9 | ██████████ 100% | [tracker](trackers/f28-snoring-patterns.md) |
-| F29 | Sleep Apnea Signs | P1 | In Progress | 1/8 | █░░░░░░░░░ 13% | [tracker](trackers/f29-apnea-signs.md) |
+| F29 | Sleep Apnea Signs | P1 | In Progress (owner's decision on T3) | 2/8 | ██░░░░░░░░ 25% | [tracker](trackers/f29-apnea-signs.md) |
 
 ## Activity Log
 
@@ -92,6 +92,8 @@ _Most recent first. The AI appends here after every task._
 
 | Date | Task | Action | Notes |
 |------|------|--------|-------|
+| 2026-12-08 | F29-T3 | Sleep-lab test done | 48 unseen patients: 90% of pauses right (chance 48%), rank correlation 0.75; meets the bar, mostly on severe apnea. Phone night pending |
+| 2026-12-08 | F29-T2 | Completed | Shared: breathing level and pause finder; not used by the apps yet |
 | 2026-12-08 | F29-T1 | Completed | ADR 0013: apnea signs are listed, never scored; Debug builds only; tested on sleep-lab nights before any screen |
 | 2026-12-07 | F28-T9 | Completed | Snoring Patterns card, sheet and Settings switch, behind a remote flag that is off |
 | 2026-12-07 | F28-T8 | Completed | Shared 0.38.0; `SnoreMeasurer`; storage limits skip while a night records |
@@ -384,7 +386,7 @@ _Most recent first. The AI appends here after every task._
 
 | Task | Feature | Started | Assignee |
 |------|---------|---------|----------|
-| F29-T2 | F29 | 2026-12-08 | Claude |
+| F29-T3 | F29 | 2026-12-08 | User: one phone night; decide how to continue |
 | F28 | F28 | 2026-12-07 | User: phone checks, wording review |
 | F27 | F27 | — | User: merge the branch; real night on a device (decimator, interruptions, thermal) |
 | F23-T6 | F23 | — | Waiting for labelled real nights (user). Then merge F22 + F23 into `main`. User: real night on device (F22-T10), then merge F22 (and F23 on top) into `main` |
