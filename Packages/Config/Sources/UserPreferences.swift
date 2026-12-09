@@ -339,6 +339,20 @@ public final class UserPreferences: UserPreferencesStoring {
     }
   }
 
+  /// Listen for pauses in breathing while recording (Sleep Apnea Signs).
+  /// Off by default; only Debug builds read it.
+  public var apneaSignsEnabled: Bool {
+    get {
+      access(keyPath: \.apneaSignsEnabled)
+      return settings.apneaSignsEnabled
+    }
+    set {
+      withMutation(keyPath: \.apneaSignsEnabled) {
+        settings.apneaSignsEnabled = newValue
+      }
+    }
+  }
+
   // MARK: - Notifications soft-ask
 
   /// Number of app launches, used to gate the notification soft-ask.

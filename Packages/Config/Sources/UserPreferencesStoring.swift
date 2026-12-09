@@ -30,6 +30,8 @@ public protocol UserPreferencesStoring: AnyObject, Observable {
   var profilePromptDismissCount: Int { get set }
   var briefingEnabled: Bool { get set }
   var snoringPatternsEnabled: Bool { get set }
+  /// Listen for pauses in breathing while recording (Sleep Apnea Signs, Debug only).
+  var apneaSignsEnabled: Bool { get set }
   var appOpenCount: Int { get set }
   var notificationSoftAskDismissed: Bool { get set }
 }

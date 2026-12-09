@@ -22,14 +22,17 @@ extension SettingsView {
   var recording: SettingsRecording {
     #if DEBUG
     let preserveRawAudio: Binding<Bool>? = binding(\.preserveRawAudio)
+    let apneaSigns: Binding<Bool>? = binding(\.apneaSignsEnabled)
     #else
     let preserveRawAudio: Binding<Bool>? = nil
+    let apneaSigns: Binding<Bool>? = nil
     #endif
     return SettingsRecording(
       sensitivity: binding(\.detectionSensitivity),
       sleepTalking: appConfig.isEnabled(.sleepTalkingDetection) ? binding(\.detectSleepTalking) : nil,
       preserveRawAudio: preserveRawAudio,
-      snoringPatterns: appConfig.isEnabled(.snoringPatterns) ? snoringPatternsBinding : nil)
+      snoringPatterns: appConfig.isEnabled(.snoringPatterns) ? snoringPatternsBinding : nil,
+      apneaSigns: apneaSigns)
   }
 
   var profile: SettingsProfile {

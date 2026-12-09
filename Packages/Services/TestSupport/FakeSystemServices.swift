@@ -14,6 +14,9 @@ public final class FakeAudioRecorder: AudioRecording {
   public var spectralScore: Float = 0
   public var snoreConfidence: Float = 0
   public var speechConfidence: Float = 0
+  public var breathingDB: Double?
+  /// What the last `startRecording` asked for.
+  public private(set) var measuresBreathing = false
   public var hasPermission: Bool
   public private(set) var currentEventID: UUID?
   public var onLevels: (@MainActor (Date) -> Void)?
@@ -25,7 +28,11 @@ public final class FakeAudioRecorder: AudioRecording {
 
   public func checkPermission() {}
   public func requestPermission() async -> Bool { hasPermission }
-  public func startRecording(rawAudioFileName _: String?) throws { isRecording = true }
+  public func startRecording(rawAudioFileName _: String?, measuresBreathing: Bool) throws {
+    isRecording = true
+    self.measuresBreathing = measuresBreathing
+  }
+
   public func pauseRecording() { isPaused = true }
   public func resumeRecording() { isPaused = false }
 
