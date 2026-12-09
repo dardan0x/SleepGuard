@@ -26,7 +26,7 @@ A switch that makes each night listen for pauses in breathing as well as snoring
 | F29-T2 | Breathing level and pause finder | Logic | Done | T1 | Shared | 2026-12-08 | 2026-12-08 |
 | F29-T3 | Test on sleep-lab nights and on a phone night | Research | Done (owner continued, 2026-12-09) | T2 | Shared | 2026-12-08 | 2026-12-09 |
 | F29-T4 | `breathing` on the night, checkpoint, store, preference; measured while recording in Debug | Model | Done | T3 | Shared, SleepGuard | 2026-12-09 | 2026-12-09 |
-| F29-T5 | Apple Health read and combining rules | Logic | Backlog | T4 | Shared | — | — |
+| F29-T5 | Apple Health read and combining rules | Logic | Done | T4 | Shared | 2026-12-09 | 2026-12-09 |
 | F29-T6 | UI in SwiftUI, no `.pen` (owner, 2026-12-09): card done; segmented sheet, explainer, placement animation, report | Design | In Progress: card approved | T5 | Shared | 2026-12-09 | — |
 | F29-T7 | Strings, PDF, tests | UI | Backlog | T6, owner checks screenshots | Shared | — | — |
 | F29-T8 | Health, screen, Statistics card, feature doc | UI | Backlog | T7, release tag | SleepGuard | — | — |
@@ -35,7 +35,7 @@ A switch that makes each night listen for pauses in breathing as well as snoring
 
 - **One feature.** Snoring Patterns goes inside Sleep Apnea Signs: one highlighted card on Statistics, a sheet with a segmented control, **Breathing** (default) | **Snoring**. Each segment keeps its own switch and states. Release builds keep the plain Snoring Patterns card and sheet.
 - **Name.** Card: "Sleep Apnea Signs?" with "Let your phone listen for pauses in your breathing."; sheet: "Sleep Apnea Signs". Debug only.
-- **Highlight.** `Palette.highlight`, SleepGuard `#2F5FE8`; `highlightCard()` in the design kit. SleepGuardUIKitWay brands set their own in F16 (proposed: Nocturne `#5B4BFF`, Dawn `#C84B2F` or a blue, Lite `#2B7FD9`).
+- **Highlight.** `Palette.highlight`, SleepGuard `#2F5FE8`; `highlightCard()` in the design kit. SleepGuardUIKitWay brands set their own in F16: Nocturne `#5B4BFF`, Dawn a blue `#3B6FD4` (owner, 2026-12-09: not rust, which reads as a warning), Lite `#2B7FD9`.
 - **Explain sleep apnea.** An ⓘ in the sheet header, a row at the top of the intro and a link under every result open a one-minute "What is sleep apnea?" page. The report starts with one clear block: signs found / no signs in these nights / couldn't hear well.
 - **No `.pen` step.** The UI is built in SwiftUI in the content kit; the owner checks simulator screenshots.
 
@@ -45,6 +45,22 @@ A switch that makes each night listen for pauses in breathing as well as snoring
 - `SleepPreferences.apneaSignsEnabled`, with a Debug-only switch in Settings ("Sleep Apnea Signs").
 - SleepGuard: `SessionRecordingController` feeds every buffer's breathing level to `BreathingPauseFinder` and puts its result on the night at each 2-minute checkpoint and at the stop. SleepGuardUIKitWay: `RecordingSession` does the same on its draft (F16-T1).
 - Turn the switch on in Debug to collect real nights now; the report comes in T5–T6.
+
+## Combining rules (F29-T5)
+
+SleepCore `ApneaSigns.make(from:apple:now:)` gives an `ApneaSignsReport`; SleepHealthKit `HealthKitBreathing` reads Apple's data (iOS 18, read only, its own permission request). Engineering choices, not clinical ones:
+
+| Rule | Value |
+|---|---|
+| Window | last 30 days |
+| Phone nights for a result | 5 recorded with the check on (current finder version only) |
+| A night heard well | breathing heard 1 h or more while asleep; Watch time awake left out |
+| Elevated phone night | 10 or more pauses per hour heard (the F29-T3 limit, still untested on other data) |
+| Pause sign | half or more of at least 3 nights heard well are elevated |
+| Apple sign | half or more of at least 10 Breathing Disturbances nights elevated (Apple's own classification), or any Apple sleep apnea notification |
+| Snoring | context only (`snoringNights`) |
+
+Outcome, in order: **signs found** if any sign; **no signs** if the phone nights or Apple's 10 nights could decide; **not enough data** under 5 phone nights; otherwise **couldn't hear well**. Missing Apple data is `apple == nil`, shown as "No Apple Watch data found". No percentage, risk or AHI anywhere.
 
 ## Sleep-lab result (F29-T3)
 
@@ -106,6 +122,7 @@ One night of the owner's, 6.0 h, an iPhone on the nightstand, raw recording anal
 
 ## Notes
 
+- F29-T5: the owner's phone night (5.3 pauses per hour heard, 57 min heard) would not count as elevated, and alone it is one night: no sign.
 - F29-T3: the first phone night was lost: the default 500 MB limit most likely deleted the raw recording when the night was saved. Debug builds now skip the storage limits while raw recording is on, and show the share button on nights with clips. Xcode's tools can't read the app group folder.
 - F29-T3: gasps dropped as a supporting sign. Apple's classifier rarely hears them (ADR 0013).
 - F29-T2: `BreathingPauseFinder`, `BreathingLevelMeter`, `NightBreathing` in SleepCore; `CaptureEngine.start(measuresBreathing:)`. Nothing in the apps uses it yet, and detection output is unchanged.
