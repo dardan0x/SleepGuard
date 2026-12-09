@@ -123,6 +123,19 @@ One night of the owner's, 6.0 h, an iPhone on the nightstand, raw recording anal
 
 **What it means:** a phone on a bedside table heard these patients' breathing about as well as the lab microphone did (8–11 dB; the lab 8.2 dB, the owner's night 1.7 dB). In the two most severe patients, pauses were as accurate as in the lab. Patient 36 got many pauses that weren't events, all night long, which would read as more severe than it is. Patient 01 (hypopneas only) got few pauses, most of them wrong. Four patients are too few for a result; they show the method can work on a phone, and that its false alarms are unexplained.
 
+## The whole report on 48 diagnosed patients (2026-12-09)
+
+Every Tao phone recording through the app's own finder and `ApneaSigns.make`, one night treated as five ([session](../sessions/2026-12-09-f29-tao-whole-report-and-research.md)).
+
+| Lab result | Patients | Signs found | No signs found | Too quiet to hear |
+|---|---|---|---|---|
+| Severe (AHI 30+) | 23 | 19 | 1 | 3 |
+| Moderate (15–30) | 15 | 10 | 1 | 4 |
+| Mild (5–15) | 9 | 1 | 2 | 6 |
+| Under 5 | 1 | 0 | 0 | 1 |
+
+Heard well, moderate to severe: 29 of 31. Mild apnea (hypopneas) mostly missed; a third of nights too quiet; false alarms unknown (no healthy sleepers in any public phone dataset).
+
 ## Waiting on the owner
 
 - **To judge the 5 pauses:** listen to the clips and say whether breathing stopped.
