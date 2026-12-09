@@ -2,7 +2,7 @@
 
 > Auto-updated by the AI after every task. This is the local source of truth.
 
-Last updated: 2026-12-08
+Last updated: 2026-12-09
 
 ---
 
@@ -84,7 +84,7 @@ Last updated: 2026-12-08
 | F26 | Shared Settings Content | P2 | Done | 6/6 | ██████████ 100% | [tracker](trackers/f26-shared-settings-content.md) |
 | F27 | Architecture Interrogation Fixes | P0/P1 | Done (device night pending) | 31/31 | ██████████ 100% | [tracker](trackers/f27-architecture-interrogation-fixes.md) |
 | F28 | Snoring Patterns | P1 | Done | 9/9 | ██████████ 100% | [tracker](trackers/f28-snoring-patterns.md) |
-| F29 | Sleep Apnea Signs | P1 | In Progress | 7/8 | █████████░ 88% | [tracker](trackers/f29-apnea-signs.md) |
+| F29 | Sleep Apnea Signs | P1 | Done | 8/8 | ██████████ 100% | [tracker](trackers/f29-apnea-signs.md) |
 
 ## Activity Log
 
@@ -92,6 +92,7 @@ _Most recent first. The AI appends here after every task._
 
 | Date | Task | Action | Notes |
 |------|------|--------|-------|
+| 2026-12-09 | F29-T8 | Completed | Card on Statistics (Debug) opens the sheet; Apple Health breathing read; doctor PDF shared; feature doc. Shared 0.40.0 |
 | 2026-12-09 | F29-T7 | Completed | Share with a doctor PDF (one page) and wording tests; waiting for a shared release tag |
 | 2026-12-09 | F29-T6 | Completed | Sleep Apnea Signs sheet approved from screenshots: Breathing and Snoring, explainer, placement animation, report |
 | 2026-12-09 | F29-T5 | Completed | Shared: Apple Health breathing read (iOS 18) and the rules that combine phone pauses, Apple's data and Watch awake time; Dawn highlight is blue |
@@ -395,7 +396,7 @@ _Most recent first. The AI appends here after every task._
 
 | Task | Feature | Started | Assignee |
 |------|---------|---------|----------|
-| F29-T8 | F29 | 2026-12-09 | Next, after the owner tags SleepGuardShared 0.40.0: Health, screen, Statistics card, feature doc |
+| F16-T2 | F16 (UIKitWay) | 2026-12-09 | Next: Sleep Apnea Signs sheet in SleepGuardUIKitWay |
 | F28 | F28 | 2026-12-07 | User: phone checks, wording review |
 | F27 | F27 | — | User: merge the branch; real night on a device (decimator, interruptions, thermal) |
 | F23-T6 | F23 | — | Waiting for labelled real nights (user). Then merge F22 + F23 into `main`. User: real night on device (F22-T10), then merge F22 (and F23 on top) into `main` |

@@ -280,6 +280,8 @@ App to background ─► widget snapshot JSON ─► WidgetCenter reload
 
 **Snoring Patterns** ([F28](features/f28-snoring-patterns.md), remote flag, off by default) is an opt-in report on the last 30 days, made by SleepCore's `SnoringPatterns` when its sheet opens. `SnoreMeasurer` measures clips after a save and at launch, before the storage limits, but only once the shared rhythm finding is on.
 
+**Sleep Apnea Signs** ([F29](features/f29-apnea-signs.md), Debug builds only) listens for pauses in breathing while recording when its switch is on (`BreathingPauseFinder`, result on `Night.breathing`), and lists signs from the last 30 days with Apple Watch data in one sheet with Snoring Patterns (`ApneaSigns`, `SleepApneaSignsContent`, ADR 0013). It never scores. Apple's data is read when the sheet opens and never stored.
+
 **Saving has one owner.** `SessionCommitter` (Services) is the only code that saves a finished night; both the summary sheet and the low-battery auto-save call it. Before it existed, the two paths were copies, and the low-battery copy skipped the cleanup, so a saved night's clips could be deleted at the next launch.
 
 **Crash safety.**
