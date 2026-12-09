@@ -53,6 +53,8 @@ struct StatisticsTab: View {
           .withEnvironments()
       case .snoringPatterns:
         SnoringPatternsView()
+      case .apneaSigns:
+        ApneaSignsView()
       }
     }
     .onAppear {

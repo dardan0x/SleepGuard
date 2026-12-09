@@ -46,7 +46,11 @@ public struct StatisticsDashboardView: View {
             routerPath.navigate(to: .last7Nights)
           },
           onViewSnoringPatterns: {
+            #if DEBUG
+            routerPath.presentedSheet = .apneaSigns
+            #else
             routerPath.presentedSheet = .snoringPatterns
+            #endif
           })
       }
     }
