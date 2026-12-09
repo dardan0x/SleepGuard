@@ -27,7 +27,7 @@ A switch that makes each night listen for pauses in breathing as well as snoring
 | F29-T3 | Test on sleep-lab nights and on a phone night | Research | Done (owner continued, 2026-12-09) | T2 | Shared | 2026-12-08 | 2026-12-09 |
 | F29-T4 | `breathing` on the night, checkpoint, store, preference; measured while recording in Debug | Model | Done | T3 | Shared, SleepGuard | 2026-12-09 | 2026-12-09 |
 | F29-T5 | Apple Health read and combining rules | Logic | Done | T4 | Shared | 2026-12-09 | 2026-12-09 |
-| F29-T6 | UI in SwiftUI, no `.pen` (owner, 2026-12-09): card done; segmented sheet, explainer, placement animation, report | Design | In Progress: card approved | T5 | Shared | 2026-12-09 | — |
+| F29-T6 | UI in SwiftUI, no `.pen` (owner, 2026-12-09): card, segmented sheet, explainer, placement animation, report | Design | Done (owner approved screenshots) | T5 | Shared | 2026-12-09 | 2026-12-09 |
 | F29-T7 | Strings, PDF, tests | UI | Backlog | T6, owner checks screenshots | Shared | — | — |
 | F29-T8 | Health, screen, Statistics card, feature doc | UI | Backlog | T7, release tag | SleepGuard | — | — |
 
@@ -45,6 +45,10 @@ A switch that makes each night listen for pauses in breathing as well as snoring
 - `SleepPreferences.apneaSignsEnabled`, with a Debug-only switch in Settings ("Sleep Apnea Signs").
 - SleepGuard: `SessionRecordingController` feeds every buffer's breathing level to `BreathingPauseFinder` and puts its result on the night at each 2-minute checkpoint and at the stop. SleepGuardUIKitWay: `RecordingSession` does the same on its draft (F16-T1).
 - Turn the switch on in Debug to collect real nights now; the report comes in T5–T6.
+
+## The sheet (F29-T6)
+
+`SleepApneaSignsContent` in the content kit (values and closures in, `ApneaSignsActions`): a header with ⓘ (What is sleep apnea?) and Close, a Breathing | Snoring pill picker (the app keeps the chosen segment), and Snoring Patterns without its header in the Snoring part. Breathing shows the intro (placement animation, Apple Watch switch), collecting (a tip when last night was too quiet), or the report: the result first, each sign with its source, a bar per night, snoring as context, limitations, When to see a doctor (on every result), How it works, Keep recording, Turn Off. Every screen renders in `ApneaSignsSheetGallery` in two themes. Wording differs from the copy draft in two places: no "4 hours" (a night needs 1 h heard), and the Apple rule reads "We show this sign when…".
 
 ## Combining rules (F29-T5)
 
