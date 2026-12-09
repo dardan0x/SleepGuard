@@ -46,6 +46,9 @@ final class SessionRecordingController {
 
   /// Per-buffer readings to 20 Hz samples (the same samples on every app).
   private var decimator = SampleDecimator<Reading>()
+  /// Pauses in the sound of breathing (Sleep Apnea Signs); `nil` when the
+  /// check is off. Fed every buffer, not the 20 Hz samples.
+  private var breathingFinder: BreathingPauseFinder?
   /// Housekeeping while recording: battery and the periodic checkpoint.
   private var processingTask: Task<Void, Never>?
   private var batteryCheckCounter = 0
@@ -103,10 +106,18 @@ final class SessionRecordingController {
     // Apply detection sensitivity thresholds before starting
     detection?.applyDetectionSensitivity()
 
+    // Sleep Apnea Signs is Debug only until the owner decides (ADR 0013).
+    #if DEBUG
+    let measuresBreathing = preferences.apneaSignsEnabled
+    #else
+    let measuresBreathing = false
+    #endif
+    breathingFinder = measuresBreathing ? BreathingPauseFinder() : nil
+
     // Full-session raw audio is only recorded in debug mode for algorithm
     // testing (it also turns on the spectral score). It is found later by
     // the night's id (`RawRecording`).
-    try audioRecorder.startRecording(rawAudioFileName: sessionAudioFilename)
+    try audioRecorder.startRecording(rawAudioFileName: sessionAudioFilename, measuresBreathing: measuresBreathing)
     isRecording = true
     appConfig.holdRemoteUpdates()
     sessionSignpost = Log.signposter.beginInterval("Session")
@@ -154,6 +165,7 @@ final class SessionRecordingController {
         self.checkpointCounter += 1
         if self.checkpointCounter >= 120 {
           self.checkpointCounter = 0
+          self.storeBreathing()
           self.detection?.checkpoint()
         }
         try? await Task.sleep(for: .seconds(1))
@@ -175,6 +187,9 @@ final class SessionRecordingController {
   /// One tapped buffer's levels and the sound classifier's latest
   /// confidences, as the recorder just published them. Feeds every 20 Hz window that ended.
   private func didReceiveLevels(at time: Date) {
+    if let level = audioRecorder.breathingDB, let start = currentSession?.start {
+      breathingFinder?.add(level: level, at: time.timeIntervalSince(start))
+    }
     let reading = Reading(
       db: audioRecorder.currentDB,
       peakDB: audioRecorder.currentPeakDB,
@@ -187,6 +202,13 @@ final class SessionRecordingController {
         db: r.db, peakDB: r.peakDB, spectralScore: r.spectralScore,
         snoreConfidence: r.snoreConfidence, speechConfidence: r.speechConfidence, at: sample.time)
     }
+  }
+
+  /// Puts what the finder has found so far on the night, for the checkpoint
+  /// and the save.
+  private func storeBreathing() {
+    guard let breathingFinder else { return }
+    currentSession?.breathing = breathingFinder.result
   }
 
   /// A call or another app took the microphone, or gave it back. Detection
@@ -265,6 +287,8 @@ final class SessionRecordingController {
 
     session.end = now
     session.averageDB = detection.map(\.totalAverageDB) ?? session.averageDB
+    storeBreathing()
+    breathingFinder = nil
     detection?.syncEventsCount(with: session)
 
     // Close the raw classification log (registered with the pending store at
@@ -310,6 +334,7 @@ final class SessionRecordingController {
       processingTask = nil
       audioRecorder.onLevels = nil
       audioRecorder.onCaptureInterruption = nil
+      breathingFinder = nil
       stopThermalObservation()
 
       snoreInterrupterPlayer.stop()

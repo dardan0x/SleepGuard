@@ -33,6 +33,8 @@ public final class AudioRecorder: AudioRecording {
   public var spectralScore: Float = 0
   public private(set) var snoreConfidence: Float = 0
   public private(set) var speechConfidence: Float = 0
+  /// Read per buffer by the session, never drawn: not observed.
+  @ObservationIgnored public private(set) var breathingDB: Double?
   public var hasPermission = false
   public private(set) var currentEventID: UUID?
   /// Called on the main actor for every buffer, after the levels above
@@ -85,9 +87,9 @@ public final class AudioRecorder: AudioRecording {
     #endif
   }
 
-  public func startRecording(rawAudioFileName: String? = nil) throws {
+  public func startRecording(rawAudioFileName: String? = nil, measuresBreathing: Bool = false) throws {
     guard hasPermission else { return }
-    let stream = try engine.start(rawAudioFileName: rawAudioFileName)
+    let stream = try engine.start(rawAudioFileName: rawAudioFileName, measuresBreathing: measuresBreathing)
     isRecording = true
     isPaused = false
     events = Task { [weak self] in
@@ -136,6 +138,7 @@ public final class AudioRecorder: AudioRecording {
     spectralScore = 0
     snoreConfidence = 0
     speechConfidence = 0
+    breathingDB = nil
   }
 
   // MARK: - Warmup (keeps audio I/O alive during a delayed-start countdown)
@@ -163,6 +166,7 @@ public final class AudioRecorder: AudioRecording {
       spectralScore = sample.spectralScore
       snoreConfidence = sample.snoreConfidence
       speechConfidence = sample.speechConfidence
+      breathingDB = sample.breathingDB
       onLevels?(sample.time)
     case let .interrupted(at):
       onCaptureInterruption?(true, at)
