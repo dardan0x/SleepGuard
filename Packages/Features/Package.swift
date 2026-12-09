@@ -32,7 +32,7 @@ let package = Package(
     .package(path: "../Platform"),
     .package(path: "../Routing"),
     .package(path: "../Services"),
-    .package(url: "https://github.com/dardan0x/SleepGuardShared.git", exact: "0.39.0"),
+    .package(url: "https://github.com/dardan0x/SleepGuardShared.git", exact: "0.40.0"),
     .package(url: "https://github.com/hmlongco/Factory", from: "3.5.2"),
   ],
   targets: [

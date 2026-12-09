@@ -9,7 +9,7 @@ let package = Package(
   ],
   dependencies: [
     .package(path: "../Models"),
-    .package(url: "https://github.com/dardan0x/SleepGuardShared.git", exact: "0.39.0"),
+    .package(url: "https://github.com/dardan0x/SleepGuardShared.git", exact: "0.40.0"),
   ],
   targets: [
     .target(
