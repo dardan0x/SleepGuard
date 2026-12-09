@@ -84,7 +84,7 @@ Last updated: 2026-12-08
 | F26 | Shared Settings Content | P2 | Done | 6/6 | ██████████ 100% | [tracker](trackers/f26-shared-settings-content.md) |
 | F27 | Architecture Interrogation Fixes | P0/P1 | Done (device night pending) | 31/31 | ██████████ 100% | [tracker](trackers/f27-architecture-interrogation-fixes.md) |
 | F28 | Snoring Patterns | P1 | Done | 9/9 | ██████████ 100% | [tracker](trackers/f28-snoring-patterns.md) |
-| F29 | Sleep Apnea Signs | P1 | In Progress (owner's decision on T3) | 2/8 | ██░░░░░░░░ 25% | [tracker](trackers/f29-apnea-signs.md) |
+| F29 | Sleep Apnea Signs | P1 | In Progress | 4/8 | █████░░░░░ 50% | [tracker](trackers/f29-apnea-signs.md) |
 
 ## Activity Log
 
@@ -92,6 +92,9 @@ _Most recent first. The AI appends here after every task._
 
 | Date | Task | Action | Notes |
 |------|------|--------|-------|
+| 2026-12-09 | F29-T4 | Completed | Breathing stored on each night (checkpoint, store), measured while recording in Debug in both apps; Debug switch in Settings |
+| 2026-12-09 | F29-T6 | Card approved | Highlighted "Sleep Apnea Signs?" card; Snoring Patterns goes inside it as a segment; no `.pen` step |
+| 2026-12-09 | F29-T3 | Completed | Owner chose to continue |
 | 2026-12-09 | F29-T3 | Phone recordings of 4 patients | A phone hears apnea patients' breathing like the lab microphone; 82% of pauses right in the 2 most severe, many false pauses in 1 |
 | 2026-12-09 | F29-T3 | Phone night analysed | Breathing heard 16% of the night, almost only while snoring; 5 pauses |
 | 2026-12-08 | F29-T3 | Raw recording fixed | Debug builds keep raw recordings past the storage limits and can share them on nights with clips |
@@ -389,7 +392,7 @@ _Most recent first. The AI appends here after every task._
 
 | Task | Feature | Started | Assignee |
 |------|---------|---------|----------|
-| F29-T3 | F29 | 2026-12-08 | User: one phone night; decide how to continue |
+| F29-T5 | F29 | 2026-12-09 | Next: Apple Health read and combining rules |
 | F28 | F28 | 2026-12-07 | User: phone checks, wording review |
 | F27 | F27 | — | User: merge the branch; real night on a device (decimator, interruptions, thermal) |
 | F23-T6 | F23 | — | Waiting for labelled real nights (user). Then merge F22 + F23 into `main`. User: real night on device (F22-T10), then merge F22 (and F23 on top) into `main` |

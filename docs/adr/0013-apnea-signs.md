@@ -49,6 +49,10 @@ Three facts shape it:
 
 Patients with 60 or more marked events an hour gave 311 of the 387 pauses. In the 14 patients under 15 an hour, all 8 pauses found were wrong. So single pauses mean nothing; only many of them, in a night that was heard well enough, can be a sign. The limits for that aren't set yet. The [tracker](../trackers/f29-apnea-signs.md) has the breakdown.
 
+### One feature with Snoring Patterns (2026-12-09)
+
+The owner merged the two: one highlighted "Sleep Apnea Signs?" card on Statistics opens a sheet with a **Breathing** and a **Snoring** segment. Snoring is the Snoring Patterns content, unchanged, and keeps ADR 0012's rules: no score, and a doctor note that never depends on its result. The breathing segment carries this ADR's rules. Release builds have no breathing segment, so they keep the plain Snoring Patterns card and sheet. A "What is sleep apnea?" page is one tap away on every screen, so someone who doesn't know how it is diagnosed reads that only a sleep test can tell.
+
 ## Consequences
 
 **Better:**

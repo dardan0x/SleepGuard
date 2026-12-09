@@ -36,6 +36,8 @@ Both apps get the feature. SleepGuardShared holds everything that can be shared:
 | `SleepSettings`: the opt-in | Availability: a remote flag here, a brand value in SleepGuardUIKitWay |
 | `SleepGuardContentKit`, `SleepStrings`: card, sheet, text | |
 
+**Note (2026-12-09, F29):** in Debug builds this report becomes the Snoring segment of Sleep Apnea Signs ([ADR 0013](0013-apnea-signs.md)). Its rules here don't change: the segment never shows a score, a risk level or a result-dependent doctor note, whatever the breathing segment beside it says.
+
 ## Consequences
 
 **Better:**
