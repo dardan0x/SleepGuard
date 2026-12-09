@@ -39,6 +39,8 @@ struct SettingsTab: View {
           .withEnvironments()
       case .snoringPatterns:
         SnoringPatternsView()
+      case .apneaSigns:
+        ApneaSignsView()
       }
     }
     .onChange(of: tabCoordinator.resetSignal) { _, signal in

@@ -32,7 +32,7 @@ let package = Package(
     .package(path: "../Platform"),
     .package(path: "../Routing"),
     .package(path: "../Services"),
-    .package(url: "https://github.com/dardan0x/SleepGuardShared.git", exact: "0.39.0"),
+    .package(url: "https://github.com/dardan0x/SleepGuardShared.git", exact: "0.40.0"),
     .package(url: "https://github.com/hmlongco/Factory", from: "3.5.2"),
   ],
   targets: [
@@ -155,6 +155,8 @@ let package = Package(
         .product(name: "SleepCore", package: "SleepGuardShared"),
         .product(name: "Routing", package: "Routing"),
         .product(name: "Services", package: "Services"),
+        .product(name: "Health", package: "Health"),
+        .product(name: "SleepLogging", package: "SleepGuardShared"),
         .product(name: "DesignSystem", package: "DesignSystem"),
         .product(name: "FactoryKit", package: "Factory"),
         .product(name: "SleepStore", package: "SleepGuardShared"),

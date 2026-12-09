@@ -353,6 +353,32 @@ public final class UserPreferences: UserPreferencesStoring {
     }
   }
 
+  /// The Sleep Apnea Signs sheet's last part. This app only (UI state).
+  public var apneaSignsSegment: String {
+    get {
+      access(keyPath: \.apneaSignsSegment)
+      return defaults.string(forKey: "apneaSignsSegment") ?? "breathing"
+    }
+    set {
+      withMutation(keyPath: \.apneaSignsSegment) {
+        defaults.set(newValue, forKey: "apneaSignsSegment")
+      }
+    }
+  }
+
+  /// Read Apple Watch breathing data and sleep stages for the report. Off by default.
+  public var apneaSignsUsesAppleWatch: Bool {
+    get {
+      access(keyPath: \.apneaSignsUsesAppleWatch)
+      return defaults.bool(forKey: "apneaSignsUsesAppleWatch")
+    }
+    set {
+      withMutation(keyPath: \.apneaSignsUsesAppleWatch) {
+        defaults.set(newValue, forKey: "apneaSignsUsesAppleWatch")
+      }
+    }
+  }
+
   // MARK: - Notifications soft-ask
 
   /// Number of app launches, used to gate the notification soft-ask.

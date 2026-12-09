@@ -4,13 +4,13 @@
 
 | Field | Value |
 |-------|-------|
-| **Status** | In Progress |
+| **Status** | Done (Debug only) |
 | **Priority** | P1 |
 | **Version** | Debug builds only until the owner decides to release it |
 | **Blocked By** | — |
 | **Started** | 2026-12-08 |
-| **Completed** | — |
-| **Feature Doc** | — |
+| **Completed** | 2026-12-09 |
+| **Feature Doc** | [f29-apnea-signs.md](../features/f29-apnea-signs.md) |
 
 ## Summary
 
@@ -29,7 +29,7 @@ A switch that makes each night listen for pauses in breathing as well as snoring
 | F29-T5 | Apple Health read and combining rules | Logic | Done | T4 | Shared | 2026-12-09 | 2026-12-09 |
 | F29-T6 | UI in SwiftUI, no `.pen` (owner, 2026-12-09): card, segmented sheet, explainer, placement animation, report | Design | Done (owner approved screenshots) | T5 | Shared | 2026-12-09 | 2026-12-09 |
 | F29-T7 | Strings, PDF, tests | UI | Done | T6, owner checks screenshots | Shared | 2026-12-09 | 2026-12-09 |
-| F29-T8 | Health, screen, Statistics card, feature doc | UI | Backlog | T7, release tag | SleepGuard | — | — |
+| F29-T8 | Health, screen, Statistics card, feature doc | UI | Done | T7, release tag | SleepGuard | 2026-12-09 | 2026-12-09 |
 
 ## Decisions (2026-12-09)
 
@@ -130,6 +130,7 @@ One night of the owner's, 6.0 h, an iPhone on the nightstand, raw recording anal
 
 ## Notes
 
+- F29-T8: checked on the simulator: the card on Statistics opens the sheet, Turn On shows "0 of 5 nights recorded". Apple Watch data needs a supported Watch on a device. Sleep stages for the report need the existing sleep read permission.
 - F29-T5: the owner's phone night (5.3 pauses per hour heard, 57 min heard) would not count as elevated, and alone it is one night: no sign.
 - F29-T3: the first phone night was lost: the default 500 MB limit most likely deleted the raw recording when the night was saved. Debug builds now skip the storage limits while raw recording is on, and show the share button on nights with clips. Xcode's tools can't read the app group folder.
 - F29-T3: gasps dropped as a supporting sign. Apple's classifier rarely hears them (ADR 0013).

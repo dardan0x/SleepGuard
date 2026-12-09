@@ -1,4 +1,4 @@
-import Foundation
+public import Foundation
 public import Models
 public import Observation
 public import SleepCore
@@ -17,11 +17,13 @@ public final class HealthKitSync: HealthKitSyncing {
   public static let shared = HealthKitSync()
 
   private let health: HealthKitSleep
+  private let breathing: HealthKitBreathing
 
   public var isAuthorized = false
 
-  public init(health: HealthKitSleep = HealthKitSleep()) {
+  public init(health: HealthKitSleep = HealthKitSleep(), breathing: HealthKitBreathing = HealthKitBreathing()) {
     self.health = health
+    self.breathing = breathing
   }
 
   // MARK: - Authorization
@@ -62,6 +64,25 @@ public final class HealthKitSync: HealthKitSyncing {
       try await health.save(session.night, summary: session.summary)
     } catch {
       Log.session.error("Writing the night to Health failed: \(error.localizedDescription, privacy: .public)")
+    }
+  }
+
+  // MARK: - Breathing (Sleep Apnea Signs)
+
+  public func requestBreathingAuthorization() async {
+    do {
+      try await breathing.requestAuthorization()
+    } catch {
+      Log.health.error("Breathing authorization failed: \(error.localizedDescription, privacy: .public)")
+    }
+  }
+
+  public func breathingData(from start: Date, to end: Date) async -> AppleBreathingData {
+    do {
+      return try await breathing.data(from: start, to: end)
+    } catch {
+      Log.health.error("Reading breathing data failed: \(error.localizedDescription, privacy: .public)")
+      return .none
     }
   }
 }

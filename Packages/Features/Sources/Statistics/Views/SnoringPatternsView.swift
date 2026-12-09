@@ -42,15 +42,19 @@ public struct SnoringPatternsView: View {
   }
 
   private func loadReport() {
+    let newState = Self.reportState(in: modelContext)
+    withAnimation { viewState = newState }
+  }
+
+  /// The report from what is stored; also the Snoring part of Sleep Apnea Signs.
+  static func reportState(in modelContext: ModelContext) -> SnoringPatternsState {
     let now = Date.now
-    let newState: SnoringPatternsState
     do {
       let nights = try SleepStore.measuredNights(since: SnoringPatterns.windowStart(now: now), in: modelContext)
-      newState = .loaded(SnoringPatterns.make(from: nights, now: now))
+      return .loaded(SnoringPatterns.make(from: nights, now: now))
     } catch {
-      newState = .failed
+      return .failed
     }
-    withAnimation { viewState = newState }
   }
 
   private func turnOff() {

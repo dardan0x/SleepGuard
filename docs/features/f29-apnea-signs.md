@@ -1,0 +1,55 @@
+# Feature: F29 — Sleep Apnea Signs
+
+## Status: Done (Debug builds only until the owner decides to release it)
+## Completed: 2026-12-09
+
+## Summary
+
+A switch that makes each recorded night listen for pauses in breathing, and a report that lists the signs found in the last 30 days, together with Apple Watch data. It lists signs and never scores them: no percentage, risk level, AHI or "normal" ([ADR 0013](../adr/0013-apnea-signs.md)). Snoring Patterns ([F28](f28-snoring-patterns.md)) is the sheet's second part. Everything is computed on the phone. SleepGuardUIKitWay's part is its F16.
+
+## Files
+
+| File | Purpose |
+|------|---------|
+| Shared `SleepCore/Breathing/` | `BreathingLevelMeter`, `BreathingPauseFinder`, `NightBreathing`; `ApneaSigns` (the rules) and `ApneaSignsReport` |
+| Shared `SleepAudioKit` `CaptureEngine.start(measuresBreathing:)` | Breathing level per buffer |
+| Shared `SleepFiles/NightCheckpoint.swift`, `SleepStore/Records.swift`, `RecordMapping.swift` | Breathing on the night (checkpoint key, `breathingData`) |
+| Shared `SleepHealthKit/HealthKitBreathing.swift` | Apple Watch Breathing Disturbances and Apple's notifications (iOS 18, read only) |
+| Shared `SleepGuardDesignKit/Components/HighlightCard.swift`, `Palette.highlight` | The card's highlight |
+| Shared `SleepGuardContentKit/ApneaSigns/` | Card, sheet, intro, placement animation, report, explainer, PDF, text |
+| `Packages/Services/Sources/Services/Session/SessionRecordingController.swift` | Feeds the finder while recording (Debug, switch on) |
+| `Packages/Health/Sources/HealthKitSync.swift`, `HealthKitSyncing.swift` | `requestBreathingAuthorization`, `breathingData(from:to:)` |
+| `Packages/Config/Sources/UserPreferences.swift` | `apneaSignsEnabled`, `apneaSignsSegment`, `apneaSignsUsesAppleWatch` |
+| `Packages/Features/Sources/Statistics/Views/ApneaSignsView.swift` | Loads both parts, turns them on and off, shares the PDF |
+| `Packages/Features/Sources/Statistics/Views/StatisticsLoadedView.swift` | The card (Debug) in the Snoring Patterns slot |
+| `Packages/Features/Sources/Settings/Views/SettingsView+Values.swift` | Debug switch |
+
+## Routes
+
+| Route | Type | Presented by |
+|-------|------|--------------|
+| `SheetDestination.apneaSigns` | Sheet | The card on Statistics (Debug builds) |
+
+## State
+
+| State | Where | Scope |
+|-------|-------|-------|
+| `apneaSignsEnabled` | `UserPreferences` (shared `SleepPreferences`), default off | Measuring while recording; read only in Debug |
+| `Night.breathing` | Checkpoint, `NightRecord.breathingData` | Per night; `nil` when the check was off |
+| `apneaSignsSegment` | `UserPreferences`, this app | The sheet's last part |
+| `apneaSignsUsesAppleWatch` | `UserPreferences`, this app, default off | Read Apple's data and missing sleep stages |
+| Apple Watch data, the report | Not stored | Read and made when the sheet opens |
+
+## Edge cases
+
+- **Missing data is never "no signs":** fewer than 5 phone nights is "not enough nights"; enough nights heard too little is "too quiet to hear"; no Watch data is "No Apple Watch data found" (Health doesn't say whether reading was refused).
+- **Silence alone is never a pause**, and a pause never spans a microphone break (melody, call).
+- **Time awake** (Watch stages) is left out; nights without stored stages get them from Health when Apple Watch data is on. They are not stored.
+- **Snoring is context only.** One night is never a sign.
+- **A finder version change** leaves older nights out, so two versions never mix.
+- **Release builds** have no card, no sheet and no Settings row, and measure nothing.
+- **Health permission:** breathing is asked separately, only when the person turns Apple Watch data on. Sleep stages need the existing sleep permission.
+
+## Tasks Completed
+
+F29-T1, F29-T2, F29-T3, F29-T4, F29-T5, F29-T6, F29-T7, F29-T8.
