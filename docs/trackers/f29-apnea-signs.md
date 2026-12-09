@@ -55,8 +55,24 @@ Check patients by marked events per hour of sleep, in the same 40 minutes (worke
 
 **What this doesn't show:** whole nights, an iPhone on a nightstand (the lab microphone hung about 1 m above the bed), or false alarms in healthy people. The recordings come from the Hugging Face mirror, tagged CC BY 4.0; the licence on the dataset's own page couldn't be read.
 
-## Waiting on the owner
+## Phone night (F29-T3)
 
+One night of the owner's, 6.0 h, an iPhone on the nightstand, raw recording analysed on the Mac only (not kept in the repo). Same level meter and finder (version 1) as the app.
+
+| | Phone night | Sleep-lab patients |
+|---|---|---|
+| Breathing heard | 57 min, 16% of the night | — |
+| Of the minutes heard, with snoring | 52 of 59 | — |
+| Loudest 10% of the breathing band over the room, median minute | 1.7 dB (minutes without snoring: 1.3 dB) | 8.2 dB (median patient) |
+| Minutes over the 7 dB a breath needs | 22% | — |
+| Pauses found | 5 (5.3 per hour heard) | — |
+
+**What it means:** this phone heard breathing almost only while its owner snored. Quiet breathing stayed close to the room's level, so a night without snoring gives the finder almost nothing, and "no signs" would mostly mean "not heard". Without a sleep test, nobody knows whether the 5 pauses were real.
+
+**A hypothesis, untested:** a faint rhythm of about 16 a minute, a breathing rate, shows in 31% of the minutes without snoring. A detector that follows the rhythm, not single breaths, might hear more. It would have to be tuned and checked on the lab recordings like version 1.
+
+
+- **To judge the 5 pauses:** listen to the clips and say whether breathing stopped.
 - **The decision after T3:** continue with the pause sign, or with Apple Watch data only.
 
 - **For T3:** one night from an iPhone with the Debug raw recording on (about 5.5 GB for 8 hours), shared from the night's detail screen. Share it before turning the setting off: the storage limits apply again then.
