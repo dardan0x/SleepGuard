@@ -41,7 +41,7 @@ title: Sleep apnea signs - one feature with Snoring Patterns, highlighted card, 
 ### Build Status
 - SleepGuardShared: 314 macOS tests and the kit tests pass.
 - SleepGuard against the local shared: app builds; Services tests (74) pass; layering, imports, view-size checks pass.
-- SleepGuardUIKitWay against the local shared (`TUIST_SHARED_LOCAL=1`): see the F16 tracker.
+- SleepGuardUIKitWay against the local shared: in-app lane passes for all four brands; SleepDomainTests (90) pass. Settings snapshots updated for the new row.
 
 ### Suggested Branch
 `feature/f29/t4-breathing-on-night`
