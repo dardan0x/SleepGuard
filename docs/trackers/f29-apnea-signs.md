@@ -28,7 +28,7 @@ A switch that makes each night listen for pauses in breathing as well as snoring
 | F29-T4 | `breathing` on the night, checkpoint, store, preference; measured while recording in Debug | Model | Done | T3 | Shared, SleepGuard | 2026-12-09 | 2026-12-09 |
 | F29-T5 | Apple Health read and combining rules | Logic | Done | T4 | Shared | 2026-12-09 | 2026-12-09 |
 | F29-T6 | UI in SwiftUI, no `.pen` (owner, 2026-12-09): card, segmented sheet, explainer, placement animation, report | Design | Done (owner approved screenshots) | T5 | Shared | 2026-12-09 | 2026-12-09 |
-| F29-T7 | Strings, PDF, tests | UI | Backlog | T6, owner checks screenshots | Shared | — | — |
+| F29-T7 | Strings, PDF, tests | UI | Done | T6, owner checks screenshots | Shared | 2026-12-09 | 2026-12-09 |
 | F29-T8 | Health, screen, Statistics card, feature doc | UI | Backlog | T7, release tag | SleepGuard | — | — |
 
 ## Decisions (2026-12-09)
@@ -45,6 +45,10 @@ A switch that makes each night listen for pauses in breathing as well as snoring
 - `SleepPreferences.apneaSignsEnabled`, with a Debug-only switch in Settings ("Sleep Apnea Signs").
 - SleepGuard: `SessionRecordingController` feeds every buffer's breathing level to `BreathingPauseFinder` and puts its result on the night at each 2-minute checkpoint and at the stop. SleepGuardUIKitWay: `RecordingSession` does the same on its draft (F16-T1).
 - Turn the switch on in Debug to collect real nights now; the report comes in T5–T6.
+
+## Share with a doctor (F29-T7)
+
+`ApneaSignsPDF.render(_:appName:date:)` / `write(…to:)`: one US Letter page in the night report's printed look, file `<App>-Sleep-Apnea-Signs-<yyyy-MM-dd>.pdf`. It holds the result, each sign with its numbers and source, Apple's credit (or "No Apple Watch data found"), a bar per night with its number, what it couldn't hear, the doctor note, and a footer: made from sounds recorded by a phone, not a diagnosis, not counted the way a sleep test counts. No AHI anywhere. `LocalizableCatalogTests.apneaSignsListsSignsAndNeverScores` fails on AHI, risk, percentage, likelihood, "normal", "healthy" or a score in any `apneaSigns` string, and checks that "no signs" says it can't rule sleep apnea out.
 
 ## The sheet (F29-T6)
 
