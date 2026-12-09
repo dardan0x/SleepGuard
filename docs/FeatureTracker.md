@@ -92,6 +92,7 @@ _Most recent first. The AI appends here after every task._
 
 | Date | Task | Action | Notes |
 |------|------|--------|-------|
+| 2026-12-09 | F29-T3 | Phone recordings of 4 patients | A phone hears apnea patients' breathing like the lab microphone; 82% of pauses right in the 2 most severe, many false pauses in 1 |
 | 2026-12-09 | F29-T3 | Phone night analysed | Breathing heard 16% of the night, almost only while snoring; 5 pauses |
 | 2026-12-08 | F29-T3 | Raw recording fixed | Debug builds keep raw recordings past the storage limits and can share them on nights with clips |
 | 2026-12-08 | F29-T3 | Sleep-lab test done | 48 unseen patients: 90% of pauses right (chance 48%), rank correlation 0.75; meets the bar, mostly on severe apnea. Phone night pending |

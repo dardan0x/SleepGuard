@@ -71,11 +71,23 @@ One night of the owner's, 6.0 h, an iPhone on the nightstand, raw recording anal
 
 **A hypothesis, untested:** a faint rhythm of about 16 a minute, a breathing rate, shows in 31% of the minutes without snoring. A detector that follows the rhythm, not single breaths, might hear more. It would have to be tuned and checked on the lab recordings like version 1.
 
+## Phone recordings of diagnosed patients (F29-T3)
+
+[Tao et al. 2025](https://doi.org/10.57760/sciencedb.19070) (CC BY 4.0): 50 patients with sleep apnea, an OPPO Reno8 on the bedside table, events scored by doctors from simultaneous polysomnography. Four patients were evaluated, chosen by number of apneas, with finder version 1 unchanged. Recordings stay outside the repo. The audio is 8 kHz, so the level is everything above 1 kHz (the app's band is 1–4 kHz at 48 kHz). The phone recordings cover only part of each night. Patient 02's events fit the audio best 560 s earlier (found from the loudness around events, not from the finder).
+
+| Patient | Events/h asleep (apneas) | Breathing heard | Pauses | Right (by chance) | Pauses/h heard | Apneas caught | Median minute over the room |
+|---|---|---|---|---|---|---|---|
+| 02 | 56 (37) | 63% | 205 | 82% (49%) | 55 | 121 of 218 | 9.0 dB |
+| 24 | 37 (35) | 43% | 133 | 82% (52%) | 50 | 105 of 201 | 8.4 dB |
+| 36 | 19 (17) | 37% | 172 | 24% (12%) | 43 | 38 of 126 | 10.9 dB |
+| 01 | 12 (0, hypopneas) | 12% | 13 | 15% (8%) | 18 | 0 of 1 | 3.0 dB |
+
+**What it means:** a phone on a bedside table heard these patients' breathing about as well as the lab microphone did (8–11 dB; the lab 8.2 dB, the owner's night 1.7 dB). In the two most severe patients, pauses were as accurate as in the lab. Patient 36 got many pauses that weren't events, all night long, which would read as more severe than it is. Patient 01 (hypopneas only) got few pauses, most of them wrong. Four patients are too few for a result; they show the method can work on a phone, and that its false alarms are unexplained.
+
+## Waiting on the owner
 
 - **To judge the 5 pauses:** listen to the clips and say whether breathing stopped.
 - **The decision after T3:** continue with the pause sign, or with Apple Watch data only.
-
-- **For T3:** one night from an iPhone with the Debug raw recording on (about 5.5 GB for 8 hours), shared from the night's detail screen. Share it before turning the setting off: the storage limits apply again then.
 
 ## Notes
 
