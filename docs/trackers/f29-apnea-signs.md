@@ -136,6 +136,10 @@ Every Tao phone recording through the app's own finder and `ApneaSigns.make`, on
 
 Heard well, moderate to severe: 29 of 31. Mild apnea (hypopneas) mostly missed; a third of nights too quiet; false alarms unknown (no healthy sleepers in any public phone dataset).
 
+## The whole report on APSAA's 32 scored nights (2026-12-10)
+
+Home polygraphy with synchronized 4 kHz audio ([session](../sessions/2026-12-10-f29-apsaa-check.md)). Severe: 17 of 18 signs found; moderate: 8 of 12 (the 4 misses at 5.8–7.4 pauses/h); both low nights (AHI 4.3, 5.1) no sign. Every night heard; pauses 81% right (chance 30%); rank correlation with the scored rate 0.79.
+
 ## Waiting on the owner
 
 - **To judge the 5 pauses:** listen to the clips and say whether breathing stopped.
