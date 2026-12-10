@@ -106,12 +106,9 @@ final class SessionRecordingController {
     // Apply detection sensitivity thresholds before starting
     detection?.applyDetectionSensitivity()
 
-    // Sleep Apnea Signs is Debug only until the owner decides (ADR 0013).
-    #if DEBUG
-    let measuresBreathing = preferences.apneaSignsEnabled
-    #else
-    let measuresBreathing = false
-    #endif
+    // Sleep Apnea Signs: the remote flag and the user's switch, read once for
+    // the night (ADR 0013).
+    let measuresBreathing = appConfig.isEnabled(.apneaSigns) && preferences.apneaSignsEnabled
     breathingFinder = measuresBreathing ? BreathingPauseFinder() : nil
 
     // Full-session raw audio is only recorded in debug mode for algorithm

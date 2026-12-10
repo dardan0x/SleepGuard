@@ -1,4 +1,4 @@
-# ADR 0013: Sleep apnea signs are listed, never scored, and stay in Debug builds
+# ADR 0013: Sleep apnea signs are listed, never scored, and stay off until a remote flag turns them on
 
 - **Status:** Accepted
 - **Date:** 2026-12-08
@@ -35,7 +35,7 @@ Three facts shape it:
 - **Missing data is not a result.** Health doesn't say whether reading was refused, so no data reads as "no data found".
 - **One place.** Nothing reaches the Sleep Score, night detail, briefing or notifications.
 
-**Debug builds only.** The feature isn't compiled into a Release build's screens, so a remote flag can't publish it. Releasing it is a separate decision of the owner, after regulatory advice.
+**Debug builds only** (replaced on 2026-12-10 by a remote flag, below). The feature isn't compiled into a Release build's screens, so a remote flag can't publish it. Releasing it is a separate decision of the owner, after regulatory advice.
 
 **Proof before screens.** The finder is tested on sleep-lab nights with expert-marked events (F29-T3) before any UI is built. The bar, set before looking at results: on patients not used for tuning, at least 70% of found pauses overlap a marked event, and pauses per hour rise with the real severity (rank correlation of at least 0.6). If it misses, the pause sign stays off.
 
@@ -52,6 +52,12 @@ Patients with 60 or more marked events an hour gave 311 of the 387 pauses. In th
 ### One feature with Snoring Patterns (2026-12-09)
 
 The owner merged the two: one highlighted "Sleep Apnea Signs?" card on Statistics opens a sheet with a **Breathing** and a **Snoring** segment. Snoring is the Snoring Patterns content, unchanged, and keeps ADR 0012's rules: no score, and a doctor note that never depends on its result. The breathing segment carries this ADR's rules. Release builds have no breathing segment, so they keep the plain Snoring Patterns card and sheet. A "What is sleep apnea?" page is one tap away on every screen, so someone who doesn't know how it is diagnosed reads that only a sleep test can tell.
+
+### A remote flag instead of Debug only (F29-T9, 2026-12-10)
+
+The owner wants to release it from Firebase Remote Config, so "Debug builds only" above is replaced: the feature is compiled into Release and shown only when the remote flag `apneaSigns` is on. The flag is **off by default**; Debug turns it on in Debug Config. It gates the Statistics card (otherwise the plain Snoring Patterns card), the sheet, the Settings switch and the listening while recording. Recording reads it once at the start, so a change during a night applies to the next one. Turning it off hides everything and stops measuring; stored nights keep their data. The Snoring segment shows only with Snoring Patterns' own flag on; without it, the sheet is Breathing only.
+
+**What this gives up.** A remote change can now publish a medical claim to every user without a release, which is what Debug-only prevented. Before the flag goes on, the owner gets regulatory advice (the regulated claim above), checks App Review (guideline 1.4.1 for medical apps; 2.3.1, no hidden features switched on after review) and updates the App Privacy label for the Health read. UIKitWay has no remote config and stays Debug only (its ADR 0017).
 
 ### Combining rules (F29-T5, 2026-12-09)
 

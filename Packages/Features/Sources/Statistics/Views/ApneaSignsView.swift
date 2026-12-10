@@ -10,7 +10,7 @@ import SwiftData
 public import SwiftUI
 import UIKit
 
-/// The Sleep Apnea Signs sheet (Debug builds): loads the Breathing report and
+/// The Sleep Apnea Signs sheet (remote flag `apneaSigns`): loads the Breathing report and
 /// Snoring Patterns, and turns each on and off. The shared
 /// `SleepApneaSignsContent` draws every state (ADR 0006, ADR 0013).
 ///

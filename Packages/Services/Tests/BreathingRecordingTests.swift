@@ -1,6 +1,7 @@
 import Config
 import ConfigTestSupport
 import Foundation
+import Models
 import PlatformTestSupport
 import ServicesTestSupport
 import SleepCore
@@ -8,11 +9,15 @@ import SleepStore
 import Testing
 @testable import Services
 
-/// Sleep Apnea Signs: with the check on, recording measures breathing and the
-/// saved night carries what was heard; with it off, nothing is measured.
+/// Sleep Apnea Signs: with the remote flag and the check on, recording
+/// measures breathing and the saved night carries what was heard; with
+/// either off, nothing is measured.
 @MainActor
 struct BreathingRecordingTests {
-  private func controller(checkOn: Bool) -> (SessionRecordingController, FakeAudioRecorder) {
+  private func controller(
+    checkOn: Bool, flagOn: Bool = true, config: AppConfig = .isolated()) -> (SessionRecordingController, FakeAudioRecorder)
+  {
+    config.apply(flags: [FeatureFlag.apneaSigns.rawValue: flagOn], tabs: [], learnTab: nil, updateGate: .none)
     let preferences = UserPreferences.isolated()
     preferences.apneaSignsEnabled = checkOn
     let recorder = FakeAudioRecorder()
@@ -23,7 +28,7 @@ struct BreathingRecordingTests {
       pendingSessionStore: FakePendingSessionStore(),
       checkpointStore: FakeSessionCheckpointStore(),
       rawLogWriter: FakeSessionRawLogWriter(),
-      appConfig: AppConfig.isolated(),
+      appConfig: config,
       runsProcessingLoop: false)
     return (controller, recorder)
   }
@@ -43,13 +48,32 @@ struct BreathingRecordingTests {
     #expect(night?.breathing?.version == BreathingPauseFinder.version)
   }
 
-  @Test func nothingIsMeasuredWhenTheCheckIsOff() async throws {
-    let (controller, recorder) = controller(checkOn: false)
+  @Test func theFlagIsOffByDefault() {
+    #expect(!AppConfig.isolated().isEnabled(.apneaSigns))
+  }
+
+  @Test(arguments: [(false, true), (true, false), (false, false)])
+  func nothingIsMeasuredUnlessTheFlagAndTheCheckAreOn(flagOn: Bool, checkOn: Bool) async throws {
+    let (controller, recorder) = controller(checkOn: checkOn, flagOn: flagOn)
     try controller.startSession()
     #expect(!recorder.measuresBreathing)
 
     let night = await controller.stopSession()
 
     #expect(night?.breathingData == nil)
+  }
+
+  /// Turning the flag off during a night changes the next night, not this one.
+  @Test func aFlagTurnedOffMidNightKeepsThisNightMeasured() async throws {
+    let config = AppConfig.isolated()
+    let (controller, recorder) = controller(checkOn: true, config: config)
+    try controller.startSession()
+    config.apply(flags: [FeatureFlag.apneaSigns.rawValue: false], tabs: [], learnTab: nil, updateGate: .none)
+
+    let night = await controller.stopSession()
+
+    #expect(recorder.measuresBreathing)
+    #expect(night?.breathing != nil)
+    #expect(!config.isEnabled(.apneaSigns))
   }
 }
