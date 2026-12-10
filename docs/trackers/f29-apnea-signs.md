@@ -140,6 +140,10 @@ Heard well, moderate to severe: 29 of 31. Mild apnea (hypopneas) mostly missed; 
 
 Home polygraphy with synchronized 4 kHz audio ([session](../sessions/2026-12-10-f29-apsaa-check.md)). Severe: 17 of 18 signs found; moderate: 8 of 12 (the 4 misses at 5.8–7.4 pauses/h); both low nights (AHI 4.3, 5.1) no sign. Every night heard; pauses 81% right (chance 30%); rank correlation with the scored rate 0.79.
 
+## Pause cap and limit (2026-12-10)
+
+Capping pauses at 60 s is supported (real apneas over 60 s: 0.7–1.5%; our pauses over 60 s: 0–28% right; the owner's nights fall from 7.3 and 5.2 to 2.4 and 4.3 per hour). Lowering the limit to 6 is not: 6 ≈ AHI 9, 10 ≈ AHI 15 (the level cleared screeners target); +3 of 61 caught, not significant ([session](../sessions/2026-12-10-f29-cap-and-limit-research.md)).
+
 ## Waiting on the owner
 
 - **To judge the 5 pauses:** listen to the clips and say whether breathing stopped.
