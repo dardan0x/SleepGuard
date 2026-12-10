@@ -84,7 +84,7 @@ Last updated: 2026-12-09
 | F26 | Shared Settings Content | P2 | Done | 6/6 | ██████████ 100% | [tracker](trackers/f26-shared-settings-content.md) |
 | F27 | Architecture Interrogation Fixes | P0/P1 | Done (device night pending) | 31/31 | ██████████ 100% | [tracker](trackers/f27-architecture-interrogation-fixes.md) |
 | F28 | Snoring Patterns | P1 | Done | 9/9 | ██████████ 100% | [tracker](trackers/f28-snoring-patterns.md) |
-| F29 | Sleep Apnea Signs | P1 | Done | 8/8 | ██████████ 100% | [tracker](trackers/f29-apnea-signs.md) |
+| F29 | Sleep Apnea Signs | P1 | In progress | 8/9 | █████████░ 89% | [tracker](trackers/f29-apnea-signs.md) |
 
 ## Activity Log
 
@@ -92,6 +92,7 @@ _Most recent first. The AI appends here after every task._
 
 | Date | Task | Action | Notes |
 |------|------|--------|-------|
+| 2026-12-10 | F29-T9 | In progress | Remote flag `apneaSigns` (off by default) replaces Debug only; Snoring segment follows its own flag (Shared, waiting for the 0.42.0 tag) |
 | 2026-12-09 | F29-T8 | Completed | Card on Statistics (Debug) opens the sheet; Apple Health breathing read; doctor PDF shared; feature doc. Shared 0.40.0 |
 | 2026-12-09 | F29-T7 | Completed | Share with a doctor PDF (one page) and wording tests; waiting for a shared release tag |
 | 2026-12-09 | F29-T6 | Completed | Sleep Apnea Signs sheet approved from screenshots: Breathing and Snoring, explainer, placement animation, report |

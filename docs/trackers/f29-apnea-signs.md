@@ -4,9 +4,9 @@
 
 | Field | Value |
 |-------|-------|
-| **Status** | Done (Debug only) |
+| **Status** | In progress (T9: remote flag) |
 | **Priority** | P1 |
-| **Version** | Debug builds only until the owner decides to release it |
+| **Version** | Release builds behind the remote flag `apneaSigns`, off by default (T9) |
 | **Blocked By** | — |
 | **Started** | 2026-12-08 |
 | **Completed** | 2026-12-09 |
@@ -30,6 +30,7 @@ A switch that makes each night listen for pauses in breathing as well as snoring
 | F29-T6 | UI in SwiftUI, no `.pen` (owner, 2026-12-09): card, segmented sheet, explainer, placement animation, report | Design | Done (owner approved screenshots) | T5 | Shared | 2026-12-09 | 2026-12-09 |
 | F29-T7 | Strings, PDF, tests | UI | Done | T6, owner checks screenshots | Shared | 2026-12-09 | 2026-12-09 |
 | F29-T8 | Health, screen, Statistics card, feature doc | UI | Done | T7, release tag | SleepGuard | 2026-12-09 | 2026-12-09 |
+| F29-T9 | Remote flag `apneaSigns` (off by default) instead of Debug only; Snoring segment follows its own flag | Config | In progress (waiting for the shared tag) | T8 | Shared, SleepGuard | 2026-12-10 | |
 
 ## Decisions (2026-12-09)
 
