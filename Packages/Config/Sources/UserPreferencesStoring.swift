@@ -30,10 +30,10 @@ public protocol UserPreferencesStoring: AnyObject, Observable {
   var profilePromptDismissCount: Int { get set }
   var briefingEnabled: Bool { get set }
   var snoringPatternsEnabled: Bool { get set }
-  /// Listen for pauses in breathing while recording (Sleep Apnea Signs, Debug only).
+  /// Listen for pauses in breathing while recording (Sleep Apnea Signs).
   var apneaSignsEnabled: Bool { get set }
-  /// The Sleep Apnea Signs sheet's last part: "breathing" or "snoring".
-  var apneaSignsSegment: String { get set }
+  /// The Sleep Apnea Signs sheet was last on its Snoring part.
+  var apneaSignsShowsSnoring: Bool { get set }
   /// Read Apple Watch breathing data and sleep stages for the report.
   var apneaSignsUsesAppleWatch: Bool { get set }
   var appOpenCount: Int { get set }
