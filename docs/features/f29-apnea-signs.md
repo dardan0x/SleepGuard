@@ -19,7 +19,7 @@ A switch that makes each recorded night listen for pauses in breathing, and a re
 | Shared `SleepGuardContentKit/ApneaSigns/` | Card, sheet, intro, placement animation, report, explainer, PDF, text |
 | `Packages/Services/Sources/Services/Session/SessionRecordingController.swift` | Feeds the finder while recording (flag and switch on, read once at start) |
 | `Packages/Health/Sources/HealthKitSync.swift`, `HealthKitSyncing.swift` | `requestBreathingAuthorization`, `breathingData(from:to:)` |
-| `Packages/Config/Sources/UserPreferences.swift` | `apneaSignsEnabled`, `apneaSignsSegment`, `apneaSignsUsesAppleWatch` |
+| `Packages/Config/Sources/UserPreferences.swift` | `apneaSignsEnabled`, `apneaSignsShowsSnoring`, `apneaSignsUsesAppleWatch`, all stored by the shared `PreferencesDefaults` |
 | `Packages/Features/Sources/Statistics/Views/ApneaSignsView.swift` | Loads both parts, turns them on and off, shares the PDF |
 | `Packages/Features/Sources/Statistics/Views/StatisticsLoadedView.swift` | The card (flag on) in the Snoring Patterns slot |
 | `Packages/Features/Sources/Settings/Views/SettingsView+Values.swift` | The switch (flag on) |
@@ -38,8 +38,8 @@ A switch that makes each recorded night listen for pauses in breathing, and a re
 |-------|-------|-------|
 | `apneaSignsEnabled` | `UserPreferences` (shared `SleepPreferences`), default off | Measuring while recording, with the flag on |
 | `Night.breathing` | Checkpoint, `NightRecord.breathingData` | Per night; `nil` when the check was off |
-| `apneaSignsSegment` | `UserPreferences`, this app | The sheet's last part |
-| `apneaSignsUsesAppleWatch` | `UserPreferences`, this app, default off | Read Apple's data and missing sleep stages |
+| `apneaSignsShowsSnoring` | `UserPreferences` (shared `SleepPreferences`) | The sheet's last part |
+| `apneaSignsUsesAppleWatch` | `UserPreferences` (shared `SleepPreferences`), default off | Read Apple's data and missing sleep stages |
 | Apple Watch data, the report | Not stored | Read and made when the sheet opens |
 | `FeatureFlag.apneaSigns` | Firebase `feature_flags` JSON, Debug Config override, default off | Card, sheet, Settings row, measuring; frozen for a recording night |
 

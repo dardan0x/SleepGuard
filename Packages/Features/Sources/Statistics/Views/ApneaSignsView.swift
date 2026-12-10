@@ -49,8 +49,8 @@ public struct ApneaSignsView: View {
 
   private var segment: Binding<ApneaSignsSegment> {
     Binding(
-      get: { ApneaSignsSegment(rawValue: userPreferences.apneaSignsSegment) ?? .breathing },
-      set: { userPreferences.apneaSignsSegment = $0.rawValue })
+      get: { userPreferences.apneaSignsShowsSnoring ? .snoring : .breathing },
+      set: { userPreferences.apneaSignsShowsSnoring = $0 == .snoring })
   }
 
   /// Turning it on asks Health for the breathing data.
@@ -74,16 +74,14 @@ public struct ApneaSignsView: View {
       let records = try modelContext.fetch(
         FetchDescriptor<NightRecord>(predicate: #Predicate { $0.start >= since }, sortBy: [SortDescriptor(\.start)]))
         .filter { $0.breathingData != nil }
-      var nights = records.map(\.night)
-      var apple = AppleBreathingData.none
-      if userPreferences.apneaSignsUsesAppleWatch {
-        for (index, record) in records.enumerated() where nights[index].sleepStages.isEmpty {
-          nights[index].sleepStages = await healthKitSync.fetchSleepStages(for: record)
-        }
-        apple = await healthKitSync.breathingData(from: since, to: now)
-      }
+      let report = await ApneaSigns.report(
+        on: records.map(\.night), usesAppleWatch: userPreferences.apneaSignsUsesAppleWatch, now: now,
+        stages: { night in
+          guard let record = records.first(where: { $0.id == night.id }) else { return [] }
+          return await healthKitSync.fetchSleepStages(for: record)
+        },
+        apple: { from, to in await healthKitSync.breathingData(from: from, to: to) })
       guard !Task.isCancelled else { return }
-      let report = ApneaSigns.make(from: nights, apple: apple, now: now)
       withAnimation { breathing = .loaded(report) }
     } catch {
       guard !Task.isCancelled else { return }

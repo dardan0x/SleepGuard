@@ -10,6 +10,8 @@ title: Sleep apnea signs - a remote flag instead of Debug only, and a plan for P
 - F29-T9: `FeatureFlag.apneaSigns`, off by default, replaces every `#if DEBUG` gate: the Statistics card, the sheet route, the Settings switch, and measuring while recording.
 - Shared: the sheet hides its Snoring segment when the app passes no Snoring Patterns state.
 
+- Moved to Shared (0.43.0): `ApneaSigns.report` loads the report the same way in both apps (Health asked only for nights that count); SleepGuard's sheet tab and Apple Watch choice are stored by the shared `SleepPreferences` (`apneaSignsShowsSnoring`, `apneaSignsUsesAppleWatch`) like UIKitWay's, not under its own keys (nothing shipped, so no migration).
+
 ### Technical Details
 - `SessionRecordingController` reads `appConfig.isEnabled(.apneaSigns) && preferences.apneaSignsEnabled` once at start; remote values are also held for the night (`holdRemoteUpdates`).
 - With the flag off the card is the plain Snoring Patterns card (if its flag is on) and opens `.snoringPatterns`.

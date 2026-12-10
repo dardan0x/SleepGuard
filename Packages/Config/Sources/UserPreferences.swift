@@ -340,7 +340,7 @@ public final class UserPreferences: UserPreferencesStoring {
   }
 
   /// Listen for pauses in breathing while recording (Sleep Apnea Signs).
-  /// Off by default; only Debug builds read it.
+  /// Off by default; read only with the `apneaSigns` flag on.
   public var apneaSignsEnabled: Bool {
     get {
       access(keyPath: \.apneaSignsEnabled)
@@ -353,15 +353,15 @@ public final class UserPreferences: UserPreferencesStoring {
     }
   }
 
-  /// The Sleep Apnea Signs sheet's last part. This app only (UI state).
-  public var apneaSignsSegment: String {
+  /// The Sleep Apnea Signs sheet was last on its Snoring part.
+  public var apneaSignsShowsSnoring: Bool {
     get {
-      access(keyPath: \.apneaSignsSegment)
-      return defaults.string(forKey: "apneaSignsSegment") ?? "breathing"
+      access(keyPath: \.apneaSignsShowsSnoring)
+      return settings.apneaSignsShowsSnoring
     }
     set {
-      withMutation(keyPath: \.apneaSignsSegment) {
-        defaults.set(newValue, forKey: "apneaSignsSegment")
+      withMutation(keyPath: \.apneaSignsShowsSnoring) {
+        settings.apneaSignsShowsSnoring = newValue
       }
     }
   }
@@ -370,11 +370,11 @@ public final class UserPreferences: UserPreferencesStoring {
   public var apneaSignsUsesAppleWatch: Bool {
     get {
       access(keyPath: \.apneaSignsUsesAppleWatch)
-      return defaults.bool(forKey: "apneaSignsUsesAppleWatch")
+      return settings.apneaSignsUsesAppleWatch
     }
     set {
       withMutation(keyPath: \.apneaSignsUsesAppleWatch) {
-        defaults.set(newValue, forKey: "apneaSignsUsesAppleWatch")
+        settings.apneaSignsUsesAppleWatch = newValue
       }
     }
   }
