@@ -43,8 +43,11 @@ title: Sleep apnea signs - a remote flag instead of Debug only, and a plan for P
 ### Changes done
 - Remote flag in place; Debug builds show the feature only with the flag on in Debug Config.
 
+- Owner tagged Shared 0.42.0 (60 s cap and optional Snoring segment); both apps bumped; SleepGuard passes `snoring: nil` when `snoringPatterns` is off.
+- Simulator (Debug overrides): flag on shows the card, the sheet and the Settings switch; with `snoringPatterns` off the sheet has no picker.
+
 ### Next Session
-- Owner tags Shared 0.42.0 (60 s cap and optional Snoring segment); bump both apps; SleepGuard passes `snoring: nil` when `snoringPatterns` is off; check the flag on in the simulator.
+- Owner merges `feature/f29-apnea-signs` (SleepGuard, Shared) and `feature/f16-apnea-signs` (UIKitWay).
 
 ### Open Questions
 - Before turning the flag on: regulatory advice, App Review notes, App Privacy label.

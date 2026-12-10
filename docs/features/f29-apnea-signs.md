@@ -56,4 +56,4 @@ A switch that makes each recorded night listen for pauses in breathing, and a re
 
 ## Tasks Completed
 
-F29-T1, F29-T2, F29-T3, F29-T4, F29-T5, F29-T6, F29-T7, F29-T8; F29-T9 in progress.
+F29-T1, F29-T2, F29-T3, F29-T4, F29-T5, F29-T6, F29-T7, F29-T8, F29-T9.
