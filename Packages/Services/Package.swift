@@ -12,7 +12,7 @@ let package = Package(
   ],
   dependencies: [
     .package(path: "../Models"),
-    .package(url: "https://github.com/dardan0x/SleepGuardShared.git", exact: "0.41.0"),
+    .package(url: "https://github.com/dardan0x/SleepGuardShared.git", exact: "0.42.0"),
     .package(path: "../AudioEngine"),
     .package(path: "../Config"),
     .package(path: "../Health"),

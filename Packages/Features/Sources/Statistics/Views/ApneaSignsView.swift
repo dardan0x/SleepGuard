@@ -11,7 +11,7 @@ public import SwiftUI
 import UIKit
 
 /// The Sleep Apnea Signs sheet (remote flag `apneaSigns`): loads the Breathing report and
-/// Snoring Patterns, and turns each on and off. The shared
+/// Snoring Patterns (only with its own flag on), and turns each on and off. The shared
 /// `SleepApneaSignsContent` draws every state (ADR 0006, ADR 0013).
 ///
 /// Apple Watch data (Breathing Disturbances, Apple's notifications, and
@@ -19,6 +19,7 @@ import UIKit
 /// never stored.
 @MainActor
 public struct ApneaSignsView: View {
+  @Injected(\.appConfig) private var appConfig
   @Injected(\.userPreferences) private var userPreferences
   @Injected(\.snoreMeasurer) private var snoreMeasurer
   @Injected(\.healthKitSync) private var healthKitSync
@@ -31,7 +32,8 @@ public struct ApneaSignsView: View {
 
   public var body: some View {
     SleepApneaSignsContent(
-      segment: segment, breathing: breathing, snoring: snoring, usesAppleWatch: usesAppleWatch,
+      segment: segment, breathing: breathing,
+      snoring: appConfig.isEnabled(.snoringPatterns) ? snoring : nil, usesAppleWatch: usesAppleWatch,
       actions: ApneaSignsActions(
         turnOn: { userPreferences.apneaSignsEnabled = true },
         turnOff: { userPreferences.apneaSignsEnabled = false },
