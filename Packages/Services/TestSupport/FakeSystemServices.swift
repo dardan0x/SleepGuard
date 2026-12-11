@@ -49,6 +49,16 @@ public final class FakeAudioRecorder: AudioRecording {
     currentEventID = nil
   }
 
+  /// The spans asked for by `savePauseClip`, in order.
+  public private(set) var pauseClipRequests: [(start: Date, end: Date)] = []
+  /// `false`: `savePauseClip` saves nothing (the audio isn't held).
+  public var savesPauseClips = true
+
+  public func savePauseClip(from start: Date, to end: Date, id: UUID) async -> String? {
+    pauseClipRequests.append((start, end))
+    return savesPauseClips ? "pause-\(id.uuidString).m4a" : nil
+  }
+
   public func stopRecording() { isRecording = false }
   public func startWarmup() throws { isWarmedUp = true }
   public func stopWarmup() { isWarmedUp = false }
