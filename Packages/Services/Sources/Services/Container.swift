@@ -26,6 +26,7 @@ public extension Container {
   @MainActor var sessionManager: Factory<any SessionManaging> { self { SessionManager.shared }.singleton }
   @MainActor var snoreInterrupterPlayer: Factory<any SnoreInterrupterPlaying> { self { SnoreInterrupterPlayer.shared }.singleton }
   @MainActor var snoreMeasurer: Factory<any SnoreMeasuring> { self { SnoreMeasurer.shared }.singleton }
+  @MainActor var pauseClipCleanup: Factory<any PauseClipCleaning> { self { PauseClipCleanup.shared }.singleton }
 
   // MARK: - Singletons (non-isolated services)
 

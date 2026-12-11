@@ -2,16 +2,23 @@ import AudioEngine
 public import Foundation
 public import Models
 public import SleepStore
+import SleepCore
 
 /// Every audio file that belongs to a night: event clips, the raw recording
-/// and its classification log (found by the night's id). Read it
-/// while `session.events` is still available, before the session is deleted.
+/// and its classification log (found by the night's id), and its pause clips
+/// (Sleep Apnea Signs). Read it while `session.events` is still available,
+/// before the session is deleted.
 @MainActor
 public func sessionFileURLs(_ session: NightRecord) -> [URL] {
   let eventClips = session.events.compactMap { AudioFileURLResolver.resolve($0.clipFileName) }
   let sessionFiles = [session.rawAudioFileName, session.rawLogFileName]
     .compactMap { AudioFileURLResolver.resolve($0) }
-  return eventClips + sessionFiles
+  return eventClips + sessionFiles + pauseClipURLs(session.breathing?.clips)
+}
+
+/// The pause clips' files that exist.
+func pauseClipURLs(_ clips: [PauseClip]?) -> [URL] {
+  (clips ?? []).compactMap { AudioFileURLResolver.resolve($0.fileName) }
 }
 
 /// Removes files, ignoring ones that are already gone.

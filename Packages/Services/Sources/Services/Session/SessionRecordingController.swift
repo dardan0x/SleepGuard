@@ -49,6 +49,8 @@ final class SessionRecordingController {
   /// Pauses in the sound of breathing (Sleep Apnea Signs); `nil` when the
   /// check is off. Fed every buffer, not the 20 Hz samples.
   private var breathingFinder: BreathingPauseFinder?
+  /// Clips of the pauses the finder confirms; `nil` when the check is off.
+  private var pauseClipRecorder: PauseClipRecorder?
   /// Housekeeping while recording: battery and the periodic checkpoint.
   private var processingTask: Task<Void, Never>?
   private var batteryCheckCounter = 0
@@ -110,6 +112,7 @@ final class SessionRecordingController {
     // the night (ADR 0013).
     let measuresBreathing = appConfig.isEnabled(.apneaSigns) && preferences.apneaSignsEnabled
     breathingFinder = measuresBreathing ? BreathingPauseFinder() : nil
+    pauseClipRecorder = measuresBreathing ? PauseClipRecorder(audioRecorder: audioRecorder) : nil
 
     // Full-session raw audio is only recorded in debug mode for algorithm
     // testing (it also turns on the spectral score). It is found later by
@@ -186,6 +189,9 @@ final class SessionRecordingController {
   private func didReceiveLevels(at time: Date) {
     if let level = audioRecorder.breathingDB, let start = currentSession?.start {
       breathingFinder?.add(level: level, at: time.timeIntervalSince(start))
+      if let pauses = breathingFinder?.result.pauses {
+        pauseClipRecorder?.update(pauses: pauses, nightStart: start, now: time)
+      }
     }
     let reading = Reading(
       db: audioRecorder.currentDB,
@@ -201,11 +207,14 @@ final class SessionRecordingController {
     }
   }
 
-  /// Puts what the finder has found so far on the night, for the checkpoint
-  /// and the save.
+  /// Puts what the finder has found so far on the night, with the pause
+  /// clips saved so far, for the checkpoint and the save.
   private func storeBreathing() {
     guard let breathingFinder else { return }
-    currentSession?.breathing = breathingFinder.result
+    var breathing = breathingFinder.result
+    let clips = pauseClipRecorder?.pending ?? []
+    breathing.clips = clips.isEmpty ? nil : clips
+    currentSession?.breathing = breathing
   }
 
   /// A call or another app took the microphone, or gave it back. Detection
@@ -284,8 +293,11 @@ final class SessionRecordingController {
 
     session.end = now
     session.averageDB = detection.map(\.totalAverageDB) ?? session.averageDB
+    // Which pause clips stay is decided when the night is saved (`SessionCommitter`).
+    await pauseClipRecorder?.finish()
     storeBreathing()
     breathingFinder = nil
+    pauseClipRecorder = nil
     detection?.syncEventsCount(with: session)
 
     // Close the raw classification log (registered with the pending store at
@@ -318,6 +330,7 @@ final class SessionRecordingController {
     if let url = AudioFileURLResolver.resolve(completedSession?.rawLogFileName) {
       try? FileManager.default.removeItem(at: url)
     }
+    removeFiles(pauseClipURLs(completedSession?.breathing?.clips))
     pendingSessionStore.cleanupIfNeeded()
     checkpointStore.clear()
     completedSession = nil
@@ -332,6 +345,8 @@ final class SessionRecordingController {
       audioRecorder.onLevels = nil
       audioRecorder.onCaptureInterruption = nil
       breathingFinder = nil
+      let pauseClips = pauseClipRecorder
+      pauseClipRecorder = nil
       stopThermalObservation()
 
       snoreInterrupterPlayer.stop()
@@ -350,6 +365,7 @@ final class SessionRecordingController {
 
       // The raw log is written while recording (F23-T9): close and delete it.
       await rawLogWriter.discard()
+      await pauseClips?.discard()
 
       // Delete the session's audio files and clean up
       if let session = currentSession {

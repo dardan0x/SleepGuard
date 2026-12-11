@@ -150,7 +150,8 @@ public final class StorageLimitEnforcer: Sendable, StorageLimitEnforcing {
       + [session.rawAudioFileName, session.rawLogFileName].compactMap(\.self)
     return NightFiles(
       id: session.id, start: session.start,
-      clipFileNames: Array(Set(names.map { ($0 as NSString).lastPathComponent })))
+      clipFileNames: Array(Set(names.map { ($0 as NSString).lastPathComponent })),
+      pauseClipFileNames: session.breathing?.clips?.map(\.fileName) ?? [])
   }
 
   // MARK: - Event fetching (avoids faulting corrupted relationships)
@@ -183,6 +184,12 @@ public final class StorageLimitEnforcer: Sendable, StorageLimitEnforcing {
       if let url = AudioFileURLResolver.resolve(name) {
         urls.append(url)
       }
+    }
+
+    if var breathing = session.breathing, let clips = breathing.clips {
+      urls.append(contentsOf: pauseClipURLs(clips))
+      breathing.clips = nil
+      session.breathing = breathing
     }
 
     return urls

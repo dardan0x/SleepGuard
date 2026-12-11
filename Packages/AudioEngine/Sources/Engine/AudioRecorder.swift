@@ -125,6 +125,10 @@ public final class AudioRecorder: AudioRecording {
     engine.discardClip()
   }
 
+  public func savePauseClip(from start: Date, to end: Date, id: UUID) async -> String? {
+    await engine.savePauseClip(from: start, to: end, id: id)
+  }
+
   /// An event clip still open stays open for `finalizeEventFile` or
   /// `discardEventFile`: the night's last event is finalized after this.
   public func stopRecording() {
