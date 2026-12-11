@@ -1,3 +1,4 @@
+import AVFoundation
 import Foundation
 import Models
 import Observation
@@ -8,13 +9,15 @@ import SleepLogging
 /// SleepGuardShared's `ClipPlayerEngine` (enhanced: quiet breathing is
 /// boosted). Tapping the playing clip stops it. Owns the audio engine, so it
 /// is a state owner (`ClipPlaybackController` lives in Recordings, which a
-/// feature can't import).
+/// feature can't import). The engine is made at the first clip that opens:
+/// SwiftUI makes and drops `@State` values freely, and an audio engine freed
+/// right after it was made can crash inside AudioToolbox.
 @MainActor
 @Observable
 final class PauseClipPlayer {
   /// The file name of the clip playing.
   private(set) var playing: String?
-  @ObservationIgnored private let player = ClipPlayerEngine()
+  @ObservationIgnored private var player: ClipPlayerEngine?
   /// A clip was loaded: the engine is set up and can be stopped.
   @ObservationIgnored private var isLoaded = false
   /// Finds a clip's file; `nil` when it is gone.
@@ -22,7 +25,6 @@ final class PauseClipPlayer {
 
   init(resolve: @escaping (String) -> URL? = AudioFileURLResolver.resolve) {
     self.resolve = resolve
-    player.onInterruption = { [weak self] in self?.playing = nil }
   }
 
   func toggle(_ name: String) {
@@ -30,6 +32,8 @@ final class PauseClipPlayer {
     stop()
     guard !wasPlaying, let url = resolve(name) else { return }
     do {
+      _ = try AVAudioFile(forReading: url) // an unreadable file never makes the engine
+      let player = engine()
       let duration = try player.load(url)
       isLoaded = true
       try player.play(from: 0, for: duration) { [weak self] in
@@ -42,8 +46,16 @@ final class PauseClipPlayer {
   }
 
   func stop() {
-    if isLoaded { player.stop() }
+    if isLoaded { player?.stop() }
     isLoaded = false
     playing = nil
+  }
+
+  private func engine() -> ClipPlayerEngine {
+    if let player { return player }
+    let player = ClipPlayerEngine()
+    player.onInterruption = { [weak self] in self?.playing = nil }
+    self.player = player
+    return player
   }
 }
