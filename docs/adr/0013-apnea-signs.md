@@ -65,6 +65,14 @@ The owner wants people to hear the pauses behind a report, so "no extra audio" a
 
 **Snoring is untouched:** pause clips have their own buffer and writer; the snoring clip, detection, the replay goldens and the Snore Interrupter don't change, and a test feeds the same input with the check off and on and expects the same snoring events and clips.
 
+### Ready to become Pro (F31, 2026-12-11)
+
+The owner may make Sleep Apnea Signs a paid (Pro) feature later, from Remote Config, without a release. A second flag, `apneaSignsRequiresPro` (off by default), does it: with `apneaSigns` on, someone without Pro is **locked**. One rule, `ApneaSignsAccess` (hidden, available, locked), decides it for the card, the route, the Settings switch and recording; `ProAccessProviding` answers "has Pro" and is always false until StoreKit ships. No grandfathering: a free user who was using it is locked too.
+
+Locked keeps what was made and records nothing new: the card stays, the sheet shows the intro or the last report and its pause clips read-only, with a notice; no Turn On or Off, no Apple Watch switch, no listening. The pause clips aren't deleted for being locked; they leave by the usual rules (30-day window, "no signs"). A version without StoreKit says "update the app to subscribe", with no price. The notice shows only while the flag is on, so App Review sees the app as today.
+
+**What this gives up.** Charging for a feature that names a medical condition strengthens the case that it is a medical device; the regulatory advice above must cover the paid version before the flag goes on. People who used it free lose it, which can read as taking something away; the notice keeps their report so nothing they made disappears.
+
 ### Combining rules (F29-T5, 2026-12-09)
 
 Fixed rules in SleepCore's `ApneaSigns`, with the values in the [tracker](../trackers/f29-apnea-signs.md). Pauses count only on nights heard for an hour while asleep, and they are a sign only when half or more of those nights reach 10 pauses per hour heard. Apple's data is a sign by Apple's own classification (half or more of at least 10 nights) or Apple's notification. The result is one of four: signs found, no signs, not enough data, couldn't hear well. "No signs" needs data that could decide. Apple's data is read when the report opens and never stored.
