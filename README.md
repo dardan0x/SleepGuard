@@ -85,6 +85,8 @@ The biggest feature: one card on Statistics opens a sheet with **Breathing** (pa
 
 **How nights add up** (`ApneaSigns`): the last 30 days, at least 5 nights, and only nights where breathing was heard for an hour while asleep (Watch time awake left out). Pauses are a sign when half or more of those nights reach **10 pauses per hour heard**. Apple's data is a sign by Apple's own rule (half or more of at least 10 nights elevated) or Apple's notification. Snoring is context only. Missing data is "not enough data" or "too quiet to hear", never "no signs".
 
+**In short:** we ran 130 recordings through the app's own code. Of the 68 people with moderate or severe sleep apnea (diagnosed by a sleep test), **54 got "signs found" (79%)**, rising to **54 of 61 (89%)** on nights where the phone heard their breathing well. On sleep-lab nights, 90% of the pauses it found were real apnea events.
+
 **The research behind the numbers** (details in the [F29 tracker](docs/trackers/f29-apnea-signs.md)):
 
 | Data | What it showed |
