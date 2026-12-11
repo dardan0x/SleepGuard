@@ -8,7 +8,7 @@ let package = Package(
     .library(name: "AudioEngine", targets: ["AudioEngine"]),
   ],
   dependencies: [
-    .package(url: "https://github.com/dardan0x/SleepGuardShared.git", exact: "0.44.0"),
+    .package(url: "https://github.com/dardan0x/SleepGuardShared.git", exact: "0.45.0"),
   ],
   targets: [
     .target(
