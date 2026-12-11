@@ -3,6 +3,7 @@ import Config
 import FactoryKit
 import Foundation
 import Models
+import SleepAudioKit
 import SleepCore
 public import SwiftData
 import SleepLogging
@@ -11,7 +12,9 @@ import SleepStore
 /// Debug sample data: SleepGuardShared's `SampleNights` (the same 14 nights,
 /// ids included, as SleepGuardUIKitWay's) and their survey answers, saved as
 /// this app's models. Existing nights are replaced. Clips aren't written yet
-/// (their events say "no audio" until the shared clip writer arrives).
+/// (their events say "no audio" until the shared clip writer arrives), except
+/// pause clips for the newest nights at the sign level, so Sleep Apnea Signs
+/// has some to list and play.
 public enum MockDataGenerator {
   @MainActor
   public static func generate(
@@ -46,7 +49,7 @@ public enum MockDataGenerator {
       Log.app.error("Failed to clear existing data: \(String(describing: error), privacy: .public)")
     }
 
-    let nights = SampleNights.make()
+    let nights = withPauseClips(SampleNights.make())
     for night in nights {
       let session = NightRecord.make(from: night)
       for event in session.events {
@@ -64,6 +67,32 @@ public enum MockDataGenerator {
     let logs = SampleNights.lifestyleLogs(for: nights)
     Task { await lifestyleLogs.replaceAll(with: logs) }
     Log.app.info("Generated \(nights.count) sample nights")
+  }
+
+  /// The 3 newest nights at the sign level keep clips of their longest
+  /// pauses, as a recorded night would (`PauseClips`), with sample audio.
+  private static func withPauseClips(_ nights: [Night]) -> [Night] {
+    var nights = nights
+    var written = 0
+    for index in nights.indices.reversed() where written < 3 {
+      guard var breathing = nights[index].breathing else { continue }
+      let pending = breathing.pauses.map { PauseClip(pause: $0, fileName: PauseClips.fileName(id: UUID())) }
+      let kept = PauseClips.kept(pending, of: nights[index])
+      guard !kept.isEmpty else { continue }
+      do {
+        for clip in kept {
+          let span = PauseClips.span(of: clip.pause)
+          try SampleClip.write(to: AudioFileURLResolver.url(for: clip.fileName), seconds: span.duration, intensity: .light)
+        }
+      } catch {
+        Log.app.error("Sample pause clips not written: \(error.localizedDescription, privacy: .public)")
+        continue
+      }
+      breathing.clips = kept
+      nights[index].breathing = breathing
+      written += 1
+    }
+    return nights
   }
 }
 #endif

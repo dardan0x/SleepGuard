@@ -34,6 +34,16 @@ struct SessionDetailLoadedView: View {
       ?? Bundle.main.object(forInfoDictionaryKey: "CFBundleName") as? String ?? "SleepGuard"
   }
 
+  /// Debug builds share it on nights with clips too: it is kept for analysis,
+  /// and the app group's files can't be read from a Mac.
+  private var sharesRawAudio: Bool {
+    #if DEBUG
+    session.rawAudioFileName != nil
+    #else
+    !isClipSession && session.rawAudioFileName != nil
+    #endif
+  }
+
   var body: some View {
     ScrollView {
       // The shared content (ADR 0006); sleep stages and the short-events
@@ -77,7 +87,7 @@ struct SessionDetailLoadedView: View {
             }
             .disabled(shareCoordinator.isGeneratingPDF)
           }
-          if !isClipSession, session.rawAudioFileName != nil {
+          if sharesRawAudio {
             Button {
               shareCoordinator.shareFullSession(session)
             } label: {

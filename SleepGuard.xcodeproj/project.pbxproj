@@ -632,7 +632,7 @@
 				INFOPLIST_FILE = SleepGuard/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = SleepGuard;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
-				INFOPLIST_KEY_NSHealthShareUsageDescription = "SleepGuard reads sleep data to provide a complete picture of your sleep quality.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "SleepGuard reads sleep data, and Apple Watch breathing data if you turn it on, to provide a complete picture of your sleep.";
 				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "SleepGuard writes sleep session data to Apple Health so you can track sleep quality alongside other health metrics.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "SleepGuard uses the microphone to detect snoring during sleep sessions. Audio is analyzed locally on your device.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -677,7 +677,7 @@
 				INFOPLIST_FILE = SleepGuard/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = SleepGuard;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
-				INFOPLIST_KEY_NSHealthShareUsageDescription = "SleepGuard reads sleep data to provide a complete picture of your sleep quality.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "SleepGuard reads sleep data, and Apple Watch breathing data if you turn it on, to provide a complete picture of your sleep.";
 				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "SleepGuard writes sleep session data to Apple Health so you can track sleep quality alongside other health metrics.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "SleepGuard uses the microphone to detect snoring during sleep sessions. Audio is analyzed locally on your device.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -743,7 +743,7 @@
 			repositoryURL = "https://github.com/dardan0x/SleepGuardShared.git";
 			requirement = {
 				kind = exactVersion;
-				version = 0.38.1;
+				version = 0.45.0;
 			};
 		};
 		CE1563F12FDA136500A53611 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {

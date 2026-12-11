@@ -91,6 +91,18 @@ public final class FakeStorageLimitEnforcer: StorageLimitEnforcing {
   #endif
 }
 
+/// Deletes nothing. Counts calls.
+@MainActor
+public final class FakePauseClipCleanup: PauseClipCleaning {
+  public private(set) var pruneCount = 0
+  public private(set) var removeAllCount = 0
+
+  public init() {}
+
+  public func prune(in _: ModelContext) { pruneCount += 1 }
+  public func removeAll(in _: ModelContext) { removeAllCount += 1 }
+}
+
 /// Measures nothing. Counts calls; `onMeasure` runs during each measuring.
 @MainActor
 public final class FakeSnoreMeasurer: SnoreMeasuring {

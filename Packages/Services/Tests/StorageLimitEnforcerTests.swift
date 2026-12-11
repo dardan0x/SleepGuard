@@ -1,3 +1,5 @@
+import Config
+import ConfigTestSupport
 import FactoryKit
 import FactoryTesting
 import Foundation
@@ -68,6 +70,26 @@ final class StorageLimitEnforcerTests {
 
     #expect(report.filesRemoved == 0)
     #expect(exists(clip))
+  }
+
+  // MARK: - Raw recording
+
+  /// Debug builds keep every night's audio while raw recording is on; with it
+  /// off, the same night is over the day limit.
+  @Test(.container, arguments: [true, false])
+  func limitsWaitWhileRawAudioIsKept(preserves: Bool) async throws {
+    let preferences = UserPreferences.isolated()
+    preferences.preserveRawAudio = preserves
+    Container.shared.userPreferences.register { preferences }
+    Container.shared.audioRecorder.register { FakeAudioRecorder() }
+    let (night, _) = try session(daysAgo: 100)
+    let raw = try audioFile(named: RawRecording.audioFileName(for: night.id))
+    let leftover = try audioFile()
+
+    await enforcer.enforceLimits(modelContext: store.context)
+
+    #expect(exists(raw) == preserves)
+    #expect(!exists(leftover))
   }
 
   // MARK: - Day limit

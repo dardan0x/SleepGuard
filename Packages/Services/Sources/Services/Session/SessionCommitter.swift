@@ -1,6 +1,7 @@
 public import Config
 public import FactoryKit
 import Foundation
+import SleepCore
 public import Health
 public import Models
 public import SwiftData
@@ -39,6 +40,7 @@ public final class SessionCommitter: SessionCommitting {
 
   @discardableResult
   public func commit(_ session: NightRecord, in context: ModelContext) throws -> Task<Void, Never> {
+    keepPauseClips(of: session)
     for event in session.events {
       context.insert(event)
     }
@@ -66,5 +68,16 @@ public final class SessionCommitter: SessionCommitting {
       await snoreMeasurer.measureNewClips(in: context)
       _ = await storageLimitEnforcer.enforceLimits(modelContext: context)
     }
+  }
+
+  /// A night keeps its pause clips only if it reached the sign level, and
+  /// then only the longest few (`PauseClips`); the rest are deleted. A night
+  /// recovered after a crash comes here too.
+  private func keepPauseClips(of session: NightRecord) {
+    guard var breathing = session.breathing, let clips = breathing.clips else { return }
+    let kept = PauseClips.kept(clips, of: session.night)
+    removeFiles(pauseClipURLs(clips.filter { !kept.contains($0) }))
+    breathing.clips = kept.isEmpty ? nil : kept
+    session.breathing = breathing
   }
 }

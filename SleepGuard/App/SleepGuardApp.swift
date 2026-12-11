@@ -123,6 +123,7 @@ struct SleepGuardApp: App {
       Log.app.error("Stale score refresh failed: \(String(describing: error), privacy: .public)")
     }
     WidgetSnapshotWriter.update(modelContext: container.mainContext)
+    PauseClipCleanup.shared.prune(in: container.mainContext)
     await SnoreMeasurer.shared.measureNewClips(in: container.mainContext)
     await StorageLimitEnforcer.shared.enforceLimits(modelContext: container.mainContext)
   }

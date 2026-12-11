@@ -37,6 +37,40 @@ struct DetectionCharacterizationTests {
     #expect(summaries[0] == summaries[1])
   }
 
+  /// Sleep Apnea Signs never changes snoring: the same night with breathing
+  /// measured and pause clips saved gives the same events, clips and melody
+  /// calls (F30).
+  @Test func measuringBreathingLeavesSnoringUnchanged() async throws {
+    var summaries: [[String]] = []
+    for measuresBreathing in [false, true] {
+      let harness = try DetectionHarness(measuresBreathing: measuresBreathing)
+      // A breath every 4 s in a room at about -75 dB, a 25-second quiet,
+      // breathing again, then snoring (the levels `BreathingPauseFinderTests` uses).
+      func room(_ seconds: Double) async {
+        for half in 0..<Int(seconds * 2) {
+          await harness.snoreThroughTap(0.5, hz: 43, db: -60, confidence: 0, breathingDB: half.isMultiple(of: 2) ? -75.8 : -74.2)
+        }
+      }
+      func breathe(for seconds: Double) async {
+        for _ in 0..<Int(seconds / 4) {
+          await harness.snoreThroughTap(1.5, hz: 43, db: -60, confidence: 0, breathingDB: -55)
+          await room(2.5)
+        }
+      }
+      await breathe(for: 180)
+      await room(25)
+      await breathe(for: 40)
+      await harness.snoreThroughTap(3, hz: 43, db: -35, confidence: 0.6, breathingDB: -55)
+      await room(11)
+      #expect(harness.recorder.measuresBreathing == measuresBreathing)
+      // With breathing measured, the 20-second quiet was saved as a pause clip.
+      #expect(harness.recorder.pauseClipRequests.isEmpty == !measuresBreathing)
+      summaries.append(harness.summary() + harness.events.map { $0.clipFileName ?? "no clip" })
+    }
+    #expect(summaries[0].count >= 2)
+    #expect(summaries[0] == summaries[1])
+  }
+
   @Test func aCallEndsTheOpenEventAndBecomesAnInterruptionGap() async throws {
     let harness = try DetectionHarness()
     await harness.silence(1)
@@ -271,14 +305,20 @@ final class DetectionHarness {
   private var tick = 0
   private lazy var tapStart = start
 
+  /// `measuresBreathing`: Sleep Apnea Signs on (the flag and the check), so
+  /// breathing is measured and pause clips are saved alongside.
   init(
     sensitivity: UserPreferences.DetectionSensitivity = .medium,
     sleepTalking: Bool = false,
-    melody: ScriptedInterrupter.Melody = .never) throws
+    melody: ScriptedInterrupter.Melody = .never,
+    measuresBreathing: Bool = false) throws
   {
     let preferences = UserPreferences.isolated()
     preferences.detectionSensitivity = sensitivity
     preferences.detectSleepTalking = sleepTalking
+    preferences.apneaSignsEnabled = measuresBreathing
+    let appConfig = AppConfig.isolated()
+    appConfig.apply(flags: [FeatureFlag.apneaSigns.rawValue: measuresBreathing], tabs: [], learnTab: nil, updateGate: .none)
     let interrupter = ScriptedInterrupter(melody: melody, recorder: recorder)
     let pending = FakePendingSessionStore()
     let checkpoints = FakeSessionCheckpointStore()
@@ -291,7 +331,7 @@ final class DetectionHarness {
       pendingSessionStore: pending,
       checkpointStore: checkpoints,
       rawLogWriter: rawLog,
-      appConfig: AppConfig.isolated(),
+      appConfig: appConfig,
       runsProcessingLoop: false)
     tracker = RealtimeDetectionTracker(
       audioRecorder: recorder,
@@ -347,7 +387,8 @@ final class DetectionHarness {
 
   /// Readings the way the app delivers them: one per tapped buffer at `hz`,
   /// through the recorder's callback, decimated by the controller to 20 Hz.
-  func snoreThroughTap(_ seconds: Double, hz: Double, db: Float, confidence: Float) async {
+  func snoreThroughTap(_ seconds: Double, hz: Double, db: Float, confidence: Float, breathingDB: Double? = nil) async {
+    recorder.breathingDB = breathingDB
     recorder.currentDB = db
     recorder.currentPeakDB = db
     recorder.snoreConfidence = confidence

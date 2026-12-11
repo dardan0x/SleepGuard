@@ -25,6 +25,7 @@ public struct SettingsView: View {
   @Injected(\.notificationPermissionManager) var notifications
   @Injected(\.storageLimitEnforcer) var storageLimitEnforcer
   @Injected(\.snoreMeasurer) var snoreMeasurer
+  @Injected(\.pauseClipCleanup) var pauseClipCleanup
   @Environment(\.modelContext) var modelContext
   @Environment(\.openURL) var openURL
   @Environment(RouterPath.self) var routerPath

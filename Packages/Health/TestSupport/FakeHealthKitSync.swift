@@ -25,6 +25,9 @@ public final class FakeHealthKitSync: HealthKitSyncing {
   public private(set) var fetchedSessionIDs: [UUID] = []
   public private(set) var syncedSessionIDs: [UUID] = []
   public private(set) var authorizationRequests = 0
+  /// Returned by `breathingData(from:to:)`.
+  public var breathing = AppleBreathingData.none
+  public private(set) var breathingAuthorizationRequests = 0
 
   public init(isAuthorized: Bool = false, stages: [SleepStageSegment] = [], grantsAuthorization: Bool = true) {
     self.isAuthorized = isAuthorized
@@ -48,5 +51,13 @@ public final class FakeHealthKitSync: HealthKitSyncing {
   public func sync(session: NightRecord) async {
     guard isAuthorized else { return }
     syncedSessionIDs.append(session.id)
+  }
+
+  public func requestBreathingAuthorization() async {
+    breathingAuthorizationRequests += 1
+  }
+
+  public func breathingData(from _: Date, to _: Date) async -> AppleBreathingData {
+    breathing
   }
 }

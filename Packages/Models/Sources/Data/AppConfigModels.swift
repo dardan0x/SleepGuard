@@ -20,10 +20,14 @@ public enum FeatureFlag: String, CaseIterable, Sendable {
   case sleepTalkingDetection
   case notifications
   case snoringPatterns
+  /// Sleep Apnea Signs: the card, the sheet, the Settings switch and the
+  /// listening while recording (ADR 0013).
+  case apneaSigns
 
   /// Baked-in default applied when neither a remote value nor a debug override exists.
-  /// Snoring Patterns stays off until its wording is reviewed (ADR 0012).
-  public var defaultValue: Bool { self != .snoringPatterns }
+  /// Snoring Patterns stays off until its wording is reviewed (ADR 0012);
+  /// Sleep Apnea Signs until the owner has regulatory advice (ADR 0013).
+  public var defaultValue: Bool { self != .snoringPatterns && self != .apneaSigns }
 }
 
 /// The app's top-level tabs. Raw values are the identifiers used inside the

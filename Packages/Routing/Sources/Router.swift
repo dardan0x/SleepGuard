@@ -14,6 +14,8 @@ public enum RouterDestination: Hashable, Sendable {
 public enum SheetDestination: Identifiable, Hashable, Sendable {
   case profileEditor
   case snoringPatterns
+  /// Sleep Apnea Signs: Breathing and Snoring Patterns in one sheet (Debug builds).
+  case apneaSigns
 
   public var id: String {
     switch self {
@@ -21,6 +23,8 @@ public enum SheetDestination: Identifiable, Hashable, Sendable {
       "profileEditor"
     case .snoringPatterns:
       "snoringPatterns"
+    case .apneaSigns:
+      "apneaSigns"
     }
   }
 }

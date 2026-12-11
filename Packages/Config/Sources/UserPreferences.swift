@@ -339,6 +339,46 @@ public final class UserPreferences: UserPreferencesStoring {
     }
   }
 
+  /// Listen for pauses in breathing while recording (Sleep Apnea Signs).
+  /// Off by default; read only with the `apneaSigns` flag on.
+  public var apneaSignsEnabled: Bool {
+    get {
+      access(keyPath: \.apneaSignsEnabled)
+      return settings.apneaSignsEnabled
+    }
+    set {
+      withMutation(keyPath: \.apneaSignsEnabled) {
+        settings.apneaSignsEnabled = newValue
+      }
+    }
+  }
+
+  /// The Sleep Apnea Signs sheet was last on its Snoring part.
+  public var apneaSignsShowsSnoring: Bool {
+    get {
+      access(keyPath: \.apneaSignsShowsSnoring)
+      return settings.apneaSignsShowsSnoring
+    }
+    set {
+      withMutation(keyPath: \.apneaSignsShowsSnoring) {
+        settings.apneaSignsShowsSnoring = newValue
+      }
+    }
+  }
+
+  /// Read Apple Watch breathing data and sleep stages for the report. Off by default.
+  public var apneaSignsUsesAppleWatch: Bool {
+    get {
+      access(keyPath: \.apneaSignsUsesAppleWatch)
+      return settings.apneaSignsUsesAppleWatch
+    }
+    set {
+      withMutation(keyPath: \.apneaSignsUsesAppleWatch) {
+        settings.apneaSignsUsesAppleWatch = newValue
+      }
+    }
+  }
+
   // MARK: - Notifications soft-ask
 
   /// Number of app launches, used to gate the notification soft-ask.

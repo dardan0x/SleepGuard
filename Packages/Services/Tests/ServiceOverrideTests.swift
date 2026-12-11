@@ -29,7 +29,7 @@ struct ServiceOverrideTests {
     let fake = FakeAudioRecorder()
     Container.shared.audioRecorder.register { fake }
 
-    try Container.shared.audioRecorder().startRecording(rawAudioFileName: nil)
+    try Container.shared.audioRecorder().startRecording(rawAudioFileName: nil, measuresBreathing: false)
 
     #expect(fake.isRecording)
   }

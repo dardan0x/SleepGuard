@@ -2,7 +2,7 @@
 
 > Auto-updated by the AI after every task. This is the local source of truth.
 
-Last updated: 2026-12-07
+Last updated: 2026-12-09
 
 ---
 
@@ -84,6 +84,8 @@ Last updated: 2026-12-07
 | F26 | Shared Settings Content | P2 | Done | 6/6 | ██████████ 100% | [tracker](trackers/f26-shared-settings-content.md) |
 | F27 | Architecture Interrogation Fixes | P0/P1 | Done (device night pending) | 31/31 | ██████████ 100% | [tracker](trackers/f27-architecture-interrogation-fixes.md) |
 | F28 | Snoring Patterns | P1 | Done | 9/9 | ██████████ 100% | [tracker](trackers/f28-snoring-patterns.md) |
+| F29 | Sleep Apnea Signs | P1 | Done | 9/9 | ██████████ 100% | [tracker](trackers/f29-apnea-signs.md) |
+| F30 | Pause clips in Sleep Apnea Signs | P1 | Done | 6/6 | ██████████ 100% | [tracker](trackers/f30-pause-clips.md) |
 
 ## Activity Log
 
@@ -91,6 +93,25 @@ _Most recent first. The AI appends here after every task._
 
 | Date | Task | Action | Notes |
 |------|------|--------|-------|
+| 2026-12-11 | F30-T6 | Completed | Listen to pauses in the sheet: player, 6 newest clips, Turn Off deletes them; Shared 0.45.0 |
+| 2026-12-11 | F30-T5 | Completed | Shared: Listen to pauses card, intro wording (0.45.0) |
+| 2026-12-11 | F30-T4 | Completed | Pause clips saved while recording, kept only on nights at the sign level, cleaned at launch; snoring unchanged (parity test) |
+| 2026-12-11 | F30-T2/T3 | Completed | Shared: PauseClips rules, pause audio ring, savePauseClip, storage sweep |
+| 2026-12-11 | F30-T1 | Completed | ADR 0013: pause clips kept only from nights at the sign level, deleted on no signs, after 30 days, when turned off; snoring untouched |
+| 2026-12-10 | F29-T9 | Completed | Remote flag `apneaSigns` (off by default) replaces Debug only; Snoring segment follows its own flag. Shared 0.42.0 (also pauses end at 60 s) |
+| 2026-12-09 | F29-T8 | Completed | Card on Statistics (Debug) opens the sheet; Apple Health breathing read; doctor PDF shared; feature doc. Shared 0.40.0 |
+| 2026-12-09 | F29-T7 | Completed | Share with a doctor PDF (one page) and wording tests; waiting for a shared release tag |
+| 2026-12-09 | F29-T6 | Completed | Sleep Apnea Signs sheet approved from screenshots: Breathing and Snoring, explainer, placement animation, report |
+| 2026-12-09 | F29-T5 | Completed | Shared: Apple Health breathing read (iOS 18) and the rules that combine phone pauses, Apple's data and Watch awake time; Dawn highlight is blue |
+| 2026-12-09 | F29-T4 | Completed | Breathing stored on each night (checkpoint, store), measured while recording in Debug in both apps; Debug switch in Settings |
+| 2026-12-09 | F29-T6 | Card approved | Highlighted "Sleep Apnea Signs?" card; Snoring Patterns goes inside it as a segment; no `.pen` step |
+| 2026-12-09 | F29-T3 | Completed | Owner chose to continue |
+| 2026-12-09 | F29-T3 | Phone recordings of 4 patients | A phone hears apnea patients' breathing like the lab microphone; 82% of pauses right in the 2 most severe, many false pauses in 1 |
+| 2026-12-09 | F29-T3 | Phone night analysed | Breathing heard 16% of the night, almost only while snoring; 5 pauses |
+| 2026-12-08 | F29-T3 | Raw recording fixed | Debug builds keep raw recordings past the storage limits and can share them on nights with clips |
+| 2026-12-08 | F29-T3 | Sleep-lab test done | 48 unseen patients: 90% of pauses right (chance 48%), rank correlation 0.75; meets the bar, mostly on severe apnea. Phone night pending |
+| 2026-12-08 | F29-T2 | Completed | Shared: breathing level and pause finder; not used by the apps yet |
+| 2026-12-08 | F29-T1 | Completed | ADR 0013: apnea signs are listed, never scored; Debug builds only; tested on sleep-lab nights before any screen |
 | 2026-12-07 | F28-T9 | Completed | Snoring Patterns card, sheet and Settings switch, behind a remote flag that is off |
 | 2026-12-07 | F28-T8 | Completed | Shared 0.38.0; `SnoreMeasurer`; storage limits skip while a night records |
 | 2026-12-07 | F28-T7 | Completed | Shared: Snoring Patterns strings, card, sheet and Settings switch |
@@ -382,7 +403,8 @@ _Most recent first. The AI appends here after every task._
 
 | Task | Feature | Started | Assignee |
 |------|---------|---------|----------|
-| F28 | F28 | 2026-12-07 | User: merge the feature branches (SleepGuardShared first), phone checks, wording review |
+| F16-T2 | F16 (UIKitWay) | 2026-12-09 | Next: Sleep Apnea Signs sheet in SleepGuardUIKitWay |
+| F28 | F28 | 2026-12-07 | User: phone checks, wording review |
 | F27 | F27 | — | User: merge the branch; real night on a device (decimator, interruptions, thermal) |
 | F23-T6 | F23 | — | Waiting for labelled real nights (user). Then merge F22 + F23 into `main`. User: real night on device (F22-T10), then merge F22 (and F23 on top) into `main` |
 

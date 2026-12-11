@@ -1,4 +1,6 @@
+import Config
 import DesignSystem
+import FactoryKit
 import Models
 import Routing
 import SwiftData
@@ -9,6 +11,7 @@ import SleepStore
 public struct StatisticsDashboardView: View {
   @Environment(RouterPath.self) private var routerPath
   @Environment(\.theme) private var theme
+  @Injected(\.appConfig) private var appConfig
   @Query(sort: \NightRecord.start, order: .reverse)
   private var sessions: [NightRecord]
 
@@ -46,7 +49,7 @@ public struct StatisticsDashboardView: View {
             routerPath.navigate(to: .last7Nights)
           },
           onViewSnoringPatterns: {
-            routerPath.presentedSheet = .snoringPatterns
+            routerPath.presentedSheet = appConfig.isEnabled(.apneaSigns) ? .apneaSigns : .snoringPatterns
           })
       }
     }
