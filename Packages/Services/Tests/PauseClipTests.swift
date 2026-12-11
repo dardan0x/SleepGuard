@@ -126,9 +126,11 @@ struct PauseClipTests {
 
   // MARK: - Later
 
-  private func cleanup(checkOn: Bool) -> PauseClipCleanup {
+  private func cleanup(checkOn: Bool, requiresPro: Bool = false) -> PauseClipCleanup {
     let config = AppConfig.isolated()
-    config.apply(flags: [FeatureFlag.apneaSigns.rawValue: true], tabs: [], learnTab: nil, updateGate: .none)
+    config.apply(
+      flags: [FeatureFlag.apneaSigns.rawValue: true, FeatureFlag.apneaSignsRequiresPro.rawValue: requiresPro],
+      tabs: [], learnTab: nil, updateGate: .none)
     let preferences = UserPreferences.isolated()
     preferences.apneaSignsEnabled = checkOn
     return PauseClipCleanup(preferences: preferences, appConfig: config)
@@ -162,6 +164,23 @@ struct PauseClipTests {
 
     #expect(oldNight.breathing?.clips == nil)
     #expect(!exists(old[0]))
+    #expect(recentNight.breathing?.clips == recent)
+    #expect(exists(recent[0]))
+    removeFiles(pauseClipURLs(recent))
+  }
+
+  /// Locked (needs Pro): the clips aren't deleted for that; the window still
+  /// takes old ones.
+  @Test func lockedKeepsRecentClipsAndTheWindowStillApplies() throws {
+    let store = try TestStore()
+    let old = try [clip(100, lasting: 20)]
+    let recent = try [clip(200, lasting: 20)]
+    let oldNight = try insert(daysAgo: 31, pauses: 40, clips: old, in: store)
+    let recentNight = try insert(daysAgo: 1, pauses: 40, clips: recent, in: store)
+
+    cleanup(checkOn: true, requiresPro: true).prune(in: store.context)
+
+    #expect(oldNight.breathing?.clips == nil)
     #expect(recentNight.breathing?.clips == recent)
     #expect(exists(recent[0]))
     removeFiles(pauseClipURLs(recent))

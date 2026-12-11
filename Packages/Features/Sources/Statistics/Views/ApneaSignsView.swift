@@ -17,10 +17,12 @@ import UIKit
 /// Apple Watch data (Breathing Disturbances, Apple's notifications, and
 /// sleep stages for nights that have none) is read when the sheet opens and
 /// never stored. The pause clips kept from nights with many pauses are listed
-/// under the report (F30); turning the check off deletes them.
+/// under the report (F30); turning the check off deletes them. Locked (needs
+/// Pro they don't have, F31): read-only and blurred, without Apple Watch data.
 @MainActor
 public struct ApneaSignsView: View {
   @Injected(\.appConfig) private var appConfig
+  @Injected(\.proAccess) private var proAccess
   @Injected(\.userPreferences) private var userPreferences
   @Injected(\.snoreMeasurer) private var snoreMeasurer
   @Injected(\.healthKitSync) private var healthKitSync
@@ -48,10 +50,15 @@ public struct ApneaSignsView: View {
         snoringTurnOff: turnOffSnoring,
         snoringRetry: { snoring = SnoringPatternsView.reportState(in: modelContext) },
         playClip: { player.toggle($0) }),
-      pauseClips: clips, playingClip: player.playing)
+      pauseClips: clips, playingClip: player.playing, lock: lock)
       .task(id: [userPreferences.apneaSignsEnabled, userPreferences.apneaSignsUsesAppleWatch]) { await loadBreathing() }
       .task(id: userPreferences.snoringPatternsEnabled) { await loadSnoring() }
       .onDisappear { player.stop() }
+  }
+
+  /// This version can't sell Pro: it asks for an update.
+  private var lock: ApneaSignsLock? {
+    ApneaSignsAccess(config: appConfig, pro: proAccess) == .locked ? .updateRequired : nil
   }
 
   private var segment: Binding<ApneaSignsSegment> {
@@ -82,7 +89,7 @@ public struct ApneaSignsView: View {
         FetchDescriptor<NightRecord>(predicate: #Predicate { $0.start >= since }, sortBy: [SortDescriptor(\.start)]))
         .filter { $0.breathingData != nil }
       let report = await ApneaSigns.report(
-        on: records.map(\.night), usesAppleWatch: userPreferences.apneaSignsUsesAppleWatch, now: now,
+        on: records.map(\.night), usesAppleWatch: userPreferences.apneaSignsUsesAppleWatch && lock == nil, now: now,
         stages: { night in
           guard let record = records.first(where: { $0.id == night.id }) else { return [] }
           return await healthKitSync.fetchSleepStages(for: record)
@@ -137,7 +144,7 @@ public struct ApneaSignsView: View {
 
   /// The one-page PDF for a doctor, through the share sheet.
   private func share() {
-    guard case let .loaded(report) = breathing else { return }
+    guard lock == nil, case let .loaded(report) = breathing else { return }
     do {
       let url = try ApneaSignsPDF.write(
         report, appName: Self.appName, date: .now, to: FileManager.default.temporaryDirectory)

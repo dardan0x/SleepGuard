@@ -15,9 +15,12 @@ import Testing
 @MainActor
 struct BreathingRecordingTests {
   private func controller(
-    checkOn: Bool, flagOn: Bool = true, config: AppConfig = .isolated()) -> (SessionRecordingController, FakeAudioRecorder)
+    checkOn: Bool, flagOn: Bool = true, requiresPro: Bool = false, hasPro: Bool = false,
+    config: AppConfig = .isolated()) -> (SessionRecordingController, FakeAudioRecorder)
   {
-    config.apply(flags: [FeatureFlag.apneaSigns.rawValue: flagOn], tabs: [], learnTab: nil, updateGate: .none)
+    config.apply(
+      flags: [FeatureFlag.apneaSigns.rawValue: flagOn, FeatureFlag.apneaSignsRequiresPro.rawValue: requiresPro],
+      tabs: [], learnTab: nil, updateGate: .none)
     let preferences = UserPreferences.isolated()
     preferences.apneaSignsEnabled = checkOn
     let recorder = FakeAudioRecorder()
@@ -29,6 +32,7 @@ struct BreathingRecordingTests {
       checkpointStore: FakeSessionCheckpointStore(),
       rawLogWriter: FakeSessionRawLogWriter(),
       appConfig: config,
+      proAccess: FakeProAccess(hasPro: hasPro),
       runsProcessingLoop: false)
     return (controller, recorder)
   }
@@ -61,6 +65,18 @@ struct BreathingRecordingTests {
     let night = await controller.stopSession()
 
     #expect(night?.breathingData == nil)
+  }
+
+  /// Made Pro: someone without it is locked and isn't listened to; with it,
+  /// as before.
+  @Test(arguments: [false, true]) func whenProIsRequiredOnlyProIsMeasured(hasPro: Bool) async throws {
+    let (controller, recorder) = controller(checkOn: true, requiresPro: true, hasPro: hasPro)
+    try controller.startSession()
+    #expect(recorder.measuresBreathing == hasPro)
+
+    let night = await controller.stopSession()
+
+    #expect((night?.breathingData != nil) == hasPro)
   }
 
   /// Turning the flag off during a night changes the next night, not this one.
