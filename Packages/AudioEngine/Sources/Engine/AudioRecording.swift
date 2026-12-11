@@ -36,6 +36,11 @@ public protocol AudioRecording: AnyObject, Observable {
   func finalizeEventFile() -> URL?
   /// Closes the event's clip and deletes it.
   func discardEventFile()
+  /// Saves the microphone from `start` to `end` as a pause clip in the clips
+  /// folder (Sleep Apnea Signs), from the audio kept while breathing is
+  /// measured. Its file name, or `nil` when that audio isn't held. Never
+  /// touches the event's clip.
+  func savePauseClip(from start: Date, to end: Date, id: UUID) async -> String?
   func stopRecording()
   func startWarmup() throws
   func stopWarmup()

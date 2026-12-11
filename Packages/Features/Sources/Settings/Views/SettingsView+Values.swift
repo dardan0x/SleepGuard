@@ -30,7 +30,7 @@ extension SettingsView {
       sleepTalking: appConfig.isEnabled(.sleepTalkingDetection) ? binding(\.detectSleepTalking) : nil,
       preserveRawAudio: preserveRawAudio,
       snoringPatterns: appConfig.isEnabled(.snoringPatterns) ? snoringPatternsBinding : nil,
-      apneaSigns: appConfig.isEnabled(.apneaSigns) ? binding(\.apneaSignsEnabled) : nil)
+      apneaSigns: appConfig.isEnabled(.apneaSigns) ? apneaSignsBinding : nil)
   }
 
   var profile: SettingsProfile {
@@ -97,6 +97,16 @@ extension SettingsView {
         } else {
           snoreMeasurer.removeMeasurements(in: modelContext)
         }
+      })
+  }
+
+  /// Turning off deletes the pause clips (ADR 0013).
+  private var apneaSignsBinding: Binding<Bool> {
+    Binding(
+      get: { userPreferences.apneaSignsEnabled },
+      set: { isOn in
+        userPreferences.apneaSignsEnabled = isOn
+        if !isOn { pauseClipCleanup.removeAll(in: modelContext) }
       })
   }
 
