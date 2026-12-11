@@ -153,6 +153,7 @@ let package = Package(
         .product(name: "Config", package: "Config"),
         .product(name: "Models", package: "Models"),
         .product(name: "SleepCore", package: "SleepGuardShared"),
+        .product(name: "SleepAudioKit", package: "SleepGuardShared"),
         .product(name: "Routing", package: "Routing"),
         .product(name: "Services", package: "Services"),
         .product(name: "Health", package: "Health"),

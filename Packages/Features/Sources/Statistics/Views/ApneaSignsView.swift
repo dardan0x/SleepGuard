@@ -16,17 +16,21 @@ import UIKit
 ///
 /// Apple Watch data (Breathing Disturbances, Apple's notifications, and
 /// sleep stages for nights that have none) is read when the sheet opens and
-/// never stored.
+/// never stored. The pause clips kept from nights with many pauses are listed
+/// under the report (F30); turning the check off deletes them.
 @MainActor
 public struct ApneaSignsView: View {
   @Injected(\.appConfig) private var appConfig
   @Injected(\.userPreferences) private var userPreferences
   @Injected(\.snoreMeasurer) private var snoreMeasurer
   @Injected(\.healthKitSync) private var healthKitSync
+  @Injected(\.pauseClipCleanup) private var pauseClipCleanup
   @Environment(\.modelContext) private var modelContext
   @Environment(\.dismiss) private var dismiss
   @State private var breathing: ApneaSignsState = .loading
   @State private var snoring: SnoringPatternsState = .loading
+  @State private var clips: [ApneaPauseClip] = []
+  @State private var player = PauseClipPlayer()
 
   public init() {}
 
@@ -36,15 +40,18 @@ public struct ApneaSignsView: View {
       snoring: appConfig.isEnabled(.snoringPatterns) ? snoring : nil, usesAppleWatch: usesAppleWatch,
       actions: ApneaSignsActions(
         turnOn: { userPreferences.apneaSignsEnabled = true },
-        turnOff: { userPreferences.apneaSignsEnabled = false },
+        turnOff: turnOff,
         retry: { Task { await loadBreathing() } },
         share: share,
         close: { dismiss() },
         snoringTurnOn: { userPreferences.snoringPatternsEnabled = true },
         snoringTurnOff: turnOffSnoring,
-        snoringRetry: { snoring = SnoringPatternsView.reportState(in: modelContext) }))
+        snoringRetry: { snoring = SnoringPatternsView.reportState(in: modelContext) },
+        playClip: { player.toggle($0) }),
+      pauseClips: clips, playingClip: player.playing)
       .task(id: [userPreferences.apneaSignsEnabled, userPreferences.apneaSignsUsesAppleWatch]) { await loadBreathing() }
       .task(id: userPreferences.snoringPatternsEnabled) { await loadSnoring() }
+      .onDisappear { player.stop() }
   }
 
   private var segment: Binding<ApneaSignsSegment> {
@@ -82,6 +89,7 @@ public struct ApneaSignsView: View {
         },
         apple: { from, to in await healthKitSync.breathingData(from: from, to: to) })
       guard !Task.isCancelled else { return }
+      clips = Self.pauseClips(of: records)
       withAnimation { breathing = .loaded(report) }
     } catch {
       guard !Task.isCancelled else { return }
@@ -102,6 +110,24 @@ public struct ApneaSignsView: View {
     guard !Task.isCancelled else { return }
     let state = SnoringPatternsView.reportState(in: modelContext)
     withAnimation { snoring = state }
+  }
+
+  /// The newest kept pause clips, newest night first: a few to listen to,
+  /// not every night's.
+  private static func pauseClips(of records: [NightRecord]) -> [ApneaPauseClip] {
+    Array(records.reversed().lazy.flatMap { record in
+      (record.breathing?.clips ?? []).map {
+        ApneaPauseClip(id: $0.fileName, start: record.start.addingTimeInterval($0.pause.start), duration: $0.pause.duration)
+      }
+    }.prefix(6))
+  }
+
+  /// Turning the check off deletes the pause clips (ADR 0013).
+  private func turnOff() {
+    userPreferences.apneaSignsEnabled = false
+    player.stop()
+    clips = []
+    pauseClipCleanup.removeAll(in: modelContext)
   }
 
   private func turnOffSnoring() {
