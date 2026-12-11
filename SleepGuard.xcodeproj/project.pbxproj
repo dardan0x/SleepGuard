@@ -743,7 +743,7 @@
 			repositoryURL = "https://github.com/dardan0x/SleepGuardShared.git";
 			requirement = {
 				kind = exactVersion;
-				version = 0.43.0;
+				version = 0.44.0;
 			};
 		};
 		CE1563F12FDA136500A53611 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
