@@ -35,6 +35,7 @@ final class SessionRecordingController {
 
   /// Remote flags are frozen from start to stop, so a night runs under one set.
   private let appConfig: any AppConfigProviding
+  private let proAccess: any ProAccessProviding
   /// What detection reads per sample.
   private struct Reading {
     let db: Float
@@ -67,9 +68,11 @@ final class SessionRecordingController {
     checkpointStore: any SessionCheckpointStoring = Container.shared.sessionCheckpointStore(),
     rawLogWriter: any SessionRawLogWriting = Container.shared.sessionRawLogWriter(),
     appConfig: any AppConfigProviding = Container.shared.appConfig(),
+    proAccess: any ProAccessProviding = Container.shared.proAccess(),
     runsProcessingLoop: Bool = true)
   {
     self.appConfig = appConfig
+    self.proAccess = proAccess
     self.runsProcessingLoop = runsProcessingLoop
     self.audioRecorder = audioRecorder
     self.snoreInterrupterPlayer = snoreInterrupterPlayer
@@ -110,7 +113,9 @@ final class SessionRecordingController {
 
     // Sleep Apnea Signs: the remote flag and the user's switch, read once for
     // the night (ADR 0013).
-    let measuresBreathing = appConfig.isEnabled(.apneaSigns) && preferences.apneaSignsEnabled
+    // Locked (needs Pro they don't have) listens no more (ADR 0013).
+    let measuresBreathing = ApneaSignsAccess(config: appConfig, pro: proAccess) == .available
+      && preferences.apneaSignsEnabled
     breathingFinder = measuresBreathing ? BreathingPauseFinder() : nil
     pauseClipRecorder = measuresBreathing ? PauseClipRecorder(audioRecorder: audioRecorder) : nil
 

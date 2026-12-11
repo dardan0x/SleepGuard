@@ -23,11 +23,14 @@ public enum FeatureFlag: String, CaseIterable, Sendable {
   /// Sleep Apnea Signs: the card, the sheet, the Settings switch and the
   /// listening while recording (ADR 0013).
   case apneaSigns
+  /// Sleep Apnea Signs needs Pro: without it the sheet is locked (ADR 0013).
+  case apneaSignsRequiresPro
 
   /// Baked-in default applied when neither a remote value nor a debug override exists.
   /// Snoring Patterns stays off until its wording is reviewed (ADR 0012);
-  /// Sleep Apnea Signs until the owner has regulatory advice (ADR 0013).
-  public var defaultValue: Bool { self != .snoringPatterns && self != .apneaSigns }
+  /// Sleep Apnea Signs until the owner has regulatory advice (ADR 0013), and
+  /// free until it is made Pro.
+  public var defaultValue: Bool { ![.snoringPatterns, .apneaSigns, .apneaSignsRequiresPro].contains(self) }
 }
 
 /// The app's top-level tabs. Raw values are the identifiers used inside the

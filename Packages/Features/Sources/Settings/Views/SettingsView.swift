@@ -19,6 +19,7 @@ import SleepStrings
 public struct SettingsView: View {
   @Environment(\.theme) private var theme
   @Injected(\.appConfig) var appConfig
+  @Injected(\.proAccess) var proAccess
   @Injected(\.userPreferences) var userPreferences
   @Injected(\.watchConnectivityManager) var watchConnectivityManager
   @Injected(\.healthKitSync) var healthKitSync

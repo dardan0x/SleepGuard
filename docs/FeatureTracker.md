@@ -2,7 +2,7 @@
 
 > Auto-updated by the AI after every task. This is the local source of truth.
 
-Last updated: 2026-12-09
+Last updated: 2026-12-11
 
 ---
 
@@ -86,6 +86,7 @@ Last updated: 2026-12-09
 | F28 | Snoring Patterns | P1 | Done | 9/9 | ██████████ 100% | [tracker](trackers/f28-snoring-patterns.md) |
 | F29 | Sleep Apnea Signs | P1 | Done | 9/9 | ██████████ 100% | [tracker](trackers/f29-apnea-signs.md) |
 | F30 | Pause clips in Sleep Apnea Signs | P1 | Done | 6/6 | ██████████ 100% | [tracker](trackers/f30-pause-clips.md) |
+| F31 | Sleep Apnea Signs ready to become Pro | P1 | Done | 3/3 | ██████████ 100% | [tracker](trackers/f31-apnea-pro.md) |
 
 ## Activity Log
 
@@ -93,6 +94,9 @@ _Most recent first. The AI appends here after every task._
 
 | Date | Task | Action | Notes |
 |------|------|--------|-------|
+| 2026-12-11 | F31-T3 | Completed | `apneaSignsRequiresPro` flag, `ProAccessProviding` (no Pro yet), `ApneaSignsAccess`; locked: no listening, no Settings switch, sheet blurred; Shared 0.46.0 |
+| 2026-12-11 | F31-T2 | Completed | Shared: locked sheet, notice, blurred report and clips (0.46.0) |
+| 2026-12-11 | F31-T1 | Completed | ADR 0013 "Ready to become Pro", tracker |
 | 2026-12-11 | F30-T6 | Completed | Listen to pauses in the sheet: player, 6 newest clips, Turn Off deletes them; Shared 0.45.0 |
 | 2026-12-11 | F30-T5 | Completed | Shared: Listen to pauses card, intro wording (0.45.0) |
 | 2026-12-11 | F30-T4 | Completed | Pause clips saved while recording, kept only on nights at the sign level, cleaned at launch; snoring unchanged (parity test) |

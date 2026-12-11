@@ -30,7 +30,7 @@ extension SettingsView {
       sleepTalking: appConfig.isEnabled(.sleepTalkingDetection) ? binding(\.detectSleepTalking) : nil,
       preserveRawAudio: preserveRawAudio,
       snoringPatterns: appConfig.isEnabled(.snoringPatterns) ? snoringPatternsBinding : nil,
-      apneaSigns: appConfig.isEnabled(.apneaSigns) ? apneaSignsBinding : nil)
+      apneaSigns: ApneaSignsAccess(config: appConfig, pro: proAccess) == .available ? apneaSignsBinding : nil)
   }
 
   var profile: SettingsProfile {
