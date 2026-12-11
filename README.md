@@ -41,6 +41,7 @@ SleepGuard turns your phone into a bedside monitor. Start a session, set it on y
 | ⌚ | **Apple Watch + HealthKit** | Reads sleep stages from Apple Watch, overlays a hypnogram on your timeline, and writes sleep sessions back to Apple Health. |
 | 📄 | **PDF sleep reports** | Export a polished report — score, stats, sleep-architecture breakdown, and a full event log — to share with a doctor or partner. |
 | 🎵 | **Snore Interrupter** | An optional melody that plays when snoring is detected (built-in library + record-your-own). Recording pauses while it plays, and the gap counts as snoring only if snoring resumes afterwards. |
+| 🫁 | **Sleep Apnea Signs** | Listens for repeated pauses in your breathing across several nights, adds Apple Watch Breathing Disturbances, and lists any signs worth taking to a doctor, with a one-page PDF. Never a score or a diagnosis. Behind a remote flag, off by default. [How it works](#sleep-apnea-signs). |
 | ⏰ | **Delayed start** | Start recording after a countdown (15 min – 1 h), so falling asleep isn't recorded. |
 | 🔒 | **Privacy-first** | Everything lives locally in SwiftData. No sign-in, no cloud, no tracking. |
 
@@ -68,6 +69,33 @@ NightEventRecord (bursts, intensity, duration) ──► per-event audio clip (.
 - Details: [Technical Overview §5](docs/TECHNICAL_OVERVIEW.md#5-snore-detection) and [`docs/snore-detection-algorithm.md`](docs/snore-detection-algorithm.md).
 
 **Sleep score** starts at 100 and subtracts capped penalties for snoring time, snoring episodes per hour, snoring intensity, sleep talking, very short or long nights, and (when Watch data is present) sleep stages, against sleep-literature targets (deep ≥ 15%, REM ≥ 18%, awake ≤ 8%). The coefficients are product heuristics, not a clinical measure. Formula and worked example: [Technical Overview §6](docs/TECHNICAL_OVERVIEW.md#6-sleep-score).
+
+---
+
+## Sleep Apnea Signs
+
+The biggest feature: one card on Statistics opens a sheet with **Breathing** (pauses in breathing) and **Snoring** (Snoring Patterns). It lists signs, never scores them, never shows an AHI, a risk level or "normal", and always says that only a sleep test can diagnose sleep apnea ([ADR 0013](docs/adr/0013-apnea-signs.md)). It is shown only when the remote flag `apneaSigns` is on (off by default; regulatory advice comes first).
+
+**How a pause is found** (`BreathingPauseFinder`, SleepCore, fed one level every 50 ms while recording):
+
+1. Follow the loudness of the breathing band (1–4 kHz) against the room's recent noise.
+2. Breathing counts as **heard** only while breaths clearly stand out from the room.
+3. A **pause** is: breathing heard, then **10–60 s** near the room's level, then a clearly louder return (the gasp or snort that ends an apnea). Silence alone is never a pause, and a pause never spans a microphone break (melody, call).
+4. Only the result is kept on the night (when breathing was heard, when it paused). No extra audio.
+
+**How nights add up** (`ApneaSigns`): the last 30 days, at least 5 nights, and only nights where breathing was heard for an hour while asleep (Watch time awake left out). Pauses are a sign when half or more of those nights reach **10 pauses per hour heard**. Apple's data is a sign by Apple's own rule (half or more of at least 10 nights elevated) or Apple's notification. Snoring is context only. Missing data is "not enough data" or "too quiet to hear", never "no signs".
+
+**The research behind the numbers** (details in the [F29 tracker](docs/trackers/f29-apnea-signs.md)):
+
+| Data | What it showed |
+|---|---|
+| Sleep-lab nights with expert-marked events (48 patients not used for tuning) | 90% of pauses fell inside marked events (48% by chance); pauses per hour rose with severity (rank correlation 0.75) |
+| [Tao et al. 2025](https://doi.org/10.57760/sciencedb.19070): phones on the bedside table of 48 diagnosed patients | Signs found in 19 of 23 severe and 10 of 15 moderate patients; mild apnea mostly missed; a third of nights too quiet |
+| APSAA home tests (32 nights) | Signs in 17 of 18 severe and 8 of 12 moderate; both low nights clear; pauses 81% right (30% by chance); correlation 0.79 |
+| Cap and limit | Pause rate ≈ 0.68 × AHI, so 10 per hour ≈ AHI 15, the level cleared screeners target. Apneas over 60 s are 0.7–1.5% of events, while our longer pauses were mostly wrong, so pauses end at 60 s |
+| The owner's own nights (no apnea) | 2.4 and 4.3 pauses per hour: no signs |
+
+**Honest limits:** no public phone dataset has healthy sleepers, so false alarms are unmeasured. Quiet breathers may not be heard, shallow breathing (hypopneas) is mostly missed, and a partner or turning over can hide or fake a pause.
 
 ---
 
