@@ -85,6 +85,7 @@ Last updated: 2026-12-09
 | F27 | Architecture Interrogation Fixes | P0/P1 | Done (device night pending) | 31/31 | ██████████ 100% | [tracker](trackers/f27-architecture-interrogation-fixes.md) |
 | F28 | Snoring Patterns | P1 | Done | 9/9 | ██████████ 100% | [tracker](trackers/f28-snoring-patterns.md) |
 | F29 | Sleep Apnea Signs | P1 | Done | 9/9 | ██████████ 100% | [tracker](trackers/f29-apnea-signs.md) |
+| F30 | Pause clips in Sleep Apnea Signs | P1 | In progress | 1/6 | ██░░░░░░░░ 17% | [tracker](trackers/f30-pause-clips.md) |
 
 ## Activity Log
 
@@ -92,6 +93,7 @@ _Most recent first. The AI appends here after every task._
 
 | Date | Task | Action | Notes |
 |------|------|--------|-------|
+| 2026-12-11 | F30-T1 | Completed | ADR 0013: pause clips kept only from nights at the sign level, deleted on no signs, after 30 days, when turned off; snoring untouched |
 | 2026-12-10 | F29-T9 | Completed | Remote flag `apneaSigns` (off by default) replaces Debug only; Snoring segment follows its own flag. Shared 0.42.0 (also pauses end at 60 s) |
 | 2026-12-09 | F29-T8 | Completed | Card on Statistics (Debug) opens the sheet; Apple Health breathing read; doctor PDF shared; feature doc. Shared 0.40.0 |
 | 2026-12-09 | F29-T7 | Completed | Share with a doctor PDF (one page) and wording tests; waiting for a shared release tag |

@@ -59,6 +59,12 @@ The owner wants to release it from Firebase Remote Config, so "Debug builds only
 
 **What this gives up.** A remote change can now publish a medical claim to every user without a release, which is what Debug-only prevented. Before the flag goes on, the owner gets regulatory advice (the regulated claim above), checks App Review (guideline 1.4.1 for medical apps; 2.3.1, no hidden features switched on after review) and updates the App Privacy label for the Health read. UIKitWay has no remote config and stays Debug only (its ADR 0017).
 
+### Pause clips (F30, 2026-12-11)
+
+The owner wants people to hear the pauses behind a report, so "no extra audio" above is relaxed: a few **pause clips** (about 8 s of breathing, the quiet, the return; at most ~75 s) are kept, only from nights that reached the sign level (10 pauses per hour heard, heard for an hour while asleep), at most 5 per night. Clips of other nights are deleted when the night stops; kept clips are deleted when the report says "no signs", when they leave the 30-day window, when the check is turned off, and first under the storage limit. They stay on the phone and never reach the PDF. The intro says so. A clip of someone not breathing is sensitive: same rules as snoring clips, deleted with the night.
+
+**Snoring is untouched:** pause clips have their own buffer and writer; the snoring clip, detection, the replay goldens and the Snore Interrupter don't change, and a test feeds the same input with the check off and on and expects the same snoring events and clips.
+
 ### Combining rules (F29-T5, 2026-12-09)
 
 Fixed rules in SleepCore's `ApneaSigns`, with the values in the [tracker](../trackers/f29-apnea-signs.md). Pauses count only on nights heard for an hour while asleep, and they are a sign only when half or more of those nights reach 10 pauses per hour heard. Apple's data is a sign by Apple's own classification (half or more of at least 10 nights) or Apple's notification. The result is one of four: signs found, no signs, not enough data, couldn't hear well. "No signs" needs data that could decide. Apple's data is read when the report opens and never stored.
